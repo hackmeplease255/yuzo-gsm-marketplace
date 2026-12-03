@@ -1,0 +1,25 @@
+import { createServerFn } from '@tanstack/react-start';
+import { createClient } from '@supabase/supabase-js';
+import { z } from 'zod';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import type { Database } from '@/integrations/supabase/types';
+export const getServices = createServerFn({method:'GET'}).handler(async()=>{
+ const key=process.env['SUPABASE_PUBLISHABLE_KEY']!;
+ const db=createClient<Database>(process.env['SUPABASE_URL']!,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const h=new Headers(init?.headers);if(h.get('Authorization')===`Bearer ${key}`&&key.startsWith('sb_'))h.delete('Authorization');h.set('apikey',key);return fetch(input,{...init,headers:h});}}});
+ const {data,error}=await db.from('services').select('*').order('created_at').order('name'); if(error)throw new Error(error.message);return data;
+});
+export const getAccount = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const db=context.supabase; const uid=context.userId;
+ const [profile,wallet,orders,transactions,deposits,tickets,roles]=await Promise.all([
+ db.from('profiles').select('*').eq('id',uid).single(), db.from('wallets').select('*').eq('user_id',uid).single(), db.from('orders').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(500),db.from('wallet_transactions').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(500),db.from('deposit_requests').select('*').eq('user_id',uid).order('created_at',{ascending:false}), db.from('support_tickets').select('*').eq('user_id',uid).order('created_at',{ascending:false}),db.rpc('has_role',{_user_id:uid,_role:'admin'})]);
+ for(const r of [profile,wallet,orders,transactions,deposits,tickets,roles])if(r.error)throw new Error(r.error.message);
+ return {profile:profile.data,wallet:wallet.data,orders:orders.data??[],transactions:transactions.data??[],deposits:deposits.data??[],tickets:tickets.data??[],isAdmin:roles.data===true};
+});
+export const placeOrder = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v)=>z.object({serviceId:z.string().uuid(),imei:z.string().max(40).default(''),note:z.string().max(500).default('')}).parse(v)).handler(async({data,context})=>{const r=await context.supabase.rpc('place_order',{_service_id:data.serviceId,_imei:data.imei,_note:data.note});if(r.error)throw new Error(r.error.message);return r.data;});
+export const claimOrder = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v)=>z.object({id:z.string().uuid(),reason:z.string().min(5).max(500)}).parse(v)).handler(async({data,context})=>{const r=await context.supabase.rpc('claim_order',{_order_id:data.id,_reason:data.reason});if(r.error)throw new Error(r.error.message);return true;});
+export const getAdmin = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const role=await context.supabase.rpc('has_role',{_user_id:context.userId,_role:'admin'});if(!role.data)throw new Error('Administrator access required');
+ const [orders,deposits,tickets]=await Promise.all([context.supabase.from('orders').select('*').order('created_at',{ascending:false}).limit(500),context.supabase.from('deposit_requests').select('*').order('created_at',{ascending:false}).limit(500),context.supabase.from('support_tickets').select('*').order('created_at',{ascending:false}).limit(500)]);for(const r of [orders,deposits,tickets])if(r.error)throw new Error(r.error.message);return {orders:orders.data??[],deposits:deposits.data??[],tickets:tickets.data??[]};
+});
+export const reviewDeposit = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v)=>z.object({id:z.string().uuid(),approve:z.boolean()}).parse(v)).handler(async({data,context})=>{const r=await context.supabase.rpc('admin_review_deposit',{_id:data.id,_approve:data.approve});if(r.error)throw new Error(r.error.message);return true;});
+export const updateOrder = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((v)=>z.object({id:z.string().uuid(),status:z.enum(['pending','processing','success','rejected','cancelled']),reply:z.string().max(500).default('')}).parse(v)).handler(async({data,context})=>{const r=await context.supabase.rpc('admin_set_order_status',{_order_id:data.id,_status:data.status,_reply:data.reply});if(r.error)throw new Error(r.error.message);return true;});

@@ -1,0 +1,7 @@
+import { Link } from '@tanstack/react-router';
+import { Clock3, ArrowUpRight, Zap } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { money, categories, type Service } from '@/lib/marketplace';
+import { ProductArt } from './product-art';
+export function ServiceCard({service,ranking=false,currency='TZS'}:{service:Service;ranking?:boolean;currency?:string}){return <motion.article className="service-card" whileHover={{y:-5}}><Link to="/services/$slug" params={{slug:service.slug}} className="art-link" aria-label={service.name}><ProductArt brand={service.brand}/>{ranking&&service.rank&&<span className={`rank ${service.rank===1?'first':''}`}>#{service.rank}</span>}{service.is_new&&<span className="new-badge">NEW</span>}</Link><div className="service-body"><p className="service-category">{categories.find(c=>c.id===service.category)?.name}</p><Link to="/services/$slug" params={{slug:service.slug}}><h3>{service.name}</h3></Link><div className="service-meta"><span>{service.delivery_time==='Instant'?<Zap size={12}/>:<Clock3 size={12}/>} {service.delivery_time}</span><span className="availability">{service.available?'Available':'Unavailable'}</span></div><div className="price-row"><strong>{money(service.price,currency)}</strong><Button asChild size="icon" variant="secondary"><Link to="/services/$slug" params={{slug:service.slug}} aria-label={`Order ${service.name}`}><ArrowUpRight/></Link></Button></div></div></motion.article>;}
