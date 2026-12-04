@@ -1,23 +1,13 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute,Link } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { motion,useReducedMotion } from 'framer-motion';
+import { ArrowRight,ArrowUpRight,Clock3,ShieldCheck,Headphones,Globe,Zap,Smartphone,KeyRound,Layers,FolderDown,CheckCircle2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { servicesQuery } from '@/lib/queries';
+import { head,categories,money } from '@/lib/marketplace';
+import { ServiceCard } from '@/components/marketplace/service-card';
+import { ProductArt } from '@/components/marketplace/product-art';
+import { PageError,PageNotFound } from '@/components/marketplace/route-state';
+import hero from '@/assets/hero.asset.json';
+export const Route=createFileRoute('/')({loader:({context})=>context.queryClient.ensureQueryData(servicesQuery),head:()=>head('Your GSM Services. Faster.','YUZOFASTERUNLOCKER: mobile unlocking, IMEI services, GSM tools, software licenses, tool rentals and firmware.'),component:Home,errorComponent:PageError,notFoundComponent:PageNotFound});
+function Home(){const {data:services}=useSuspenseQuery(servicesQuery);const reduced=useReducedMotion();const popular=services.filter(s=>s.rank).sort((a,b)=>(a.rank??99)-(b.rank??99));return <><section className="hero"><motion.img className="hero-media" src={hero.url} alt="Original YUZO GSM software activation boxes and a smartphone" animate={reduced?{}:{scale:[1,1.035,1]}} transition={{duration:16,repeat:Infinity,ease:'easeInOut'}}/><div className="container hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}><div className="hero-kicker"><span className="status-dot"/> YOUR PROFESSIONAL GSM PARTNER</div><h1>YOUR GSM<br/>SERVICES. <em>FASTER.</em></h1><p className="hero-copy">One powerful platform for mobile unlocking, IMEI services, GSM tools, software licenses, and professional mobile solutions.</p><div className="hero-buttons"><Button asChild className="gold-button"><Link to="/services">ORDER NOW<ArrowRight/></Link></Button><Button asChild className="outline-dark"><Link to="/services">EXPLORE SERVICES<ArrowUpRight/></Link></Button></div><div className="hero-proof"><span><ShieldCheck/>Secure & reliable</span><span><Zap/>Fast delivery</span><span><Globe/>Worldwide service</span></div></motion.div></div><div className="hero-pager" aria-hidden="true"><i/><i/><i/></div></section><div className="trust-bar"><div className="container trust-inner">{[{Icon:ShieldCheck,title:'Secure transactions',sub:'Your balance, protected'},{Icon:Zap,title:'Faster delivery',sub:'More work. Less waiting.'},{Icon:Headphones,title:'Expert support',sub:'Real help when you need it'},{Icon:Globe,title:'Built for Tanzania & beyond',sub:'Local payments · Prices in TZS'}].map(({Icon,title,sub})=><div key={title}><Icon/><span>{title}<small>{sub}</small></span></div>)}</div></div><div className="home-catalogue"><section className="container section"><div className="section-head"><div><p className="section-eyebrow">HANDPICKED FOR PROFESSIONALS</p><h2>Explore our services</h2></div><Link className="text-link" to="/services">View all services<ArrowRight/></Link></div><div className="picks-grid">{[{id:'unlocktool',name:'UNLOCK',accent:'TOOL',sub:'Licenses & renewals',brand:'UnlockTool'},{id:'chimera',name:'CHIMERA',accent:'',sub:'Professional GSM solutions',brand:'Chimera'},{id:'rental',name:'TOOL',accent:'RENTALS',sub:'The tools you need, on demand',brand:'TSM'}].map(p=><article className="pick-card" key={p.id}><div className="pick-banner"><ProductArt brand={p.brand}/><div><h3>{p.name} <span>{p.accent}</span></h3><p>{p.sub}</p></div></div>{services.filter(s=>s.is_pick===p.id).slice(0,3).map(s=><Link to="/services/$slug" params={{slug:s.slug}} key={s.id} className="pick-row"><ProductArt brand={s.brand} small/><div><h4>{s.name}</h4><div className="pick-row-details"><span><Clock3 size={10}/>{s.delivery_time}</span><strong>{money(s.price)}</strong></div></div></Link>)}</article>)}</div></section><section className="container section pt-0"><div className="section-head"><div><p className="section-eyebrow">TRUSTED BY GSM PROFESSIONALS</p><h2>Our most popular services</h2></div><Link className="text-link" to="/services" search={{sort:'popular'}}>Browse all<ArrowRight/></Link></div><div className="product-grid">{popular.map(s=><ServiceCard key={s.id} service={s} ranking/>)}</div></section></div><section className="category-band section"><div className="container"><div className="section-head"><div><p className="section-eyebrow">A SOLUTION FOR EVERY JOB</p><h2>Choose your service type</h2></div></div><div className="category-grid">{categories.map((c,i)=>{const Icon=[Smartphone,KeyRound,Layers,FolderDown][i]??Smartphone;return <Link to="/services" search={{category:c.id}} className="category-item" key={c.id}><div className="category-icon"><Icon/><span className="badge">{services.filter(s=>s.category===c.id).length} services</span></div><h3>{c.name.toUpperCase()}</h3><p>{c.description}</p><span className="text-link">Explore services<ArrowRight/></span></Link>;})}</div></div></section><section className="container section"><div className="section-head"><div><p className="section-eyebrow">STAY ONE STEP AHEAD</p><h2>Freshly added services</h2></div><Link className="text-link" to="/services">View all<ArrowRight/></Link></div><div className="product-grid">{services.filter(s=>s.is_new).slice(0,8).map(s=><ServiceCard key={s.id} service={s}/>)}</div></section><section className="container pb-10"><div className="notice flex flex-wrap items-center justify-between gap-4"><span className="flex items-center gap-3"><CheckCircle2 size={20}/><span><strong>SMART GSM SOLUTIONS. FAST RESULTS.</strong><br/>The right tools, backed by people who understand your work.</span></span><Button asChild size="sm"><Link to="/support">Talk to our team<ArrowRight/></Link></Button></div></section></>;}

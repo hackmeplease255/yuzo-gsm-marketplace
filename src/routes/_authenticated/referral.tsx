@@ -1,0 +1,12 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useSuspenseQuery } from '@tanstack/react-query';
+import { useEffect,useState } from 'react';
+import { Gift,Copy,MessageCircle,Users } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { accountQuery } from '@/lib/queries';
+import { head } from '@/lib/marketplace';
+import { AccountLayout } from '@/components/marketplace/account-layout';
+import { PageError,PageNotFound } from '@/components/marketplace/route-state';
+export const Route=createFileRoute('/_authenticated/referral')({loader:({context})=>context.queryClient.ensureQueryData(accountQuery),head:()=>head('Invite your friends','Share your personal YUZOFASTERUNLOCKER referral link and track invitations.'),component:Referral,errorComponent:PageError,notFoundComponent:PageNotFound});
+function Referral(){const {data:a}=useSuspenseQuery(accountQuery);const [link,setLink]=useState('');useEffect(()=>{const url=new URL('/register',window.location.origin);url.searchParams.set('ref',a.profile?.referral_code??'');setLink(url.toString());},[a.profile?.referral_code]);async function copy(){try{await navigator.clipboard.writeText(link);toast.success('Referral link copied');}catch{toast.error('Copy unavailable. Select and copy the link manually.');}}return <AccountLayout admin={a.isAdmin}><div className="account-title"><div><h1>Referral</h1><p>Great tools are better when shared.</p></div></div><div className="referral-box"><Gift size={35} className="text-gold"/><h2>Invite your friends to YUZO</h2><p>Share your personal link with fellow GSM professionals. Invitations are linked to your account when they register.</p><div className="copy-link"><input aria-label="Your referral link" readOnly value={link} onFocus={e=>e.target.select()}/><Button size="sm" className="gold-button" onClick={()=>void copy()}><Copy/>Copy link</Button></div><Button asChild className="outline-dark mt-4"><a href={`https://wa.me/?text=${encodeURIComponent(`Join me on YUZOFASTERUNLOCKER: ${link}`)}`} target="_blank" rel="noreferrer"><MessageCircle/>Share on WhatsApp</a></Button></div><div className="panel mt-6"><div className="panel-title"><h3>Your referral rewards</h3><Users className="text-primary" size={18}/></div><p className="notice">Referral rewards are not currently active. No reward is credited until a published offer is verified by our team.</p><p className="text-xs text-muted-foreground">Your referral code: <strong>{a.profile?.referral_code}</strong></p></div></AccountLayout>;}
