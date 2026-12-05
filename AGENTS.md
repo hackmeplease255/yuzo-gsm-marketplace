@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Marketplace architecture
+- Keep content in TanStack file routes and reusable UI in components/marketplace; the root owns the shared navigation, footer and session provider.
+- Load catalogue and account reads through query options and server functions; protected account pages belong under _authenticated.
+- Wallet writes and order transitions use authenticated, row-locked PostgreSQL functions; direct client edits to balances or payment statuses are forbidden.
+- Keep roles separate from editable profiles; every admin action must pass database authorization, not just a hidden UI.
+- Keep imagery in asset pointer files and semantic visual tokens in styles.css; this preserves deployability and one shared visual system.
