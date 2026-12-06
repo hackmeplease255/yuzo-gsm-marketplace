@@ -1,9 +1,12 @@
 # Marketplace roadmap
-- [ ] Review all eight reference images and document findings
-- [ ] Brand, shared layout, homepage and catalogue
-- [ ] Cloud accounts, secure orders and wallet
-- [ ] Dashboard, orders, profile, referral, support and legal
-- [ ] Admin service and deposit management
-- [ ] Cross-width and end-to-end checks
-- [ ] Finish frontend first; Fimi Pay integration deferred until API setup is requested
+- [x] Review all eight reference images and document findings
+- [x] Brand, shared layout, homepage and catalogue
+- [x] Cloud accounts, secure orders and wallet
+- [x] Dashboard, orders, profile, referral, support and legal
+- [x] Admin service and deposit management
+- [x] Chromium checks at 12 widths; profile save/readback, order modal, Fimi Pay no-charge behavior
+- [ ] Native Safari/Firefox/Edge and real-device/browser zoom checks — unavailable browser/device environments
+- [x] Frontend-first Fimi Pay preview; no live payment initiation
+- [ ] Fimi Pay integration — deferred by owner until API setup is requested
 - [ ] Owner support email — not supplied; WhatsApp is configured
+- [ ] Commercial launch review: approved legal policies and supplier fulfilment setup — owner decisions required
