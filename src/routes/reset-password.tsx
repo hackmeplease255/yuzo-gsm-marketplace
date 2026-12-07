@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { AuthForm } from '@/components/marketplace/auth-form';
 import { head } from '@/lib/marketplace';
-export const Route=createFileRoute('/reset-password')({head:()=>head('Reset your password','Set a new password using your YUZOFASTERUNLOCKER recovery link.'),component:()=> <AuthForm mode="reset"/>});
+export const Route=createFileRoute('/reset-password')({head:()=>head('Reset your password','Set a new password using your TECHFIXUNLOCKER HUB recovery link.'),component:()=> <AuthForm mode="reset"/>});

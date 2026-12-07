@@ -1,13 +1,139 @@
-import { createFileRoute,Link } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useSuspenseQuery } from '@tanstack/react-query';
-import { motion,useReducedMotion } from 'framer-motion';
-import { ArrowRight,ArrowUpRight,Clock3,ShieldCheck,Headphones,Globe,Zap,Smartphone,KeyRound,Layers,FolderDown,CheckCircle2 } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Clock3, ShieldCheck, Headphones, Globe, Zap, Smartphone, KeyRound, Layers, FolderDown, CheckCircle2 } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { servicesQuery } from '@/lib/queries';
-import { head,categories,money } from '@/lib/marketplace';
+import { head, categories, money } from '@/lib/marketplace';
 import { ServiceCard } from '@/components/marketplace/service-card';
 import { ProductArt } from '@/components/marketplace/product-art';
-import { PageError,PageNotFound } from '@/components/marketplace/route-state';
-import hero from '@/assets/hero.asset.json';
-export const Route=createFileRoute('/')({loader:({context})=>context.queryClient.ensureQueryData(servicesQuery),head:()=>head('Your GSM Services. Faster.','YUZOFASTERUNLOCKER: mobile unlocking, IMEI services, GSM tools, software licenses, tool rentals and firmware.'),component:Home,errorComponent:PageError,notFoundComponent:PageNotFound});
-function Home(){const {data:services}=useSuspenseQuery(servicesQuery);const reduced=useReducedMotion();const popular=services.filter(s=>s.rank).sort((a,b)=>(a.rank??99)-(b.rank??99));return <><section className="hero"><motion.img className="hero-media" src={hero.url} alt="Original YUZO GSM software activation boxes and a smartphone" animate={reduced?{}:{scale:[1,1.035,1]}} transition={{duration:16,repeat:Infinity,ease:'easeInOut'}}/><div className="container hero-content"><motion.div initial={reduced?false:{opacity:0,y:14}} animate={{opacity:1,y:0}} transition={{duration:.65}}><div className="hero-kicker"><span className="status-dot"/> YOUR PROFESSIONAL GSM PARTNER</div><h1>YOUR GSM<br/>SERVICES. <em>FASTER.</em></h1><p className="hero-copy">One powerful platform for mobile unlocking, IMEI services, GSM tools, software licenses, and professional mobile solutions.</p><div className="hero-buttons"><Button asChild className="gold-button"><Link to="/services">ORDER NOW<ArrowRight/></Link></Button><Button asChild className="outline-dark"><Link to="/services">EXPLORE SERVICES<ArrowUpRight/></Link></Button></div><div className="hero-proof"><span><ShieldCheck/>Secure & reliable</span><span><Zap/>Fast delivery</span><span><Globe/>Worldwide service</span></div></motion.div></div><div className="hero-pager" aria-hidden="true"><i/><i/><i/></div></section><div className="trust-bar"><div className="container trust-inner">{[{Icon:ShieldCheck,title:'Secure transactions',sub:'Your balance, protected'},{Icon:Zap,title:'Faster delivery',sub:'More work. Less waiting.'},{Icon:Headphones,title:'Expert support',sub:'Real help when you need it'},{Icon:Globe,title:'Built for Tanzania & beyond',sub:'Local payments · Prices in TZS'}].map(({Icon,title,sub})=><div key={title}><Icon/><span>{title}<small>{sub}</small></span></div>)}</div></div><div className="home-catalogue"><section className="container section"><div className="section-head"><div><p className="section-eyebrow">HANDPICKED FOR PROFESSIONALS</p><h2>Explore our services</h2></div><Link className="text-link" to="/services">View all services<ArrowRight/></Link></div><div className="picks-grid">{[{id:'unlocktool',name:'UNLOCK',accent:'TOOL',sub:'Licenses & renewals',brand:'UnlockTool'},{id:'chimera',name:'CHIMERA',accent:'',sub:'Professional GSM solutions',brand:'Chimera'},{id:'rental',name:'TOOL',accent:'RENTALS',sub:'The tools you need, on demand',brand:'TSM'}].map(p=><article className="pick-card" key={p.id}><div className="pick-banner"><ProductArt brand={p.brand}/><div><h3>{p.name} <span>{p.accent}</span></h3><p>{p.sub}</p></div></div>{services.filter(s=>s.is_pick===p.id).slice(0,3).map(s=><Link to="/services/$slug" params={{slug:s.slug}} key={s.id} className="pick-row"><ProductArt brand={s.brand} small/><div><h4>{s.name}</h4><div className="pick-row-details"><span><Clock3 size={10}/>{s.delivery_time}</span><strong>{money(s.price)}</strong></div></div></Link>)}</article>)}</div></section><section className="container section pt-0"><div className="section-head"><div><p className="section-eyebrow">TRUSTED BY GSM PROFESSIONALS</p><h2>Our most popular services</h2></div><Link className="text-link" to="/services" search={{sort:'popular'}}>Browse all<ArrowRight/></Link></div><div className="product-grid">{popular.map(s=><ServiceCard key={s.id} service={s} ranking/>)}</div></section></div><section className="category-band section"><div className="container"><div className="section-head"><div><p className="section-eyebrow">A SOLUTION FOR EVERY JOB</p><h2>Choose your service type</h2></div></div><div className="category-grid">{categories.map((c,i)=>{const Icon=[Smartphone,KeyRound,Layers,FolderDown][i]??Smartphone;return <Link to="/services" search={{category:c.id}} className="category-item" key={c.id}><div className="category-icon"><Icon/><span className="badge">{services.filter(s=>s.category===c.id).length} services</span></div><h3>{c.name.toUpperCase()}</h3><p>{c.description}</p><span className="text-link">Explore services<ArrowRight/></span></Link>;})}</div></div></section><section className="container section"><div className="section-head"><div><p className="section-eyebrow">STAY ONE STEP AHEAD</p><h2>Freshly added services</h2></div><Link className="text-link" to="/services">View all<ArrowRight/></Link></div><div className="product-grid">{services.filter(s=>s.is_new).slice(0,8).map(s=><ServiceCard key={s.id} service={s}/>)}</div></section><section className="container pb-10"><div className="notice flex flex-wrap items-center justify-between gap-4"><span className="flex items-center gap-3"><CheckCircle2 size={20}/><span><strong>SMART GSM SOLUTIONS. FAST RESULTS.</strong><br/>The right tools, backed by people who understand your work.</span></span><Button asChild size="sm"><Link to="/support">Talk to our team<ArrowRight/></Link></Button></div></section></>;}
+import { HeroVisual } from '@/components/marketplace/hero-visual';
+import { PageError, PageNotFound } from '@/components/marketplace/route-state';
+
+export const Route = createFileRoute('/')({
+  loader: ({ context }) => context.queryClient.ensureQueryData(servicesQuery),
+  head: () => head('Your GSM Services. Faster.', 'TECHFIXUNLOCKER HUB: mobile unlocking, IMEI services, GSM tools, software licenses, tool rentals and firmware.'),
+  component: Home,
+  errorComponent: PageError,
+  notFoundComponent: PageNotFound,
+});
+
+function AnimatedLine({ text, offset, reduced }: { text: string; offset: number; reduced: boolean }) {
+  return (
+    <span className="headline-line" aria-hidden="true">
+      {Array.from(text).map((character, index) => (
+        <motion.span
+          className="headline-char"
+          key={`${character}-${index}`}
+          initial={reduced ? false : { opacity: 0, y: 24, rotateX: -65 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ duration: 0.45, delay: reduced ? 0 : offset + index * 0.022, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {character === ' ' ? '\u00a0' : character}
+        </motion.span>
+      ))}
+    </span>
+  );
+}
+
+function RevealSection({ children, className }: { children: ReactNode; className: string }) {
+  const reduced = useReducedMotion();
+  return (
+    <motion.section
+      className={className}
+      initial={reduced ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.06 }}
+      transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
+function Home() {
+  const { data: services } = useSuspenseQuery(servicesQuery);
+  const reduced = useReducedMotion() ?? false;
+  const popular = services.filter((service) => service.rank).sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99));
+  const heroServices = popular.length >= 3 ? popular : services;
+
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-grid-background" aria-hidden="true" />
+        <div className="container hero-layout">
+          <motion.div className="hero-content" initial={reduced ? false : { opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7 }}>
+            <motion.div className="hero-kicker" initial={reduced ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+              <span className="status-dot" /> YOUR PROFESSIONAL GSM PARTNER
+            </motion.div>
+            <h1 aria-label="Your GSM services. Faster.">
+              <AnimatedLine text="YOUR GSM" offset={0.16} reduced={reduced} />
+              <AnimatedLine text="SERVICES." offset={0.34} reduced={reduced} />
+              <em><AnimatedLine text="FASTER." offset={0.55} reduced={reduced} /></em>
+            </h1>
+            <motion.p className="hero-copy" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.72, duration: 0.55 }}>
+              One powerful platform for mobile unlocking, IMEI services, GSM tools, software licenses, and professional mobile solutions.
+            </motion.p>
+            <motion.div className="hero-buttons" initial={reduced ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.84, type: 'spring', stiffness: 180, damping: 18 }}>
+              <Button asChild className="gold-button"><Link to="/services">ORDER NOW<ArrowRight /></Link></Button>
+              <Button asChild className="outline-dark"><Link to="/services">EXPLORE SERVICES<ArrowUpRight /></Link></Button>
+            </motion.div>
+            <motion.div className="hero-proof" initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}>
+              <span><ShieldCheck />Secure & reliable</span><span><Zap />Fast delivery</span><span><Globe />Worldwide service</span>
+            </motion.div>
+            <motion.div className="hero-location" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.08 }}>
+              <span>🇹🇿</span> Tanzania · prices in TZS
+            </motion.div>
+          </motion.div>
+          <HeroVisual services={heroServices} />
+        </div>
+        <div className="hero-pager" aria-hidden="true"><i /><i /><i /></div>
+      </section>
+
+      <div className="trust-bar"><div className="container trust-inner">{[
+        { Icon: ShieldCheck, title: 'Secure transactions', sub: 'Your balance, protected' },
+        { Icon: Zap, title: 'Faster delivery', sub: 'More work. Less waiting.' },
+        { Icon: Headphones, title: 'Expert support', sub: 'Real help when you need it' },
+        { Icon: Globe, title: 'Built for Tanzania & beyond', sub: 'Local payments · Prices in TZS' },
+      ].map(({ Icon, title, sub }) => <div key={title}><Icon /><span>{title}<small>{sub}</small></span></div>)}</div></div>
+
+      <div className="home-catalogue">
+        <RevealSection className="container section">
+          <div className="section-head"><div><p className="section-eyebrow">EXPLORE OUR SERVICES</p><h2>Our picks</h2></div><Link className="text-link" to="/services">Browse services<ArrowRight /></Link></div>
+          <div className="picks-grid">{[
+            { id: 'unlocktool', name: 'UNLOCK', accent: 'TOOL', sub: 'Licenses & renewals', brand: 'UnlockTool' },
+            { id: 'chimera', name: 'CHIMERA', accent: '', sub: 'Professional GSM solutions', brand: 'Chimera' },
+            { id: 'rental', name: 'TOOL', accent: 'RENTALS', sub: 'The tools you need, on demand', brand: 'TSM' },
+          ].map((pick) => <motion.article className="pick-card" key={pick.id} whileHover={reduced ? undefined : { y: -6, rotateX: 1.5 }}>
+            <div className="pick-banner"><ProductArt brand={pick.brand} /><div><h3>{pick.name} <span>{pick.accent}</span></h3><p>{pick.sub}</p></div></div>
+            {services.filter((service) => service.is_pick === pick.id).slice(0, 3).map((service) => <Link to="/services/$slug" params={{ slug: service.slug }} key={service.id} className="pick-row"><ProductArt brand={service.brand} small /><div><h4>{service.name}</h4><div className="pick-row-details"><span><Clock3 size={10} />{service.delivery_time}</span><strong>{money(service.price)}</strong></div></div></Link>)}
+          </motion.article>)}</div>
+        </RevealSection>
+
+        <RevealSection className="container section pt-0">
+          <div className="section-head"><div><p className="section-eyebrow">TRUSTED BY GSM PROFESSIONALS</p><h2>Most ordered services</h2></div><Link className="text-link" to="/services" search={{ sort: 'popular' }}>Browse all<ArrowRight /></Link></div>
+          <div className="product-grid">{popular.map((service, index) => <ServiceCard key={service.id} service={service} ranking index={index} />)}</div>
+        </RevealSection>
+      </div>
+
+      <RevealSection className="category-band section">
+        <div className="container"><div className="section-head"><div><p className="section-eyebrow">A SOLUTION FOR EVERY JOB</p><h2>Choose your service type</h2></div></div>
+          <div className="category-grid">{categories.map((category, index) => {
+            const Icon = [Smartphone, KeyRound, Layers, FolderDown][index] ?? Smartphone;
+            return <motion.div key={category.id} whileHover={reduced ? undefined : { y: -5 }}><Link to="/services" search={{ category: category.id }} className="category-item"><div className="category-icon"><Icon /><span className="badge">{services.filter((service) => service.category === category.id).length} services</span></div><h3>{category.name.toUpperCase()}</h3><p>{category.description}</p><span className="text-link">Explore services<ArrowRight /></span></Link></motion.div>;
+          })}</div>
+        </div>
+      </RevealSection>
+
+      <RevealSection className="container section">
+        <div className="section-head"><div><p className="section-eyebrow">STAY ONE STEP AHEAD</p><h2>Latest services</h2></div><Link className="text-link" to="/services">View all<ArrowRight /></Link></div>
+        <div className="product-grid">{services.filter((service) => service.is_new).slice(0, 8).map((service, index) => <ServiceCard key={service.id} service={service} index={index} />)}</div>
+      </RevealSection>
+
+      <RevealSection className="container pb-10">
+        <div className="notice flex flex-wrap items-center justify-between gap-4"><span className="flex items-center gap-3"><CheckCircle2 size={20} /><span><strong>SMART GSM SOLUTIONS. FAST RESULTS.</strong><br />The right tools, backed by people who understand your work.</span></span><Button asChild size="sm"><Link to="/support">Talk to our team<ArrowRight /></Link></Button></div>
+      </RevealSection>
+    </>
+  );
+}

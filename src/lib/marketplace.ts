@@ -2,7 +2,7 @@ import type { Tables } from '@/integrations/supabase/types';
 export type Service = Tables<'services'>;
 export type Order = Tables<'orders'>;
 export type Transaction = Tables<'wallet_transactions'>;
-export const brand = 'YUZOFASTERUNLOCKER';
+export const brand = 'TECHFIXUNLOCKER HUB';
 export const whatsapp = '255772940535';
 export const categories = [
  { id:'imei', name:'IMEI / SN Services', description:'Unlocking by IMEI & serial number', icon:'Smartphone'},

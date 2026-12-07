@@ -84,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "YUZOFASTERUNLOCKER" },
+      { title: "TECHFIXUNLOCKER HUB" },
       { name: "description", content: "Professional GSM unlocking, software licenses, tool rentals and firmware." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "YUZOFASTERUNLOCKER" },
+      { property: "og:title", content: "TECHFIXUNLOCKER HUB" },
       { property: "og:description", content: "Professional GSM unlocking, software licenses, tool rentals and firmware." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

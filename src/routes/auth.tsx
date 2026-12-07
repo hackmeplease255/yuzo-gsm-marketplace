@@ -1,4 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { AuthForm } from '@/components/marketplace/auth-form';
 import { head } from '@/lib/marketplace';
-export const Route=createFileRoute('/auth')({head:()=>head('Sign in','Sign in to your YUZOFASTERUNLOCKER account to manage GSM orders and wallet.'),component:()=> <AuthForm mode="login"/>});
+export const Route=createFileRoute('/auth')({head:()=>head('Sign in','Sign in to your TECHFIXUNLOCKER HUB account to manage GSM orders and wallet.'),component:()=> <AuthForm mode="login"/>});
