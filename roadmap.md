@@ -1,4 +1,5 @@
 # Marketplace roadmap
+- [ ] Match the five new references: blue pill navigation, richer mobile drawer and compact login/register popup
 - [x] Merge the V2 animated presentation and closer reference styling into the working app
 - [x] Replace the previous identity with TECHFIXUNLOCKER HUB across UI, logo, favicon and metadata
 - [x] Verify the upgraded homepage, menus, dashboard and order tracking in Chromium at mobile and desktop widths
