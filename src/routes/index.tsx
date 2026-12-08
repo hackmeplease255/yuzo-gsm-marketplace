@@ -105,7 +105,7 @@ function Home() {
             { id: 'unlocktool', name: 'UNLOCK', accent: 'TOOL', sub: 'Licenses & renewals', brand: 'UnlockTool' },
             { id: 'chimera', name: 'CHIMERA', accent: '', sub: 'Professional GSM solutions', brand: 'Chimera' },
             { id: 'rental', name: 'TOOL', accent: 'RENTALS', sub: 'The tools you need, on demand', brand: 'TSM' },
-          ].map((pick) => <motion.article className="pick-card" key={pick.id} whileHover={reduced ? undefined : { y: -6, rotateX: 1.5 }}>
+          ].map((pick) => <motion.article className="pick-card" key={pick.id} {...(reduced ? {} : { whileHover: { y: -6, rotateX: 1.5 } })}>
             <div className="pick-banner"><ProductArt brand={pick.brand} /><div><h3>{pick.name} <span>{pick.accent}</span></h3><p>{pick.sub}</p></div></div>
             {services.filter((service) => service.is_pick === pick.id).slice(0, 3).map((service) => <Link to="/services/$slug" params={{ slug: service.slug }} key={service.id} className="pick-row"><ProductArt brand={service.brand} small /><div><h4>{service.name}</h4><div className="pick-row-details"><span><Clock3 size={10} />{service.delivery_time}</span><strong>{money(service.price)}</strong></div></div></Link>)}
           </motion.article>)}</div>
@@ -121,7 +121,7 @@ function Home() {
         <div className="container"><div className="section-head"><div><p className="section-eyebrow">A SOLUTION FOR EVERY JOB</p><h2>Choose your service type</h2></div></div>
           <div className="category-grid">{categories.map((category, index) => {
             const Icon = [Smartphone, KeyRound, Layers, FolderDown][index] ?? Smartphone;
-            return <motion.div key={category.id} whileHover={reduced ? undefined : { y: -5 }}><Link to="/services" search={{ category: category.id }} className="category-item"><div className="category-icon"><Icon /><span className="badge">{services.filter((service) => service.category === category.id).length} services</span></div><h3>{category.name.toUpperCase()}</h3><p>{category.description}</p><span className="text-link">Explore services<ArrowRight /></span></Link></motion.div>;
+            return <motion.div key={category.id} {...(reduced ? {} : { whileHover: { y: -5 } })}><Link to="/services" search={{ category: category.id }} className="category-item"><div className="category-icon"><Icon /><span className="badge">{services.filter((service) => service.category === category.id).length} services</span></div><h3>{category.name.toUpperCase()}</h3><p>{category.description}</p><span className="text-link">Explore services<ArrowRight /></span></Link></motion.div>;
           })}</div>
         </div>
       </RevealSection>

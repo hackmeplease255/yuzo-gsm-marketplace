@@ -14,8 +14,7 @@ export function ServiceCard({ service, ranking = false, currency = 'TZS', index 
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.5, delay: reduced ? 0 : Math.min(index * 0.045, 0.28), ease: [0.16, 1, 0.3, 1] }}
-      whileHover={reduced ? undefined : { y: -7 }}
-      whileTap={reduced ? undefined : { scale: 0.985 }}
+      {...(reduced ? {} : { whileHover: { y: -7 }, whileTap: { scale: 0.985 } })}
     >
       <Link to="/services/$slug" params={{ slug: service.slug }} className="art-link" aria-label={service.name}>
         <ProductArt brand={service.brand} />

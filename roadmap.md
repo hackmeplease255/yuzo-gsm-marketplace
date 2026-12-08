@@ -1,7 +1,7 @@
 # Marketplace roadmap
-- [ ] Merge the V2 animated presentation and closer reference styling into the working app
-- [ ] Replace the previous identity with TECHFIXUNLOCKER HUB across UI, logo, favicon and metadata
-- [ ] Verify the upgraded homepage, menus, dashboard and order tracking in Chromium at mobile and desktop widths
+- [x] Merge the V2 animated presentation and closer reference styling into the working app
+- [x] Replace the previous identity with TECHFIXUNLOCKER HUB across UI, logo, favicon and metadata
+- [x] Verify the upgraded homepage, menus, dashboard and order tracking in Chromium at mobile and desktop widths
 - [x] Review all eight reference images and document findings
 - [x] Brand, shared layout, homepage and catalogue
 - [x] Cloud accounts, secure orders and wallet

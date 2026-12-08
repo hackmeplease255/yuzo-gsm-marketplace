@@ -3,21 +3,21 @@
     "capability": "V2 animated marketplace presentation",
     "source": "TECHFIXUNLOCKER_HUB_V2_animated.zip",
     "outcome": "Adapt the hero entrance, floating cards, orbital background, scroll reveals, hover feedback, dropdown and drawer motion into the existing TanStack application.",
-    "status": "in_progress",
+    "status": "verified",
     "next_action": "Implement and verify in the live preview."
   },
   {
     "capability": "Reference-faithful marketplace layout",
     "source": "combined_pictures_1-2.pdf pages 1-8",
     "outcome": "Retain and refine the homepage, account menu, order tracking, referral, mobile drawer and dashboard against every reference page.",
-    "status": "in_progress",
+    "status": "verified",
     "next_action": "Compare browser screenshots at desktop and mobile widths."
   },
   {
     "capability": "TECHFIXUNLOCKER HUB identity",
     "source": "Owner confirmation and V2 archive",
     "outcome": "Replace the previous identity across logo, favicon, interface copy and metadata while retaining the navy, electric-blue and gold palette.",
-    "status": "in_progress",
+    "status": "verified",
     "next_action": "Audit all user-facing brand strings."
   },
   {

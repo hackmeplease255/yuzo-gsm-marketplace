@@ -36,7 +36,7 @@ export function HeroVisual({ services }: { services: Service[] }) {
       <div className="hero-particles" aria-hidden="true">{Array.from({ length: 9 }, (_, index) => <i key={index} />)}</div>
       <motion.div
         className="hero-scene"
-        style={reduced ? undefined : { rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        {...(reduced ? {} : { style: { rotateX, rotateY, transformStyle: "preserve-3d" as const } })}
         initial={reduced ? false : { opacity: 0, scale: 0.92, y: 24 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
