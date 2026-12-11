@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import {
-  ArrowRight, ChevronDown, FolderDown, Gift, Globe, KeyRound, Layers, LockKeyhole,
+  ArrowRight, ChevronDown, FolderDown, Gift, Globe, KeyRound, Layers,
   LogOut, Menu, MessageCircle, Moon, ShieldCheck, Smartphone, Sun, UserPlus,
   UserRound, Wallet, X,
 } from 'lucide-react';
@@ -67,7 +67,7 @@ export function Header() {
         <div className="container nav-inner">
           <Link to="/" aria-label="TECHFIXUNLOCKER HUB home"><Logo /></Link>
           <nav className="desktop-nav" aria-label="Services">
-            {categories.slice(0, 3).map((category, index) => {
+            {categories.map((category, index) => {
               const Icon = categoryIcons[index] ?? Smartphone;
               return <Link key={category.id} to="/services" search={{ category: category.id }} className={`nav-category nav-category-${category.id}`}><Icon />{category.name}</Link>;
             })}
@@ -117,7 +117,11 @@ export function Header() {
           <div className="drawer-tool-cloud" aria-label="Popular GSM tools">
             {drawerTools.map((tool, index) => <Link to="/services" search={{ q: tool }} key={tool} onClick={() => setDrawer(false)} className={`drawer-tool drawer-tool-${index + 1}`}><ProductArt brand={tool} small /><span>{tool === 'TSM' ? 'TSM Tool' : tool}</span></Link>)}
           </div>
-          <div className="drawer-laptop" aria-hidden="true"><div><LockKeyhole /></div><span /></div>
+          <Link className="drawer-support" to="/support" onClick={() => setDrawer(false)}>
+            <span className="drawer-support-icon"><MessageCircle /></span>
+            <span className="drawer-support-copy"><strong>Need help?</strong><small>Chat with our support team</small></span>
+            <ArrowRight />
+          </Link>
           {user ? (
             <div className="drawer-section drawer-account"><h4>MY ACCOUNT</h4>{accountLinks.map(({ to, name, Icon }) => <Link key={to} to={to} className={to === '/wallet' ? 'drawer-wallet' : ''} onClick={() => setDrawer(false)}><Icon />{name}<ArrowRight /></Link>)}</div>
           ) : (
@@ -139,7 +143,7 @@ export function Footer() {
       <footer className="footer"><div className="container"><div className="footer-grid">
         <div className="footer-brand"><Logo /><p>YOUR GSM SERVICES. FASTER.</p><a className="footer-contact" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer"><MessageCircle size={15} />+255 772 940 535</a><Link className="footer-contact" to="/support"><ShieldCheck size={15} />Customer support</Link></div>
         <div><h4>Our services</h4><div className="footer-links">{categories.map((category) => <Link to="/services" search={{ category: category.id }} key={category.id}>{category.name}</Link>)}</div></div>
-        <div><h4>Your account</h4><div className="footer-links">{accountLinks.slice(0, 6).map((link) => <Link to={link.to} key={link.to}>{link.name}</Link>)}</div></div>
+        <div><h4>Your account</h4><div className="footer-links">{accountLinks.slice(0, 7).map((link) => <Link to={link.to} key={link.to}>{link.name}</Link>)}</div></div>
         <div><h4>Support & legal</h4><div className="footer-links"><Link to="/support">Contact & FAQ</Link><Link to="/demo">Explore account demo</Link><a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">WhatsApp support</a>{['terms', 'privacy', 'refund', 'delivery'].map((policy) => <Link key={policy} to="/legal/$policy" params={{ policy }}>{({ terms: 'Terms of Service', privacy: 'Privacy Policy', refund: 'Refund Policy', delivery: 'Delivery Policy' } as Record<string, string>)[policy]}</Link>)}</div></div>
       </div><div className="footer-bottom"><span>© {new Date().getFullYear()} TECHFIXUNLOCKER HUB. All rights reserved.</span><span>Secure payments · Tracked orders · Professional support</span><span>🇹🇿 Tanzania · English · TZS</span></div></div></footer>
       <a className="whatsapp-float" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer" aria-label="WhatsApp support" title="WhatsApp support"><MessageCircle size={25} /></a>

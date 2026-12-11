@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useSession } from './session';
 import { Button } from '@/components/ui/button';
 import { Logo } from './logo';
+import { MfaChallenge } from './mfa-challenge';
 
 type AuthMode = 'login' | 'register' | 'forgot' | 'reset';
 
@@ -32,6 +33,7 @@ export function AuthForm({ mode, presentation = 'page', onModeChange, onSuccess 
   const [error, setError] = useState('');
   const [recovery, setRecovery] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [mfaNeeded, setMfaNeeded] = useState(false);
   const navigate = useNavigate();
   const { user } = useSession();
   const modal = presentation === 'modal';
@@ -76,6 +78,11 @@ export function AuthForm({ mode, presentation = 'page', onModeChange, onSuccess 
       } else if (mode === 'login') {
         const result = await supabase.auth.signInWithPassword({ email, password });
         if (result.error) throw result.error;
+        const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (assurance?.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
+          setMfaNeeded(true);
+          return;
+        }
         onSuccess?.();
         await navigate({ to: '/dashboard' });
       } else if (mode === 'forgot') {
@@ -110,6 +117,19 @@ export function AuthForm({ mode, presentation = 'page', onModeChange, onSuccess 
 
   function switchMode(next: 'login' | 'register') {
     if (onModeChange) onModeChange(next);
+  }
+
+  if (mfaNeeded) {
+    return (
+      <div className={modal ? '' : 'auth-wrap'}>
+        <div className={`auth-form ${modal ? 'auth-form-modal' : ''}`}>
+          <MfaChallenge
+            onVerified={() => { setMfaNeeded(false); onSuccess?.(); void navigate({ to: '/dashboard' }); }}
+            onCancel={() => { setMfaNeeded(false); setError(''); }}
+          />
+        </div>
+      </div>
+    );
   }
 
   const formContent = (
