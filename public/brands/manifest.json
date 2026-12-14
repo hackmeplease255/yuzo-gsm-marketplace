@@ -1,0 +1,164 @@
+{
+  "unlocktool": {
+    "name": "UnlockTool",
+    "file": "unlocktool.png",
+    "source": "https://unlocktool.net/media/web_logo.png",
+    "kind": "official",
+    "width": 512,
+    "height": 104,
+    "notes": "Header logo from unlocktool.net"
+  },
+  "chimera": {
+    "name": "Chimera Tool",
+    "file": "chimera.png",
+    "source": "https://chimeratool.com/images/og.png",
+    "kind": "official",
+    "width": 640,
+    "height": 640,
+    "notes": "Official logo image from chimeratool.com"
+  },
+  "tsm": {
+    "name": "TSM Tool",
+    "file": "tsm.png",
+    "source": "https://tsm-tool.com/static/imgs/favicon/apple-touch-icon.png",
+    "kind": "official",
+    "width": 180,
+    "height": 180,
+    "notes": "Official TSM (Turbo Service Mobile) mark from tsm-tool.com"
+  },
+  "dftpro": {
+    "name": "DFT Pro Tool",
+    "file": "dftpro.png",
+    "source": "https://www.dftpro.com/include/images/dftlogo.png",
+    "kind": "official",
+    "width": 401,
+    "height": 395,
+    "notes": "Header logo from dftpro.com"
+  },
+  "phoenix": {
+    "name": "Phoenix Service Tool",
+    "file": "phoenix.png",
+    "source": "https://phoenixservicetool.com/apple-touch-icon.png",
+    "kind": "official",
+    "width": 180,
+    "height": 180,
+    "notes": "Official Phoenix mark from phoenixservicetool.com"
+  },
+  "amt": {
+    "name": "AMT Android Multi Tool",
+    "file": "amt.png",
+    "source": "https://androidmultitool.com/static/dist/img/logo.png",
+    "kind": "official",
+    "width": 640,
+    "height": 342,
+    "notes": "Header logo from androidmultitool.com"
+  },
+  "eftpro": {
+    "name": "EFT Pro",
+    "file": "eftpro.png",
+    "source": "https://efrp.app/assets/img/logoeft.png",
+    "kind": "official",
+    "width": 640,
+    "height": 400,
+    "notes": "EFT Pro logo from EFT official site efrp.app"
+  },
+  "053llm": {
+    "name": "053LLM",
+    "file": "053llm.png",
+    "source": "https://res.cloudinary.com/dbi9atr3d/image/upload/v1779912173/ChatGPT_Image_27_mai_2026_a%CC%80_20_01_57_msxg8j.png",
+    "kind": "official",
+    "width": 640,
+    "height": 640,
+    "notes": "Header logo asset served by 053llmtool.com"
+  },
+  "mdmfix": {
+    "name": "MDM Fix Tool",
+    "file": "mdmfix.png",
+    "source": "https://mdmfixtool.com/static/dist/img/logo.ico",
+    "kind": "official",
+    "width": 256,
+    "height": 256,
+    "notes": "Site logo from mdmfixtool.com (ICO 256px converted to PNG)"
+  },
+  "cerberus": {
+    "name": "Cerberus Tool",
+    "file": "cerberus.png",
+    "source": "https://cerberustoolpro.com/landing/tool-pro-box-v3.webp",
+    "kind": "official",
+    "width": 640,
+    "height": 640,
+    "notes": "Official Cerberus Tool Pro box packshot from cerberustoolpro.com"
+  },
+  "fenix": {
+    "name": "Fenix Tool",
+    "file": "fenix.png",
+    "source": "https://i.ibb.co/Q7c01W73/logo-1200x630.png",
+    "kind": "official",
+    "width": 640,
+    "height": 336,
+    "notes": "Official og:image logo referenced by fenixtoolpro.com"
+  },
+  "iapro": {
+    "name": "IAPro",
+    "file": "iapro.png",
+    "source": "https://static.dhrufusion.net/33a0feb1-5f83-4e6e-ad4e-c22870f0bbd8/2026/05/11/olR9tLPs_cd26933a-1b24-4bc3-8a33-26a51120d867.png",
+    "kind": "official",
+    "width": 640,
+    "height": 519,
+    "notes": "Official og:image logo from iapro.tools"
+  },
+  "iezpro": {
+    "name": "IEZPro",
+    "file": "iezpro.png",
+    "source": "https://iezpro.com/assets/media/branding/site_logo_1790776982.png",
+    "kind": "official",
+    "width": 640,
+    "height": 213,
+    "notes": "Site branding logo from iezpro.com"
+  },
+  "otix": {
+    "name": "OTIX Eraser",
+    "file": "otix.png",
+    "source": "https://www.otix.tools/wp-content/uploads/2025/10/OTIX.webp",
+    "kind": "official",
+    "width": 350,
+    "height": 100,
+    "notes": "Official OTIX logo from otix.tools"
+  },
+  "tecno": {
+    "name": "Tecno",
+    "file": "tecno.png",
+    "source": "https://d13pvy8xd75yde.cloudfront.net/global/x_new/logo.svg",
+    "kind": "official",
+    "width": 640,
+    "height": 146,
+    "notes": "Official TECNO wordmark SVG from tecno.com, rasterised to PNG"
+  },
+  "infinix": {
+    "name": "Infinix",
+    "file": "infinix.png",
+    "source": "https://tz.infinixmobility.com/ (inline header SVG)",
+    "kind": "official",
+    "width": 640,
+    "height": 139,
+    "notes": "Official Infinix wordmark from infinixmobility.com header, rasterised and recoloured white for dark UI"
+  },
+  "samsung": {
+    "name": "Samsung",
+    "file": "samsung.png",
+    "source": "https://www.samsung.com/etc.clientlibs/samsung/clientlibs/consumer/global/clientlib-common/resources/images/logo-square-letter.png",
+    "kind": "official",
+    "width": 500,
+    "height": 500,
+    "notes": "Official Samsung square letter logo from samsung.com"
+  },
+  "xiaomi": {
+    "name": "Xiaomi",
+    "file": "xiaomi.png",
+    "source": "https://i02.appmifile.com/111_operator_global/31/08/2026/ae311013b41b20d6f64e8515208749f9.png",
+    "kind": "official",
+    "width": 627,
+    "height": 627,
+    "notes": "Official Xiaomi 'mi' mark from mi.com og:image, cropped and squared"
+  }
+}

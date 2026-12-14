@@ -135,6 +135,7 @@ function Assistant() {
                 <Bot />
               </span>
               <p className="assistant-typing" aria-label="The assistant is typing">
+                <span>The assistant is typing</span>
                 <i />
                 <i />
                 <i />

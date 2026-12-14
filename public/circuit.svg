@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none">
+  <g stroke="#8fb8ff" stroke-width="1" opacity=".5">
+    <path d="M0 46h92l24 24h184" />
+    <path d="M0 214h58l22-22h96l24 24h100" />
+    <path d="M48 0v52l22 22v70" />
+    <path d="M232 0v38h68" />
+    <path d="M156 300v-62l22-22h122" />
+    <path d="M270 92v-20h30" />
+  </g>
+  <g fill="#8fb8ff" opacity=".55">
+    <circle cx="92" cy="46" r="2.5" />
+    <circle cx="116" cy="70" r="2.5" />
+    <circle cx="58" cy="214" r="2.5" />
+    <circle cx="80" cy="192" r="2.5" />
+    <circle cx="48" cy="52" r="2.5" />
+    <circle cx="70" cy="74" r="2.5" />
+    <circle cx="232" cy="38" r="2.5" />
+    <circle cx="156" cy="238" r="2.5" />
+    <circle cx="178" cy="216" r="2.5" />
+  </g>
+  <g stroke="#8fb8ff" stroke-width="1" opacity=".45">
+    <rect x="196" y="120" width="42" height="30" rx="4" />
+    <path
+      d="M206 120v-8M216 120v-8M226 120v-8M206 150v8M216 150v8M226 150v8M196 128h-8M196 138h-8M238 128h8M238 138h8"
+    />
+  </g>
+  <circle cx="217" cy="135" r="3" fill="#8fb8ff" opacity=".5" />
+</svg>

@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useState, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -12,29 +11,45 @@ import { ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
 import { money, type Service } from "@/lib/marketplace";
 import { ProductArt } from "./product-art";
 
+const MAX_CARDS = 7;
+
+/**
+ * 3D coverflow deck: one active card in front, its neighbours behind it on
+ * both sides. Every card keeps its identity, so positions move smoothly
+ * instead of remounting when the deck advances.
+ */
 export function HeroVisual({ services }: { services: Service[] }) {
-  const reduced = useReducedMotion();
-  const scene = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion() ?? false;
+  const deck = services.slice(0, MAX_CARDS);
+  const total = deck.length;
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const springX = useSpring(pointerX, { stiffness: 110, damping: 20 });
   const springY = useSpring(pointerY, { stiffness: 110, damping: 20 });
-  const rotateX = useTransform(springY, [-0.5, 0.5], [7, -7]);
-  const rotateY = useTransform(springX, [-0.5, 0.5], [-8, 8]);
-  const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const pages = Math.max(1, Math.ceil(services.length / 3));
-  const featured = [0, 1, 2]
-    .map((offset) => services[(slide * 3 + offset) % services.length])
-    .filter((service): service is Service => Boolean(service));
-  const positions = ["left", "main", "right"];
+  const rotateX = useTransform(springY, [-0.5, 0.5], [6, -6]);
+  const rotateY = useTransform(springX, [-0.5, 0.5], [-7, 7]);
 
   useEffect(() => {
-    if (pages < 2) return;
-    if (reduced || paused) return;
-    const timer = window.setInterval(() => setSlide((current) => (current + 1) % pages), 6500);
+    if (total < 2 || reduced || paused) return;
+    const timer = window.setInterval(() => {
+      setActive((current) => (current + 1) % total);
+    }, 4600);
     return () => window.clearInterval(timer);
-  }, [pages, paused, reduced]);
+  }, [total, paused, reduced]);
+
+  useEffect(() => {
+    if (active >= total) setActive(0);
+  }, [active, total]);
+
+  function relative(index: number) {
+    let distance = index - active;
+    if (distance > total / 2) distance -= total;
+    if (distance <= -total / 2) distance += total;
+    return distance;
+  }
 
   function tilt(event: PointerEvent<HTMLDivElement>) {
     if (reduced || event.pointerType !== "mouse") return;
@@ -48,6 +63,8 @@ export function HeroVisual({ services }: { services: Service[] }) {
     pointerY.set(0);
   }
 
+  const current = deck[active];
+
   return (
     <div
       className="hero-visual"
@@ -57,7 +74,6 @@ export function HeroVisual({ services }: { services: Service[] }) {
         setPaused(false);
       }}
       onPointerEnter={() => setPaused(true)}
-      ref={scene}
     >
       <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
       <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
@@ -71,51 +87,48 @@ export function HeroVisual({ services }: { services: Service[] }) {
         {...(reduced
           ? {}
           : { style: { rotateX, rotateY, transformStyle: "preserve-3d" as const } })}
-        initial={reduced ? false : { opacity: 0, scale: 0.92, y: 24 }}
+        initial={reduced ? false : { opacity: 0, scale: 0.94, y: 26 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
-        <AnimatePresence initial={false}>
-          {featured.map((service, index) => {
-            const position = positions[index] ?? "right";
-            return (
-              <motion.div
-                className={`hero-service hero-service-${position}`}
-                key={`${service.id}-${slide}`}
-                initial={
-                  reduced
-                    ? false
-                    : { opacity: 0, y: 24, rotate: index === 0 ? -10 : index === 2 ? 10 : 0 }
-                }
-                animate={
-                  reduced
-                    ? { opacity: 1 }
-                    : {
-                        opacity: 1,
-                        y: [0, index === 1 ? -11 : -7, 0],
-                        rotate: index === 0 ? -7 : index === 2 ? 7 : 0,
-                      }
-                }
-                exit={{ opacity: 0, y: -16, transition: { duration: 0.24 } }}
-                transition={
-                  reduced
-                    ? { duration: 0 }
-                    : {
-                        opacity: { duration: 0.45, delay: index * 0.07 },
-                        y: {
-                          duration: 5 + index,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                          delay: index * 0.5,
-                        },
-                        rotate: { duration: 0.6, delay: index * 0.07 },
-                      }
-                }
-              >
+        {deck.map((service, index) => {
+          const distance = relative(index);
+          const depth = Math.min(Math.abs(distance), 3);
+          const isActive = distance === 0;
+          const visible = Math.abs(distance) <= 1;
+          return (
+            <motion.div
+              className={`hero-service hero-service-slot${isActive ? " is-active" : ""}`}
+              key={service.id}
+              aria-hidden={!visible}
+              initial={false}
+              animate={{
+                x: `${distance * 72}%`,
+                rotateY: reduced ? 0 : distance * -24,
+                rotateZ: reduced ? 0 : distance * 3.5,
+                z: reduced ? 0 : -depth * 130,
+                scale: 1 - depth * 0.1,
+                opacity: visible ? 1 : 0,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 115,
+                damping: 19,
+                mass: 0.9,
+                opacity: { duration: 0.3 },
+              }}
+              style={{
+                zIndex: 10 - depth,
+                transformPerspective: 1100,
+                pointerEvents: visible ? "auto" : "none",
+              }}
+            >
+              <div className={`hero-service-float${isActive ? " is-active" : ""}`}>
                 <Link
                   to="/services/$slug"
                   params={{ slug: service.slug }}
                   aria-label={`View ${service.name}`}
+                  tabIndex={isActive ? 0 : -1}
                 >
                   <ProductArt brand={service.brand} />
                   <div className="hero-service-info">
@@ -132,34 +145,37 @@ export function HeroVisual({ services }: { services: Service[] }) {
                     </div>
                   </div>
                 </Link>
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
+              </div>
+            </motion.div>
+          );
+        })}
         <motion.div
           className="hero-ready-chip"
           initial={reduced ? false : { opacity: 0, y: 12, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.95, type: "spring", stiffness: 220, damping: 17 }}
+          transition={{ delay: 0.9, type: "spring", stiffness: 220, damping: 17 }}
         >
           <CheckCircle2 /> Order tracking · Ready <ArrowUpRight />
         </motion.div>
       </motion.div>
-      {pages > 1 && (
+      {total > 1 && (
         <div className="hero-pager" role="tablist" aria-label="Featured services">
-          {Array.from({ length: pages }, (_, index) => (
+          {deck.map((service, index) => (
             <button
-              key={index}
+              key={service.id}
               type="button"
               role="tab"
-              aria-selected={index === slide}
-              aria-label={`Show featured services, page ${index + 1}`}
-              className={index === slide ? "active" : ""}
-              onClick={() => setSlide(index)}
+              aria-selected={index === active}
+              aria-label={`Show ${service.name}`}
+              className={index === active ? "active" : ""}
+              onClick={() => setActive(index)}
             />
           ))}
         </div>
       )}
+      <span className="screen-reader-only" aria-live="polite">
+        {current ? `${current.name}, ${money(current.price)}` : ""}
+      </span>
     </div>
   );
 }

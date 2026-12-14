@@ -21,6 +21,8 @@ import { head, categories, money } from "@/lib/marketplace";
 import { ServiceCard } from "@/components/marketplace/service-card";
 import { ProductArt } from "@/components/marketplace/product-art";
 import { HeroVisual } from "@/components/marketplace/hero-visual";
+import { CircuitBackground } from "@/components/marketplace/circuit-background";
+import { SocialProof } from "@/components/marketplace/social-proof";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
 
 export const Route = createFileRoute("/")({
@@ -36,25 +38,40 @@ export const Route = createFileRoute("/")({
 });
 
 const paymentFlags = [
-  { name: "Tanzania", flag: "🇹🇿" },
-  { name: "Kenya", flag: "🇰🇪" },
-  { name: "Uganda", flag: "🇺🇬" },
-  { name: "Rwanda", flag: "🇷🇼" },
-  { name: "Burundi", flag: "🇧🇮" },
-  { name: "Zambia", flag: "🇿🇲" },
-  { name: "Malawi", flag: "🇲🇼" },
-  { name: "Mozambique", flag: "🇲🇿" },
-  { name: "DR Congo", flag: "🇨🇩" },
-  { name: "Zimbabwe", flag: "🇿🇼" },
+  { name: "Tanzania", code: "tz", currency: "TZS" },
+  { name: "Kenya", code: "ke", currency: "KES" },
+  { name: "Uganda", code: "ug", currency: "UGX" },
+  { name: "Rwanda", code: "rw", currency: "RWF" },
+  { name: "Burundi", code: "bi", currency: "BIF" },
+  { name: "Zambia", code: "zm", currency: "ZMW" },
+  { name: "Malawi", code: "mw", currency: "MWK" },
+  { name: "Mozambique", code: "mz", currency: "MZN" },
+  { name: "DR Congo", code: "cd", currency: "CDF" },
+  { name: "Zimbabwe", code: "zw", currency: "USD" },
 ];
 
-const paymentCoins = [
-  { sign: "₿", name: "Bitcoin" },
-  { sign: "₮", name: "Tether" },
-  { sign: "BNB", name: "BNB" },
-  { sign: "Ξ", name: "Ethereum" },
-  { sign: "TRX", name: "TRON" },
+const selectedRegion = { country: "Tanzania", code: "tz", currency: "TZS" };
+const flagRows = [paymentFlags.slice(0, 5), paymentFlags.slice(5)];
+
+const paymentMethods = [
+  { name: "Airtel Money", mark: "airtel", tone: "airtel", icon: false },
+  { name: "M-Pesa", mark: "M-PESA", tone: "mpesa", icon: false },
+  { name: "Mixx by Yas", mark: "mixx", tone: "mixx", icon: false },
+  { name: "Bank transfer", mark: "Bank", tone: "bank", icon: true },
+  { name: "Crypto", mark: "₿", tone: "crypto", icon: false },
 ];
+
+function BankMark() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="bank-mark">
+      <path d="M12 3 21 8.2H3z" fill="currentColor" opacity="0.95" />
+      <path
+        d="M5.4 9.6h2.5v8H5.4zM10.7 9.6h2.6v8h-2.6zM16 9.6h2.5v8H16zM3.2 18.4h17.6v2.2H3.2z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 function AnimatedLine({
   text,
@@ -65,32 +82,23 @@ function AnimatedLine({
   offset: number;
   reduced: boolean;
 }) {
-  let index = 0;
   const words = text.split(" ");
   return (
     <span className="headline-line" aria-hidden="true">
       {words.map((word, wordIndex) => (
-        <span className="headline-word" key={`${word}-${wordIndex}`}>
-          {Array.from(word).map((character, charIndex) => {
-            const delay = offset + index * 0.022;
-            index += 1;
-            return (
-              <motion.span
-                className="headline-char"
-                key={`${character}-${charIndex}`}
-                initial={reduced ? false : { opacity: 0, y: 24, rotateX: -65 }}
-                animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: reduced ? 0 : delay,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-              >
-                {character}
-              </motion.span>
-            );
-          })}
-        </span>
+        <motion.span
+          className="headline-word"
+          key={`${word}-${wordIndex}`}
+          initial={reduced ? false : { opacity: 0, y: 18, rotateX: -38 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{
+            duration: 0.5,
+            delay: reduced ? 0 : offset + wordIndex * 0.07,
+            ease: [0.16, 1, 0.3, 1],
+          }}
+        >
+          {word}
+        </motion.span>
       ))}
     </span>
   );
@@ -123,6 +131,7 @@ function Home() {
     <>
       <section className="hero">
         <div className="hero-grid-background" aria-hidden="true" />
+        <CircuitBackground />
         <div className="container hero-layout">
           <motion.div
             className="hero-content"
@@ -169,28 +178,61 @@ function Home() {
             >
               <div className="hero-payments-top">
                 <span className="hero-location">
-                  <span aria-hidden="true">🇹🇿</span> Tanzania · prices in TZS
+                  <img src={`/flags/${selectedRegion.code}.svg`} alt="" />
+                  <strong>{selectedRegion.country}</strong>
+                  <span>
+                    · prices in <b>{selectedRegion.currency}</b>
+                  </span>
                 </span>
-                <ul className="hero-coins" aria-label="Crypto payments accepted">
-                  {paymentCoins.map((coin) => (
-                    <li key={coin.name} title={coin.name}>
-                      {coin.sign}
+                <ul className="hero-coins" aria-label="Payments accepted">
+                  {paymentMethods.map((method) => (
+                    <li
+                      key={method.name}
+                      className={`pay-${method.tone}`}
+                      title={method.name}
+                      aria-label={method.name}
+                    >
+                      <span>{method.icon ? <BankMark /> : method.mark}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <ul className="hero-flags" aria-label="Local payments across Africa">
-                {paymentFlags.map((country) => (
-                  <li key={country.name} title={country.name}>
-                    <span aria-hidden="true">{country.flag}</span>
-                  </li>
+              <div className="hero-flag-rails" aria-label="Local payments across Africa">
+                {flagRows.map((row, rowIndex) => (
+                  <ul
+                    className={`hero-flag-row${rowIndex === 1 ? " is-offset" : ""}`}
+                    key={`row-${rowIndex}`}
+                  >
+                    {row.map((country) => (
+                      <li
+                        key={country.name}
+                        title={country.name}
+                        className={country.code === selectedRegion.code ? "is-selected" : ""}
+                      >
+                        <span className="hero-flag-art">
+                          <img
+                            src={`/flags/${country.code}.svg`}
+                            alt={country.name}
+                            loading="lazy"
+                          />
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 ))}
-              </ul>
+                <span className="hero-flag-bus" aria-hidden="true" />
+                <span className="hero-flag-link" aria-hidden="true">
+                  <i />
+                  <i />
+                </span>
+              </div>
             </motion.div>
           </motion.div>
           <HeroVisual services={heroServices} />
         </div>
       </section>
+
+      <SocialProof />
 
       <div className="trust-bar">
         <div className="container trust-inner">
@@ -297,7 +339,7 @@ function Home() {
           <div className="section-head">
             <div>
               <p className="section-eyebrow">TRUSTED BY GSM PROFESSIONALS</p>
-              <h2>Most popular services</h2>
+              <h2>Most ordered services</h2>
             </div>
             <Link className="text-link" to="/services" search={{ sort: "popular" }}>
               Browse all
@@ -351,7 +393,7 @@ function Home() {
         <div className="section-head">
           <div>
             <p className="section-eyebrow">STAY ONE STEP AHEAD</p>
-            <h2>Freshly added services</h2>
+            <h2>Latest services</h2>
           </div>
           <Link className="text-link" to="/services">
             View all
@@ -378,7 +420,7 @@ function Home() {
               The right tools, backed by people who understand your work.
             </span>
           </span>
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="gold-button">
             <Link to="/support">
               Talk to our team
               <ArrowRight />

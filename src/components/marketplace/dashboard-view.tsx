@@ -1,9 +1,288 @@
-import { useState } from 'react';
-import { Link } from '@tanstack/react-router';
-import { ResponsiveContainer, AreaChart,Area,Tooltip } from 'recharts';
-import { Wallet,LockKeyhole,ShoppingBag,CheckCircle2,Clock3,ReceiptText,ArrowRight,Gift,Code2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { money,type Order,type Service,type Transaction } from '@/lib/marketplace';
-import { OrderRow,OrderTracking } from './orders-view';
-import { AnimatedNumber } from './animated-number';
-export function DashboardView({name,wallet,orders,transactions,services,demo=false}:{name:string;wallet:{available:number;locked:number;total_deposits:number;total_spent:number};orders:Order[];transactions:Transaction[];services:Service[];demo?:boolean}){const [selected,setSelected]=useState<Order|null>(null);const successful=orders.filter(o=>o.status==='success').length;const pending=orders.filter(o=>['pending','processing','claim'].includes(o.status)).length;const decided=orders.filter(o=>['success','rejected'].includes(o.status)).length;const rate=decided?Math.round(successful/decided*100):0;const now=new Date();const points=Array.from({length:14},(_,i)=>{const date=new Date(now.getFullYear(),now.getMonth(),now.getDate()-13+i);return {name:date.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),orders:orders.filter(o=>new Date(o.created_at).toDateString()===date.toDateString()).length};});return <><div className="account-title"><div><h1>Dashboard</h1><p>Welcome back, {name}.</p></div><Button asChild className="gold-button" size="sm"><Link to={demo?'/demo':'/wallet'} search={demo?{view:'wallet'}:{}}><Wallet/>Add balance</Link></Button></div><div className="dashboard-stats">{[{label:'Available balance',value:wallet.available,cash:true,sub:'Ready for your next order',Icon:Wallet},{label:'Locked balance',value:wallet.locked,cash:true,sub:'Funds reserved for processing',Icon:LockKeyhole},{label:'Total orders',value:orders.length,cash:false,sub:'Across all services',Icon:ShoppingBag},{label:'Successful orders',value:successful,cash:false,sub:'Completed by our team',Icon:CheckCircle2},{label:'Pending orders',value:pending,cash:false,sub:'We’re working on it',Icon:Clock3},{label:'Total deposits',value:wallet.total_deposits,cash:true,sub:`${transactions.length} transactions`,Icon:ReceiptText}].map(s=><div className="stat-card" key={s.label}><div className="stat-label"><span>{s.label}</span><s.Icon/></div><div className="stat-value">{s.cash?<AnimatedNumber value={s.value} format={money}/>:<AnimatedNumber value={s.value}/>}</div><small>{s.sub}</small></div>)}</div><div className="dashboard-chart"><div className="chart-head"><div><h3>Activity over the last 14 days</h3><p>{orders.filter(o=>new Date(o.created_at).getMonth()===now.getMonth()).length} orders this month</p></div><span className="badge">Orders</span></div><div className="chart-area"><ResponsiveContainer width="100%" height="100%"><AreaChart data={points} margin={{top:10,right:6,bottom:0,left:6}}><defs><linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--electric)" stopOpacity={.5}/><stop offset="100%" stopColor="var(--electric)" stopOpacity={.01}/></linearGradient></defs><Tooltip content={({active,payload})=>active&&payload?.[0]?<span className="badge">{String(payload[0].payload.name)} · {String(payload[0].value)} orders</span>:null}/><Area type="monotone" dataKey="orders" stroke="var(--electric)" strokeWidth={3} fill="url(#activityFill)" isAnimationActive={false}/></AreaChart></ResponsiveContainer></div><div className="chart-foot"><span>{points[0]?.name}</span><span>Today · {points.at(-1)?.orders}</span></div></div><div className="dashboard-grid"><div className="panel"><div className="panel-title"><h3>Recent orders</h3><Link to={demo?'/demo':'/orders'} search={demo?{view:'orders'}:{}} className="text-link">View all<ArrowRight/></Link></div><div className="status-tabs"><span>Processing {orders.filter(o=>o.status==='processing').length}</span><span>Pending {orders.filter(o=>o.status==='pending').length}</span><span>Success {successful}</span><span>Rejected {orders.filter(o=>o.status==='rejected').length}</span></div>{orders.slice(0,6).map(o=><OrderRow key={o.id} order={o} services={services} onSelect={setSelected}/>)}{!orders.length&&<div className="orders-empty">Your orders will appear here.<br/><Link to="/services" className="text-link mt-3">Place your first order<ArrowRight/></Link></div>}</div><div className="dashboard-side"><div className="panel"><div className="panel-title"><h3>Success rate</h3><CheckCircle2 size={17} className="text-success"/></div><div className="success-rate">{rate}<span className="text-base text-muted-foreground"> %</span></div><div className="success-meter"><div className="bg-success h-full" ref={el=>{if(el)el.style.width=`${rate}%`;}}/></div><div className="metric-row"><span>Total orders</span><strong>{orders.length}</strong></div><div className="metric-row"><span>Total spending</span><strong>{money(wallet.total_spent)}</strong></div><div className="metric-row"><span>Average order</span><strong>{money(orders.length?Math.round(wallet.total_spent/orders.length):0)}</strong></div></div><div className="panel"><div className="panel-title"><h3>Movements</h3><Link to={demo?'/demo':'/transactions'} search={demo?{view:'transactions'}:{}} className="text-link">View all<ArrowRight/></Link></div>{transactions.slice(0,4).map(t=><div className="transaction-row" key={t.id}><span>{t.description}<small>{new Date(t.created_at).toLocaleDateString('en-GB')}</small></span><strong className={t.amount>0?'credit':''}>{t.amount>0?'+':''}{money(t.amount)}</strong></div>)}{!transactions.length&&<p className="text-xs text-muted-foreground">No wallet movements yet.</p>}</div></div></div><div className="dashboard-promos"><div className="promo-item"><Gift/><div><h4>Invite your friends to TECHFIX</h4><p>Share your personal referral link and track your invitations.</p><Link className="text-link" to="/referral">Invite my friends<ArrowRight/></Link></div></div><div className="promo-item"><Code2/><div><h4>Professional reseller access</h4><p>Talk to our team about bulk services and reseller partnerships.</p><Link className="text-link" to="/support">Contact our team<ArrowRight/></Link></div></div></div><OrderTracking order={selected} services={services} onClose={()=>setSelected(null)} demo={demo}/></>;}
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { ResponsiveContainer, AreaChart, Area, Tooltip } from "recharts";
+import {
+  Wallet,
+  LockKeyhole,
+  ShoppingBag,
+  CheckCircle2,
+  ReceiptText,
+  ArrowRight,
+  Gift,
+  Code2,
+  ArrowDownLeft,
+  ArrowUpRight,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { money, type Order, type Service, type Transaction } from "@/lib/marketplace";
+import { OrderRow, OrderTracking } from "./orders-view";
+import { AnimatedNumber } from "./animated-number";
+
+export function DashboardView({
+  name,
+  wallet,
+  orders,
+  transactions,
+  services,
+  demo = false,
+}: {
+  name: string;
+  wallet: { available: number; locked: number; total_deposits: number; total_spent: number };
+  orders: Order[];
+  transactions: Transaction[];
+  services: Service[];
+  demo?: boolean;
+}) {
+  const [selected, setSelected] = useState<Order | null>(null);
+  const successful = orders.filter((o) => o.status === "success").length;
+  const rejected = orders.filter((o) => ["rejected", "refunded"].includes(o.status)).length;
+  const decided = orders.filter((o) => ["success", "rejected"].includes(o.status)).length;
+  const rate = decided ? Math.round((successful / decided) * 100) : 0;
+  const now = new Date();
+  const thisMonth = orders.filter(
+    (o) => new Date(o.created_at).getMonth() === now.getMonth(),
+  ).length;
+  const points = Array.from({ length: 14 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 13 + i);
+    return {
+      name: date.toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+      orders: orders.filter((o) => new Date(o.created_at).toDateString() === date.toDateString())
+        .length,
+    };
+  });
+  const segments = Math.max(decided, 1);
+  const greenSegments = Math.round((rate / 100) * segments);
+  return (
+    <>
+      <section className="dashboard-hero">
+        <div className="dashboard-hero-top">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back, {name}.</p>
+          </div>
+          <span className="dashboard-hero-badge">
+            <ShoppingBag />
+            {orders.length} total orders
+          </span>
+        </div>
+        <div className="dashboard-balance">
+          <div>
+            <span className="dh-label">AVAILABLE BALANCE</span>
+            <strong className="dh-value">
+              <AnimatedNumber value={wallet.available} format={(value) => money(value)} />
+            </strong>
+          </div>
+          <Button asChild className="gold-button" size="sm">
+            <Link to={demo ? "/demo" : "/wallet"} search={demo ? { view: "wallet" } : {}}>
+              <Wallet />
+              Add balance
+            </Link>
+          </Button>
+        </div>
+        <div className="dh-meta">
+          <div>
+            <small>
+              <LockKeyhole /> LOCKED BALANCE
+            </small>
+            <strong>{money(wallet.locked)}</strong>
+          </div>
+          <div>
+            <small>
+              <ReceiptText /> TOTAL RECEIPTS
+            </small>
+            <strong>{money(wallet.total_deposits)}</strong>
+          </div>
+          <div>
+            <small>
+              <CheckCircle2 /> SUCCESS RATE
+            </small>
+            <strong>{rate}%</strong>
+          </div>
+        </div>
+        <div className="dashboard-activity">
+          <div className="chart-head">
+            <div>
+              <p>ACTIVITY OVER THE LAST 14 DAYS</p>
+              <h3>{thisMonth} orders this month</h3>
+            </div>
+            <span className="badge">{points.at(-1)?.name}</span>
+          </div>
+          <div className="chart-area">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={points} margin={{ top: 10, right: 6, bottom: 0, left: 6 }}>
+                <defs>
+                  <linearGradient id="activityFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--electric)" stopOpacity={0.55} />
+                    <stop offset="100%" stopColor="var(--electric)" stopOpacity={0.01} />
+                  </linearGradient>
+                </defs>
+                <Tooltip
+                  content={({ active, payload }) =>
+                    active && payload?.[0] ? (
+                      <span className="badge">
+                        {String(payload[0].payload.name)} · {String(payload[0].value)} orders
+                      </span>
+                    ) : null
+                  }
+                />
+                <Area
+                  type="monotone"
+                  dataKey="orders"
+                  stroke="var(--electric)"
+                  strokeWidth={3}
+                  fill="url(#activityFill)"
+                  isAnimationActive={false}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+          <div className="chart-foot">
+            <span>{points[0]?.name}</span>
+            <span>Today · {points.at(-1)?.orders} orders</span>
+          </div>
+        </div>
+      </section>
+
+      <div className="dashboard-grid">
+        <div className="panel">
+          <div className="panel-title">
+            <h3>Recent orders</h3>
+            <Link
+              to={demo ? "/demo" : "/orders"}
+              search={demo ? { view: "orders" } : {}}
+              className="text-link"
+            >
+              View all
+              <ArrowRight />
+            </Link>
+          </div>
+          <div className="status-tabs">
+            <span>In progress {orders.filter((o) => o.status === "processing").length}</span>
+            <span>Waiting {orders.filter((o) => o.status === "pending").length}</span>
+            <span>Success {successful}</span>
+            <span>Rejected {orders.filter((o) => o.status === "rejected").length}</span>
+          </div>
+          {orders.slice(0, 6).map((o) => (
+            <OrderRow key={o.id} order={o} services={services} onSelect={setSelected} />
+          ))}
+          {!orders.length && (
+            <div className="orders-empty">
+              Your orders will appear here.
+              <br />
+              <Link to="/services" className="text-link mt-3">
+                Place your first order
+                <ArrowRight />
+              </Link>
+            </div>
+          )}
+        </div>
+        <div className="dashboard-side">
+          <div className="panel">
+            <div className="panel-title">
+              <h3>Success rate</h3>
+              <CheckCircle2 size={17} className="text-success" />
+            </div>
+            <div className="success-rate">
+              {rate}
+              <span className="text-base text-muted-foreground"> %</span>
+            </div>
+            <div className="success-segments" aria-hidden="true">
+              {Array.from({ length: Math.min(segments, 24) }, (_, index) => (
+                <i key={index} className={index < greenSegments ? "seg-success" : "seg-lost"} />
+              ))}
+            </div>
+            <div className="success-legend">
+              <span>
+                <i className="dot-success" /> {successful} successful
+              </span>
+              <span>
+                <i className="dot-lost" /> {rejected} rejected, refunded
+              </span>
+            </div>
+            <div className="metric-row">
+              <span>Total orders</span>
+              <strong>{orders.length}</strong>
+            </div>
+            <div className="metric-row">
+              <span>Spent</span>
+              <strong>{money(wallet.total_spent)}</strong>
+            </div>
+            <div className="metric-row">
+              <span>Avg. order</span>
+              <strong>
+                {money(orders.length ? Math.round(wallet.total_spent / orders.length) : 0)}
+              </strong>
+            </div>
+          </div>
+          <div className="panel">
+            <div className="panel-title">
+              <h3>Movements</h3>
+              <Link
+                to={demo ? "/demo" : "/transactions"}
+                search={demo ? { view: "transactions" } : {}}
+                className="text-link"
+              >
+                View all
+                <ArrowRight />
+              </Link>
+            </div>
+            {transactions.slice(0, 4).map((t) => (
+              <div className="transaction-row" key={t.id}>
+                <span className="transaction-name">
+                  <span className={t.amount > 0 ? "tx-icon credit" : "tx-icon"}>
+                    {t.amount > 0 ? <ArrowDownLeft size={12} /> : <ArrowUpRight size={12} />}
+                  </span>
+                  <span>
+                    {t.description}
+                    <small>{new Date(t.created_at).toLocaleDateString("en-GB")}</small>
+                  </span>
+                </span>
+                <strong className={t.amount > 0 ? "credit" : ""}>
+                  {t.amount > 0 ? "+" : ""}
+                  {money(t.amount)}
+                </strong>
+              </div>
+            ))}
+            {!transactions.length && (
+              <p className="text-xs text-muted-foreground">No wallet movements yet.</p>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="dashboard-promos">
+        <div className="promo-item">
+          <Gift />
+          <div>
+            <h4>Invite your friends to TECHFIXUNLOCKER HUB</h4>
+            <p>
+              Earn 1% of every friend&apos;s first top-up, up to 1 000 TZS as soon as your friend
+              makes their first top-up.
+            </p>
+            <Link className="text-link" to="/referral">
+              Invite my friends
+              <ArrowRight />
+            </Link>
+          </div>
+        </div>
+        <div className="promo-item">
+          <Code2 />
+          <div>
+            <h4>Reseller API</h4>
+            <p>Sell your own mobile software and place orders automatically through our API.</p>
+            <Link className="text-link" to="/support">
+              Activate my account
+              <ArrowRight />
+            </Link>
+          </div>
+        </div>
+      </div>
+      <OrderTracking
+        order={selected}
+        orders={orders}
+        services={services}
+        onClose={() => setSelected(null)}
+        demo={demo}
+      />
+    </>
+  );
+}
