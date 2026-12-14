@@ -65,7 +65,10 @@ export function ToolCarousel() {
                 opacity: Math.abs(distance) <= 1 ? 1 : 0.34,
               }}
               transition={{ type: "spring", stiffness: 150, damping: 20 }}
-              style={{ zIndex: 5 - depth, pointerEvents: Math.abs(distance) <= 1 ? "auto" : "none" }}
+              style={{
+                zIndex: 5 - depth,
+                pointerEvents: Math.abs(distance) <= 1 ? "auto" : "none",
+              }}
               aria-hidden={Math.abs(distance) > 1}
             >
               <Link

@@ -50,11 +50,7 @@ export function CircuitBackground() {
         </g>
         <g className="circuit-pulses">
           {traces.slice(0, 4).map((trace, index) => (
-            <path
-              key={index}
-              d={trace}
-              style={{ animationDelay: `${index * -2.4}s` }}
-            />
+            <path key={index} d={trace} style={{ animationDelay: `${index * -2.4}s` }} />
           ))}
         </g>
       </svg>

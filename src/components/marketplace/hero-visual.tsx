@@ -1,12 +1,6 @@
 import { useEffect, useState, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
 import { money, type Service } from "@/lib/marketplace";
 import { ProductArt } from "./product-art";
