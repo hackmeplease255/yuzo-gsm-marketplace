@@ -10,8 +10,8 @@ export function Preloader() {
 
   useEffect(() => {
     const start = Date.now();
-    const min = reduced ? 0 : 900;
-    const max = window.setTimeout(() => setDone(true), 6000);
+    const min = reduced ? 0 : 600;
+    const max = window.setTimeout(() => setDone(true), 1800);
     const previousBody = document.body.style.overflow;
     const previousHtml = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";

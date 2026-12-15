@@ -1,4 +1,4 @@
-import { useEffect, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
@@ -18,6 +18,18 @@ export function HeroVisual({ services }: { services: Service[] }) {
   const total = deck.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [signal, setSignal] = useState(0);
+  const booted = useRef(false);
+
+  /* Every time the deck turns, fire the reference-style signal: a bright packet
+     leaves the circuit board and lands on the card that is taking focus. */
+  useEffect(() => {
+    if (!booted.current) {
+      booted.current = true;
+      return;
+    }
+    setSignal((count) => count + 1);
+  }, [active]);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -76,6 +88,9 @@ export function HeroVisual({ services }: { services: Service[] }) {
           <i key={index} />
         ))}
       </div>
+      {signal > 0 && !reduced && (
+        <span key={signal} className="hero-deck-signal" aria-hidden="true" />
+      )}
       <motion.div
         className="hero-scene"
         {...(reduced
@@ -98,9 +113,9 @@ export function HeroVisual({ services }: { services: Service[] }) {
               initial={false}
               animate={{
                 x: `${distance * 72}%`,
-                rotateY: reduced ? 0 : distance * -24,
-                rotateZ: reduced ? 0 : distance * 3.5,
-                z: reduced ? 0 : -depth * 130,
+                rotateY: reduced ? 0 : distance * -12,
+                rotateZ: reduced ? 0 : distance * 5,
+                z: reduced ? 0 : -depth * 110,
                 scale: 1 - depth * 0.1,
                 opacity: visible ? 1 : 0,
               }}

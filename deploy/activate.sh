@@ -23,7 +23,7 @@ systemctl restart techfixunlocker
 
 code="000"
 for _ in $(seq 1 25); do
-  code="$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $HOST_CHECK" http://127.0.0.1/ || true)"
+  code="$(curl -sL -o /dev/null -w '%{http_code}' -H "Host: $HOST_CHECK" http://127.0.0.1/ || true)"
   if [ "$code" = "200" ]; then
     break
   fi

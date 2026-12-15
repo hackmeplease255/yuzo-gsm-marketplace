@@ -46,6 +46,8 @@ export function AuthForm({ mode, presentation = "page", onModeChange, onSuccess 
   const [recovery, setRecovery] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [mfaNeeded, setMfaNeeded] = useState(false);
+  const [pendingEmail, setPendingEmail] = useState("");
+  const [confirmationResent, setConfirmationResent] = useState(false);
   const navigate = useNavigate();
   const { user } = useSession();
   const modal = presentation === "modal";
@@ -59,6 +61,8 @@ export function AuthForm({ mode, presentation = "page", onModeChange, onSuccess 
     setError("");
     setMessage("");
     setShowPassword(false);
+    setPendingEmail("");
+    setConfirmationResent(false);
   }, [mode]);
 
   const title = {
@@ -91,7 +95,9 @@ export function AuthForm({ mode, presentation = "page", onModeChange, onSuccess 
           },
         });
         if (result.error) throw result.error;
-        setMessage("Check your email to confirm your account before signing in.");
+        setPendingEmail(email);
+        setConfirmationResent(false);
+        setMessage(`We sent a confirmation link to ${email}. Open it to activate your account.`);
       } else if (mode === "login") {
         const result = await supabase.auth.signInWithPassword({ email, password });
         if (result.error) throw result.error;
@@ -121,6 +127,18 @@ export function AuthForm({ mode, presentation = "page", onModeChange, onSuccess 
     }
   }
 
+  function googleErrorText(message: string) {
+    if (
+      /missing oauth secret|unsupported provider|provider is not enabled|not enabled/i.test(message)
+    ) {
+      return "Google sign-in isn't enabled on this deployment yet. Use your email and password below — the team can switch Google on from the auth settings.";
+    }
+    if (/redirect/i.test(message)) {
+      return "Google returned to an address this site isn't allowed to use yet. Use your email and password below.";
+    }
+    return message;
+  }
+
   async function googleSignIn() {
     setBusy(true);
     setError("");
@@ -129,9 +147,27 @@ export function AuthForm({ mode, presentation = "page", onModeChange, onSuccess 
       options: { redirectTo: window.location.origin },
     });
     if (result.error) {
-      setError(result.error.message);
+      setError(googleErrorText(result.error.message));
       setBusy(false);
     }
+  }
+
+  async function resendConfirmation() {
+    if (!pendingEmail) return;
+    setBusy(true);
+    setError("");
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email: pendingEmail,
+      options: { emailRedirectTo: window.location.origin },
+    });
+    setBusy(false);
+    if (resendError) {
+      setError(resendError.message);
+      return;
+    }
+    setConfirmationResent(true);
+    setMessage(`A fresh confirmation link is on its way to ${pendingEmail}.`);
   }
 
   function switchMode(next: "login" | "register") {
@@ -176,7 +212,22 @@ export function AuthForm({ mode, presentation = "page", onModeChange, onSuccess 
         <div className="notice auth-message">
           <Mail className="mb-3" />
           {message}
-          <div className="mt-4">
+          {pendingEmail && (
+            <p className="auth-message-hint">
+              Didn&apos;t receive it? Check your spam folder, or send it again.
+            </p>
+          )}
+          <div className="auth-message-actions">
+            {pendingEmail && (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={busy || confirmationResent}
+                onClick={() => void resendConfirmation()}
+              >
+                {confirmationResent ? "Email sent again" : "Resend confirmation email"}
+              </Button>
+            )}
             {onModeChange ? (
               <Button type="button" onClick={() => switchMode("login")}>
                 Back to sign in

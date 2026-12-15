@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Clock3, ArrowUpRight, Zap } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { money, categories, type Service } from "@/lib/marketplace";
 import { ProductArt } from "./product-art";
+import { DeliveryTag } from "./delivery-tag";
 
 export function ServiceCard({
   service,
@@ -38,7 +37,7 @@ export function ServiceCard({
       >
         <ProductArt brand={service.brand} />
         {ranking && service.rank && (
-          <span className={`rank ${service.rank === 1 ? "first" : ""}`}>#{service.rank}</span>
+          <span className={`rank ${service.rank === 1 ? "first" : ""}`}>{service.rank}</span>
         )}
         {service.is_new && <span className="new-badge">NEW</span>}
       </Link>
@@ -49,24 +48,10 @@ export function ServiceCard({
         <Link to="/services/$slug" params={{ slug: service.slug }}>
           <h3>{service.name}</h3>
         </Link>
-        <div className="service-meta">
-          <span>
-            {service.delivery_time === "Instant" ? <Zap size={12} /> : <Clock3 size={12} />}{" "}
-            {service.delivery_time}
-          </span>
-          <span className="availability">{service.available ? "Available" : "Unavailable"}</span>
-        </div>
-        <div className="price-row">
-          <strong>{money(service.price, currency)}</strong>
-          <Button asChild size="icon" variant="secondary">
-            <Link
-              to="/services/$slug"
-              params={{ slug: service.slug }}
-              aria-label={`Order ${service.name}`}
-            >
-              <ArrowUpRight />
-            </Link>
-          </Button>
+        <div className="service-foot">
+          <DeliveryTag time={service.delivery_time} />
+          <i className="service-leader" aria-hidden="true" />
+          <strong className="service-price">{money(service.price, currency)}</strong>
         </div>
       </div>
     </motion.article>

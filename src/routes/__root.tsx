@@ -118,6 +118,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+/**
+ * Supabase auth mails (signup confirmation, password recovery) fall back to the
+ * project's default Site URL when the production domain is not on the auth
+ * redirect allowlist, so the token lands on the Lovable preview host. Forward
+ * those links to the public marketplace instead of stranding the customer in
+ * the editor preview. Set VITE_APP_ORIGIN when the public domain changes.
+ */
+const PUBLIC_APP_ORIGIN =
+  (import.meta.env["VITE_APP_ORIGIN"] as string | undefined)?.replace(/\/+$/, "") ||
+  "https://techfixunlockerhub.shimbawifi.xyz";
+
+function useAuthLinkBridge() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!/(^|\.)lovable\.(app|dev)$/i.test(window.location.hostname)) return;
+    const hash = window.location.hash;
+    if (!/(access_token|refresh_token|error_description)=/.test(hash)) return;
+    const recovering = /(^|&)type=recovery(&|$)/.test(hash.replace(/^#/, ""));
+    window.location.replace(
+      `${PUBLIC_APP_ORIGIN}${recovering ? "/reset-password" : "/auth"}${hash}`,
+    );
+  }, []);
+}
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -134,6 +158,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useAuthLinkBridge();
 
   return (
     <QueryClientProvider client={queryClient}>

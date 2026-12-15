@@ -89,6 +89,7 @@ export function ToolCarousel() {
           );
         })}
       </div>
+      <span className="tool-rail" aria-hidden="true" />
       <p className="tool-caption" aria-live="polite">
         <strong>{current.label}</strong>
         <span>{current.sub}</span>

@@ -3,11 +3,6 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  Clock3,
-  ShieldCheck,
-  Headphones,
-  Globe,
-  Zap,
   Smartphone,
   KeyRound,
   Layers,
@@ -20,8 +15,11 @@ import { servicesQuery } from "@/lib/queries";
 import { head, categories, money } from "@/lib/marketplace";
 import { ServiceCard } from "@/components/marketplace/service-card";
 import { ProductArt } from "@/components/marketplace/product-art";
+import { BrandLogo } from "@/components/marketplace/product-art";
 import { HeroVisual } from "@/components/marketplace/hero-visual";
 import { CircuitBackground } from "@/components/marketplace/circuit-background";
+import { ScanReveal } from "@/components/marketplace/scan-reveal";
+import { DeliveryTag } from "@/components/marketplace/delivery-tag";
 import { SocialProof } from "@/components/marketplace/social-proof";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
 
@@ -234,31 +232,8 @@ function Home() {
 
       <SocialProof />
 
-      <div className="trust-bar">
-        <div className="container trust-inner">
-          {[
-            { Icon: ShieldCheck, title: "Secure transactions", sub: "Your balance, protected" },
-            { Icon: Zap, title: "Faster delivery", sub: "More work. Less waiting." },
-            { Icon: Headphones, title: "Expert support", sub: "Real help when you need it" },
-            {
-              Icon: Globe,
-              title: "Built for Tanzania & beyond",
-              sub: "Local payments · Prices in TZS",
-            },
-          ].map(({ Icon, title, sub }) => (
-            <div key={title}>
-              <Icon />
-              <span>
-                {title}
-                <small>{sub}</small>
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-
       <div className="home-catalogue">
-        <RevealSection className="container section">
+        <ScanReveal className="container section">
           <div className="section-head">
             <div>
               <p className="section-eyebrow">EXPLORE OUR SERVICES</p>
@@ -321,10 +296,8 @@ function Home() {
                       <div>
                         <h4>{service.name}</h4>
                         <div className="pick-row-details">
-                          <span>
-                            <Clock3 size={10} />
-                            {service.delivery_time}
-                          </span>
+                          <DeliveryTag time={service.delivery_time} />
+                          <i className="service-leader" aria-hidden="true" />
                           <strong>{money(service.price)}</strong>
                         </div>
                       </div>
@@ -333,9 +306,9 @@ function Home() {
               </motion.article>
             ))}
           </div>
-        </RevealSection>
+        </ScanReveal>
 
-        <RevealSection className="container section pt-0">
+        <ScanReveal className="container section pt-0" delay={80}>
           <div className="section-head">
             <div>
               <p className="section-eyebrow">TRUSTED BY GSM PROFESSIONALS</p>
@@ -351,7 +324,7 @@ function Home() {
               <ServiceCard key={service.id} service={service} ranking index={index} />
             ))}
           </div>
-        </RevealSection>
+        </ScanReveal>
       </div>
 
       <RevealSection className="category-band section">
@@ -368,6 +341,16 @@ function Home() {
               return (
                 <motion.div key={category.id} {...(reduced ? {} : { whileHover: { y: -5 } })}>
                   <Link to="/services" search={{ category: category.id }} className="category-item">
+                    <div className="category-fan" aria-hidden="true">
+                      {services
+                        .filter((service) => service.category === category.id)
+                        .slice(0, 3)
+                        .map((service) => (
+                          <span className="category-thumb" key={service.id}>
+                            <BrandLogo brand={service.brand} />
+                          </span>
+                        ))}
+                    </div>
                     <div className="category-icon">
                       <Icon />
                       <span className="badge">
@@ -389,7 +372,7 @@ function Home() {
         </div>
       </RevealSection>
 
-      <RevealSection className="container section">
+      <ScanReveal className="container section" delay={40}>
         <div className="section-head">
           <div>
             <p className="section-eyebrow">STAY ONE STEP AHEAD</p>
@@ -408,7 +391,7 @@ function Home() {
               <ServiceCard key={service.id} service={service} index={index} />
             ))}
         </div>
-      </RevealSection>
+      </ScanReveal>
 
       <RevealSection className="container pb-10">
         <div className="notice flex flex-wrap items-center justify-between gap-4">
