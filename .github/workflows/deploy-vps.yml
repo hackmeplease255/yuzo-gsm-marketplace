@@ -106,7 +106,7 @@ jobs:
             -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
             -o ConnectTimeout=15 \
-            "$VPS_USER@$VPS_HOST" "test \"$(id -u)\" = 0"
+            "$VPS_USER@$VPS_HOST" "id -u" | grep -qx "0"
 
       - name: Upload release, runtime configuration and activation script
         shell: bash
