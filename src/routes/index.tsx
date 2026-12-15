@@ -54,7 +54,7 @@ const selectedRegion = { country: "Tanzania", code: "tz", currency: "TZS" };
 // The selected country is already shown in the country/currency pill.
 // Exclude it from the network rows so Tanzania is rendered only once.
 const networkFlags = paymentFlags.filter((country) => country.code !== selectedRegion.code);
-const flagRowSplit = Math.ceil(networkFlags.length / 2);
+const flagRowSplit = Math.min(4, networkFlags.length);
 const flagRows = [networkFlags.slice(0, flagRowSplit), networkFlags.slice(flagRowSplit)];
 
 const paymentMethods = [
@@ -202,16 +202,41 @@ function Home() {
                 </ul>
               </div>
               <div className="hero-flag-rails" aria-label="Local payments across Africa">
+                <svg
+                  className="hero-flag-circuit"
+                  viewBox="0 0 1000 112"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <g className="hero-flag-circuit-traces">
+                    <path d="M12 22 H988 M12 90 H988" />
+                    <path d="M12 22 V54 H78 V90 M500 22 V90 M988 22 V54 H922 V90" />
+                    <path d="M250 22 V42 H330 V70 H420 V90 M750 22 V42 H670 V70 H580 V90" />
+                  </g>
+                  <g className="hero-flag-circuit-nodes">
+                    <circle cx="78" cy="22" r="4" />
+                    <circle cx="250" cy="22" r="3.5" />
+                    <circle cx="500" cy="22" r="4" />
+                    <circle cx="750" cy="22" r="3.5" />
+                    <circle cx="922" cy="22" r="4" />
+                    <circle cx="78" cy="90" r="4" />
+                    <circle cx="250" cy="90" r="3.5" />
+                    <circle cx="420" cy="90" r="3.5" />
+                    <circle cx="580" cy="90" r="3.5" />
+                    <circle cx="750" cy="90" r="3.5" />
+                    <circle cx="922" cy="90" r="4" />
+                    <circle cx="500" cy="54" r="3.5" />
+                  </g>
+                  <path className="hero-flag-circuit-pulse" d="M12 22 H988" />
+                  <path className="hero-flag-circuit-pulse is-lower" d="M12 90 H988" />
+                </svg>
                 {flagRows.map((row, rowIndex) => (
                   <ul
                     className={`hero-flag-row${rowIndex === 1 ? " is-offset" : ""}`}
                     key={`row-${rowIndex}`}
                   >
                     {row.map((country) => (
-                      <li
-                        key={country.name}
-                        title={country.name}
-                      >
+                      <li key={country.code} title={country.name}>
                         <span className="hero-flag-art">
                           <img
                             src={`/flags/${country.code}.svg`}
@@ -223,11 +248,6 @@ function Home() {
                     ))}
                   </ul>
                 ))}
-                <span className="hero-flag-bus" aria-hidden="true" />
-                <span className="hero-flag-link" aria-hidden="true">
-                  <i />
-                  <i />
-                </span>
               </div>
             </motion.div>
           </motion.div>
