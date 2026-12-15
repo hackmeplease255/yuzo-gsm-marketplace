@@ -1,0 +1,127 @@
+name: Deploy TECHFIX UNLOCKER HUB to VPS
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - "bun.lock"
+      - "bunfig.toml"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - "deploy/activate.sh"
+      - ".github/workflows/deploy-vps.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: techfix-vps-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build production server bundle
+        env:
+          NITRO_PRESET: node-server
+        run: |
+          bun run build
+          test -f .output/server/index.mjs
+          test -d .output/public/assets
+
+      - name: Package release
+        run: tar -czf "$RUNNER_TEMP/techfix-release.tar.gz" -C .output .
+
+      - name: Prepare verified SSH connection
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test -n "$VPS_SSH_KEY"
+          test -n "$VPS_KNOWN_HOSTS"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$VPS_SSH_KEY" > "$HOME/.ssh/techfix_vps"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/techfix_vps" "$HOME/.ssh/known_hosts"
+          ssh-keygen -y -f "$HOME/.ssh/techfix_vps" >/dev/null
+          ssh-keygen -F "${{ secrets.VPS_HOST }}" -f "$HOME/.ssh/known_hosts" >/dev/null
+
+      - name: Prepare runtime environment file
+        run: |
+          set -euo pipefail
+          test -f .env
+          grep -E '^\s*(SUPABASE_URL|SUPABASE_PUBLISHABLE_KEY|SUPABASE_PROJECT_ID)\s*=' .env > "$RUNNER_TEMP/techfixunlocker.env"
+          for name in SUPABASE_URL SUPABASE_PUBLISHABLE_KEY SUPABASE_PROJECT_ID; do
+            grep -qE "^\s*${name}\s*=" "$RUNNER_TEMP/techfixunlocker.env"
+          done
+          chmod 600 "$RUNNER_TEMP/techfixunlocker.env"
+
+      - name: Verify VPS login
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i "$HOME/.ssh/techfix_vps" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o ConnectTimeout=15 \
+            "$VPS_USER@$VPS_HOST" "echo VPS_SSH_CONNECTION_OK"
+
+      - name: Upload release and runtime configuration
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          SSH_OPTS="-i $HOME/.ssh/techfix_vps -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o ConnectTimeout=15"
+          scp -i "$HOME/.ssh/techfix_vps" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$RUNNER_TEMP/techfix-release.tar.gz" \
+            "$VPS_USER@$VPS_HOST:/tmp/techfix-release.tar.gz"
+          scp -i "$HOME/.ssh/techfix_vps" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "$RUNNER_TEMP/techfixunlocker.env" \
+            "$VPS_USER@$VPS_HOST:/etc/techfixunlocker.env"
+          scp -i "$HOME/.ssh/techfix_vps" \
+            -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            "deploy/activate.sh" \
+            "$VPS_USER@$VPS_HOST:/tmp/activate.sh"
+
+      - name: Activate release and verify HTTP health
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          ssh -i "$HOME/.ssh/techfix_vps" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o ConnectTimeout=15 \
+            "$VPS_USER@$VPS_HOST" \
+            "chmod 600 /etc/techfixunlocker.env && bash /tmp/activate.sh"
