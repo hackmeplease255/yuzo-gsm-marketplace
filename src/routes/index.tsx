@@ -22,6 +22,7 @@ import { ScanReveal } from "@/components/marketplace/scan-reveal";
 import { DeliveryTag } from "@/components/marketplace/delivery-tag";
 import { SocialProof } from "@/components/marketplace/social-proof";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import "@/components/marketplace/hero-country-network.css";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(servicesQuery),
@@ -49,7 +50,12 @@ const paymentFlags = [
 ];
 
 const selectedRegion = { country: "Tanzania", code: "tz", currency: "TZS" };
-const flagRows = [paymentFlags.slice(0, 5), paymentFlags.slice(5)];
+
+// The selected country is already shown in the country/currency pill.
+// Exclude it from the network rows so Tanzania is rendered only once.
+const networkFlags = paymentFlags.filter((country) => country.code !== selectedRegion.code);
+const flagRowSplit = Math.ceil(networkFlags.length / 2);
+const flagRows = [networkFlags.slice(0, flagRowSplit), networkFlags.slice(flagRowSplit)];
 
 const paymentMethods = [
   { name: "Airtel Money", mark: "airtel", tone: "airtel", icon: false },
@@ -205,7 +211,6 @@ function Home() {
                       <li
                         key={country.name}
                         title={country.name}
-                        className={country.code === selectedRegion.code ? "is-selected" : ""}
                       >
                         <span className="hero-flag-art">
                           <img
