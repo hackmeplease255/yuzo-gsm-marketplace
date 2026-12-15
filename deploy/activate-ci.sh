@@ -14,27 +14,29 @@ STAGE_DIR="${APP_DIR}/releases/${RUN_ID}"
 CURRENT_DIR="${APP_DIR}/current"
 PREVIOUS_DIR="${APP_DIR}/previous"
 FAILED_DIR="${APP_DIR}/failed-${RUN_ID}"
+CUTOVER_STARTED=0
 
 rollback() {
   local exit_code=$?
   trap - ERR
-  echo "Deployment failed; attempting automatic rollback." >&2
+  echo "Deployment failed; attempting automatic recovery." >&2
   systemctl stop techfixunlocker 2>/dev/null || true
-  if [ -d "$CURRENT_DIR" ]; then
-    rm -rf "$FAILED_DIR"
-    mv "$CURRENT_DIR" "$FAILED_DIR"
-  fi
-  if [ -d "$PREVIOUS_DIR" ]; then
-    mv "$PREVIOUS_DIR" "$CURRENT_DIR"
-    chown -R "$APP_USER:$APP_GROUP" "$CURRENT_DIR"
-    systemctl restart techfixunlocker || true
+  if [ "$CUTOVER_STARTED" -eq 1 ]; then
+    if [ -d "$CURRENT_DIR" ]; then
+      rm -rf "$FAILED_DIR"
+      mv "$CURRENT_DIR" "$FAILED_DIR"
+    fi
+    if [ -d "$PREVIOUS_DIR" ]; then
+      mv "$PREVIOUS_DIR" "$CURRENT_DIR"
+      chown -R "$APP_USER:$APP_GROUP" "$CURRENT_DIR"
+    fi
   fi
   rm -rf "$STAGE_DIR"
   rm -f "$TARBALL"
-  echo "Rollback attempted. Previous release restored when available." >&2
+  systemctl restart techfixunlocker || true
+  echo "Recovery attempted. Check the service status and journal." >&2
   exit "$exit_code"
 }
-trap rollback ERR
 
 if [ "$(id -u)" -ne 0 ]; then
   echo "Run this activation script as root." >&2
@@ -61,11 +63,13 @@ test -s "$STAGE_DIR/server/index.mjs"
 test -d "$STAGE_DIR/public/assets"
 chown -R "$APP_USER:$APP_GROUP" "$STAGE_DIR"
 
+trap rollback ERR
 systemctl stop techfixunlocker
 rm -rf "$PREVIOUS_DIR"
 if [ -d "$CURRENT_DIR" ]; then
   mv "$CURRENT_DIR" "$PREVIOUS_DIR"
 fi
+CUTOVER_STARTED=1
 mv "$STAGE_DIR" "$CURRENT_DIR"
 chown -R "$APP_USER:$APP_GROUP" "$CURRENT_DIR"
 systemctl start techfixunlocker
