@@ -12289,3 +12289,12 @@ select.plain-select {
   .network-flag { width: 32px; height: 24px; }
   .network-row { gap: 7px; }
 }
+
+/* country menu opens upward where the pill sits low on phones */
+@media (max-width: 900px) {
+  .market-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    max-height: min(318px, 52vh);
+  }
+}
