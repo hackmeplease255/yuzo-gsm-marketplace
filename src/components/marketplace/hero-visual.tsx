@@ -1,11 +1,101 @@
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, CheckCircle2, Clock3 } from "lucide-react";
-import { money, type Service } from "@/lib/marketplace";
+import {
+  BadgeCheck,
+  CreditCard,
+  FileText,
+  Layers,
+  Smartphone,
+  UnlockKeyhole,
+} from "lucide-react";
+import { type Service } from "@/lib/marketplace";
+import { formatMarketPrice } from "@/lib/markets";
+import { useMarket } from "./market-provider";
 import { ProductArt } from "./product-art";
+import { HeroBoard } from "./hero-board";
 
-const MAX_CARDS = 7;
+const MAX_CARDS = 3;
+
+function ServiceCategory({ service }: { service: Service }) {
+  const category = service.slug === "files-tecno" ? "imei" : service.category;
+  const isRental = category === "rental";
+  const isImei = category === "imei";
+  const isLicense = category === "licenses";
+  const Icon = isRental ? Layers : isImei ? Smartphone : isLicense ? CreditCard : FileText;
+  const label = isRental
+    ? "Tool rental"
+    : isImei
+      ? "IMEI / SN service"
+      : isLicense
+        ? "Licenses & Credits"
+        : "File services";
+
+  return (
+    <span className="hero-service-category">
+      <Icon aria-hidden="true" />
+      {label}
+    </span>
+  );
+}
+
+function HeroArtwork({ service }: { service: Service }) {
+  if (service.slug === "files-tecno") {
+    return (
+      <div className="product-art hero-feature-art hero-tecno-art" aria-hidden="true">
+        <span className="product-circuit" />
+        <span className="hero-feature-copy">
+          <strong>TECNO</strong>
+          <b>ID Password</b>
+        </span>
+        <span className="hero-feature-phone">
+          <i />
+          <small>Confirm password</small>
+          <em />
+        </span>
+      </div>
+    );
+  }
+
+  if (service.slug === "llm-credit") {
+    return (
+      <div className="product-art hero-feature-art hero-llm-art" aria-hidden="true">
+        <span className="product-circuit" />
+        <span className="hero-feature-copy">
+          <strong>053</strong>
+          <b>053LLM TOOL</b>
+        </span>
+        <span className="hero-feature-phone">
+          <i />
+          <small>Welcome</small>
+          <em />
+        </span>
+      </div>
+    );
+  }
+
+  if (service.slug === "unlocktool-rent-6h") {
+    return (
+      <div className="product-art hero-unlocktool-art" aria-hidden="true">
+        <span className="product-circuit" />
+        <span className="hero-unlocktool-box">
+          <span className="hero-unlocktool-label">UNLOCK TOOL</span>
+          <span className="hero-unlocktool-emblem">
+            <UnlockKeyhole />
+          </span>
+        </span>
+      </div>
+    );
+  }
+
+  return <ProductArt brand={service.brand} />;
+}
+
+function HeroServiceName({ service }: { service: Service }) {
+  if (service.slug === "unlocktool-rent-6h") return "Unlock Tool Rent For [6 hours]";
+  if (service.slug === "llm-credit") return "053LLM TOOL Credit Refill (Old User)";
+  return service.name;
+}
 
 /**
  * 3D coverflow deck: one active card in front, its neighbours behind it on
@@ -14,22 +104,14 @@ const MAX_CARDS = 7;
  */
 export function HeroVisual({ services }: { services: Service[] }) {
   const reduced = useReducedMotion() ?? false;
+  const { market } = useMarket();
   const deck = services.slice(0, MAX_CARDS);
   const total = deck.length;
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => {
+    const openingCard = deck.findIndex((service) => service.slug === "unlocktool-rent-6h");
+    return openingCard >= 0 ? openingCard : 0;
+  });
   const [paused, setPaused] = useState(false);
-  const [signal, setSignal] = useState(0);
-  const booted = useRef(false);
-
-  /* Every time the deck turns, fire the reference-style signal: a bright packet
-     leaves the circuit board and lands on the card that is taking focus. */
-  useEffect(() => {
-    if (!booted.current) {
-      booted.current = true;
-      return;
-    }
-    setSignal((count) => count + 1);
-  }, [active]);
 
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -42,7 +124,7 @@ export function HeroVisual({ services }: { services: Service[] }) {
     if (total < 2 || reduced || paused) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % total);
-    }, 4600);
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [total, paused, reduced]);
 
@@ -69,6 +151,21 @@ export function HeroVisual({ services }: { services: Service[] }) {
     pointerY.set(0);
   }
 
+  const touchStart = useRef<number | null>(null);
+
+  function beginSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "mouse") return;
+    touchStart.current = event.clientX;
+  }
+
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (touchStart.current === null) return;
+    const delta = event.clientX - touchStart.current;
+    touchStart.current = null;
+    if (Math.abs(delta) < 40 || total < 2) return;
+    setActive((current) => (current + (delta < 0 ? 1 : total - 1)) % total);
+  }
+
   const current = deck[active];
 
   return (
@@ -80,17 +177,13 @@ export function HeroVisual({ services }: { services: Service[] }) {
         setPaused(false);
       }}
       onPointerEnter={() => setPaused(true)}
+      onPointerDown={beginSwipe}
+      onPointerUp={endSwipe}
+      onPointerCancel={() => {
+        touchStart.current = null;
+      }}
     >
-      <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
-      <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
-      <div className="hero-particles" aria-hidden="true">
-        {Array.from({ length: 9 }, (_, index) => (
-          <i key={index} />
-        ))}
-      </div>
-      {signal > 0 && !reduced && (
-        <span key={signal} className="hero-deck-signal" aria-hidden="true" />
-      )}
+      <HeroBoard />
       <motion.div
         className="hero-scene"
         {...(reduced
@@ -113,10 +206,11 @@ export function HeroVisual({ services }: { services: Service[] }) {
               initial={false}
               animate={{
                 x: `${distance * 72}%`,
-                rotateY: reduced ? 0 : distance * -12,
-                rotateZ: reduced ? 0 : distance * 5,
-                z: reduced ? 0 : -depth * 110,
-                scale: 1 - depth * 0.1,
+                y: isActive ? 0 : 45,
+                rotateY: 0,
+                rotateZ: 0,
+                z: 0,
+                scale: isActive ? 1 : 1,
                 opacity: visible ? 1 : 0,
               }}
               transition={{
@@ -139,18 +233,29 @@ export function HeroVisual({ services }: { services: Service[] }) {
                   aria-label={`View ${service.name}`}
                   tabIndex={isActive ? 0 : -1}
                 >
-                  <ProductArt brand={service.brand} />
+                  <HeroArtwork service={service} />
                   <div className="hero-service-info">
-                    <span>
-                      {service.category === "rental" ? "TOOL RENTAL" : service.brand.toUpperCase()}
-                    </span>
-                    <h2>{service.name}</h2>
+                    <ServiceCategory service={service} />
+                    <h2>
+                      <span className="hero-service-name">
+                        <HeroServiceName service={service} />
+                      </span>
+                      {(service.rank ?? 0) > 0 && (
+                        <BadgeCheck aria-label="Verified service" className="hero-verified" />
+                      )}
+                    </h2>
                     <div>
                       <small>
-                        <Clock3 />
+                        <span className="hero-signal-mark" aria-hidden="true">
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                        </span>
                         {service.delivery_time}
                       </small>
-                      <strong>{money(service.price)}</strong>
+                      <span className="hero-price-trail" aria-hidden="true" />
+                      <strong>{formatMarketPrice(service.price, market)}</strong>
                     </div>
                   </div>
                 </Link>
@@ -158,14 +263,7 @@ export function HeroVisual({ services }: { services: Service[] }) {
             </motion.div>
           );
         })}
-        <motion.div
-          className="hero-ready-chip"
-          initial={reduced ? false : { opacity: 0, y: 12, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ delay: 0.9, type: "spring", stiffness: 220, damping: 17 }}
-        >
-          <CheckCircle2 /> Order tracking · Ready <ArrowUpRight />
-        </motion.div>
+
       </motion.div>
       {total > 1 && (
         <div className="hero-pager" role="tablist" aria-label="Featured services">
@@ -183,7 +281,7 @@ export function HeroVisual({ services }: { services: Service[] }) {
         </div>
       )}
       <span className="screen-reader-only" aria-live="polite">
-        {current ? `${current.name}, ${money(current.price)}` : ""}
+        {current ? `${current.name}, ${formatMarketPrice(current.price, market)}` : ""}
       </span>
     </div>
   );

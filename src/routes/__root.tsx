@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { SessionProvider } from "@/components/marketplace/session";
+import { MarketProvider } from "@/components/marketplace/market-provider";
 import { Header, Footer } from "@/components/marketplace/layout";
 import { Preloader } from "@/components/marketplace/preloader";
 import { Toaster } from "@/components/ui/sonner";
@@ -164,11 +165,13 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SessionProvider>
-        <Preloader />
-        <Header />
-        <Outlet />
-        <Footer />
-        <Toaster richColors position="bottom-left" />
+        <MarketProvider>
+          <Preloader />
+          <Header />
+          <Outlet />
+          <Footer />
+          <Toaster richColors position="bottom-left" />
+        </MarketProvider>
       </SessionProvider>
     </QueryClientProvider>
   );

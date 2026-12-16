@@ -12,17 +12,19 @@ import {
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { servicesQuery } from "@/lib/queries";
-import { head, categories, money } from "@/lib/marketplace";
+import { head, categories } from "@/lib/marketplace";
 import { ServiceCard } from "@/components/marketplace/service-card";
 import { ProductArt } from "@/components/marketplace/product-art";
 import { BrandLogo } from "@/components/marketplace/product-art";
 import { HeroVisual } from "@/components/marketplace/hero-visual";
-import { CircuitBackground } from "@/components/marketplace/circuit-background";
+import { MarketSelector, CountryFlagNetwork } from "@/components/marketplace/country-selector";
+import { PaymentMethodLogos } from "@/components/marketplace/payment-logos";
+import { useMarket } from "@/components/marketplace/market-provider";
+import { formatMarketPrice } from "@/lib/markets";
 import { ScanReveal } from "@/components/marketplace/scan-reveal";
 import { DeliveryTag } from "@/components/marketplace/delivery-tag";
 import { SocialProof } from "@/components/marketplace/social-proof";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
-import "@/components/marketplace/hero-country-network.css";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(servicesQuery),
@@ -35,47 +37,6 @@ export const Route = createFileRoute("/")({
   errorComponent: PageError,
   notFoundComponent: PageNotFound,
 });
-
-const paymentFlags = [
-  { name: "Tanzania", code: "tz", currency: "TZS" },
-  { name: "Kenya", code: "ke", currency: "KES" },
-  { name: "Uganda", code: "ug", currency: "UGX" },
-  { name: "Rwanda", code: "rw", currency: "RWF" },
-  { name: "Burundi", code: "bi", currency: "BIF" },
-  { name: "Zambia", code: "zm", currency: "ZMW" },
-  { name: "Malawi", code: "mw", currency: "MWK" },
-  { name: "Mozambique", code: "mz", currency: "MZN" },
-  { name: "DR Congo", code: "cd", currency: "CDF" },
-  { name: "Zimbabwe", code: "zw", currency: "USD" },
-];
-
-const selectedRegion = { country: "Tanzania", code: "tz", currency: "TZS" };
-
-// The selected country is already shown in the country/currency pill.
-// Exclude it from the network rows so Tanzania is rendered only once.
-const networkFlags = paymentFlags.filter((country) => country.code !== selectedRegion.code);
-const flagRowSplit = Math.min(4, networkFlags.length);
-const flagRows = [networkFlags.slice(0, flagRowSplit), networkFlags.slice(flagRowSplit)];
-
-const paymentMethods = [
-  { name: "Airtel Money", mark: "airtel", tone: "airtel", icon: false },
-  { name: "M-Pesa", mark: "M-PESA", tone: "mpesa", icon: false },
-  { name: "Mixx by Yas", mark: "mixx", tone: "mixx", icon: false },
-  { name: "Bank transfer", mark: "Bank", tone: "bank", icon: true },
-  { name: "Crypto", mark: "₿", tone: "crypto", icon: false },
-];
-
-function BankMark() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="bank-mark">
-      <path d="M12 3 21 8.2H3z" fill="currentColor" opacity="0.95" />
-      <path
-        d="M5.4 9.6h2.5v8H5.4zM10.7 9.6h2.6v8h-2.6zM16 9.6h2.5v8H16zM3.2 18.4h17.6v2.2H3.2z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
 
 function AnimatedLine({
   text,
@@ -125,6 +86,7 @@ function RevealSection({ children, className }: { children: ReactNode; className
 
 function Home() {
   const { data: services } = useSuspenseQuery(servicesQuery);
+  const { market, selectMarket } = useMarket();
   const reduced = useReducedMotion() ?? false;
   const popular = services
     .filter((service) => service.rank)
@@ -134,8 +96,6 @@ function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-grid-background" aria-hidden="true" />
-        <CircuitBackground />
         <div className="container hero-layout">
           <motion.div
             className="hero-content"
@@ -155,8 +115,8 @@ function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.72, duration: 0.55 }}
             >
-              TECHFIXUNLOCKER HUB, Africa's best GSM server — unbeatable prices, delivery in
-              minutes, local payments.
+              TECHFIXUNLOCKER HUB — Your trusted GSM service marketplace. Access
+              professional unlocking services, credits, tool rentals, and more.
             </motion.p>
             <motion.div
               className="hero-buttons"
@@ -181,74 +141,10 @@ function Home() {
               transition={{ delay: 0.98, duration: 0.55 }}
             >
               <div className="hero-payments-top">
-                <span className="hero-location">
-                  <img src={`/flags/${selectedRegion.code}.svg`} alt="" />
-                  <strong>{selectedRegion.country}</strong>
-                  <span>
-                    · prices in <b>{selectedRegion.currency}</b>
-                  </span>
-                </span>
-                <ul className="hero-coins" aria-label="Payments accepted">
-                  {paymentMethods.map((method) => (
-                    <li
-                      key={method.name}
-                      className={`pay-${method.tone}`}
-                      title={method.name}
-                      aria-label={method.name}
-                    >
-                      <span>{method.icon ? <BankMark /> : method.mark}</span>
-                    </li>
-                  ))}
-                </ul>
+                <MarketSelector />
+                <PaymentMethodLogos market={market} />
               </div>
-              <div className="hero-flag-rails" aria-label="Local payments across Africa">
-                <svg
-                  className="hero-flag-circuit"
-                  viewBox="0 0 1000 112"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <g className="hero-flag-circuit-traces">
-                    <path d="M12 22 H988 M12 90 H988" />
-                    <path d="M12 22 V54 H78 V90 M500 22 V90 M988 22 V54 H922 V90" />
-                    <path d="M250 22 V42 H330 V70 H420 V90 M750 22 V42 H670 V70 H580 V90" />
-                  </g>
-                  <g className="hero-flag-circuit-nodes">
-                    <circle cx="78" cy="22" r="4" />
-                    <circle cx="250" cy="22" r="3.5" />
-                    <circle cx="500" cy="22" r="4" />
-                    <circle cx="750" cy="22" r="3.5" />
-                    <circle cx="922" cy="22" r="4" />
-                    <circle cx="78" cy="90" r="4" />
-                    <circle cx="250" cy="90" r="3.5" />
-                    <circle cx="420" cy="90" r="3.5" />
-                    <circle cx="580" cy="90" r="3.5" />
-                    <circle cx="750" cy="90" r="3.5" />
-                    <circle cx="922" cy="90" r="4" />
-                    <circle cx="500" cy="54" r="3.5" />
-                  </g>
-                  <path className="hero-flag-circuit-pulse" d="M12 22 H988" />
-                  <path className="hero-flag-circuit-pulse is-lower" d="M12 90 H988" />
-                </svg>
-                {flagRows.map((row, rowIndex) => (
-                  <ul
-                    className={`hero-flag-row${rowIndex === 1 ? " is-offset" : ""}`}
-                    key={`row-${rowIndex}`}
-                  >
-                    {row.map((country) => (
-                      <li key={country.code} title={country.name}>
-                        <span className="hero-flag-art">
-                          <img
-                            src={`/flags/${country.code}.svg`}
-                            alt={country.name}
-                            loading="lazy"
-                          />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
+              <CountryFlagNetwork selected={market} onSelect={selectMarket} />
             </motion.div>
           </motion.div>
           <HeroVisual services={heroServices} />
@@ -323,7 +219,7 @@ function Home() {
                         <div className="pick-row-details">
                           <DeliveryTag time={service.delivery_time} />
                           <i className="service-leader" aria-hidden="true" />
-                          <strong>{money(service.price)}</strong>
+                          <strong>{formatMarketPrice(service.price, market)}</strong>
                         </div>
                       </div>
                     </Link>
@@ -346,7 +242,7 @@ function Home() {
           </div>
           <div className="product-grid">
             {popular.map((service, index) => (
-              <ServiceCard key={service.id} service={service} ranking index={index} />
+              <ServiceCard market={market} key={service.id} service={service} ranking index={index} />
             ))}
           </div>
         </ScanReveal>
@@ -361,12 +257,11 @@ function Home() {
             </div>
           </div>
           <div className="category-grid">
-            {categories.map((category, index) => {
-              const Icon = [Smartphone, KeyRound, Layers, FolderDown][index] ?? Smartphone;
-              return (
-                <motion.div key={category.id} {...(reduced ? {} : { whileHover: { y: -5 } })}>
-                  <Link to="/services" search={{ category: category.id }} className="category-item">
-                    <div className="category-fan" aria-hidden="true">
+            {categories.map((category) => (
+              <motion.div key={category.id} {...(reduced ? {} : { whileHover: { y: -4 } })}>
+                <Link to="/services" search={{ category: category.id }} className="category-item">
+                  <div className="category-media" aria-hidden="true">
+                    <div className="category-fan">
                       {services
                         .filter((service) => service.category === category.id)
                         .slice(0, 3)
@@ -376,23 +271,15 @@ function Home() {
                           </span>
                         ))}
                     </div>
-                    <div className="category-icon">
-                      <Icon />
-                      <span className="badge">
-                        {services.filter((service) => service.category === category.id).length}{" "}
-                        services
-                      </span>
-                    </div>
-                    <h3>{category.name.toUpperCase()}</h3>
-                    <p>{category.description}</p>
-                    <span className="text-link">
-                      Explore services
-                      <ArrowRight />
-                    </span>
-                  </Link>
-                </motion.div>
-              );
-            })}
+                  </div>
+                  <div className="category-body">
+                    <span className="category-name">{category.name}</span>
+                    <span className="category-desc">{category.description}</span>
+                    <span className="category-go">Explore <ArrowRight size={13} aria-hidden="true" /></span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </RevealSection>
@@ -413,7 +300,7 @@ function Home() {
             .filter((service) => service.is_new)
             .slice(0, 8)
             .map((service, index) => (
-              <ServiceCard key={service.id} service={service} index={index} />
+              <ServiceCard market={market} key={service.id} service={service} index={index} />
             ))}
         </div>
       </ScanReveal>

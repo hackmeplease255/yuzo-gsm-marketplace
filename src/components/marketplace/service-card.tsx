@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { money, categories, type Service } from "@/lib/marketplace";
+import { formatMarketPrice, type Market } from "@/lib/markets";
 import { ProductArt } from "./product-art";
 import { DeliveryTag } from "./delivery-tag";
 
@@ -8,11 +9,13 @@ export function ServiceCard({
   service,
   ranking = false,
   currency = "TZS",
+  market,
   index = 0,
 }: {
   service: Service;
   ranking?: boolean;
   currency?: string;
+  market?: Market;
   index?: number;
 }) {
   const reduced = useReducedMotion();
@@ -51,7 +54,9 @@ export function ServiceCard({
         <div className="service-foot">
           <DeliveryTag time={service.delivery_time} />
           <i className="service-leader" aria-hidden="true" />
-          <strong className="service-price">{money(service.price, currency)}</strong>
+          <strong className="service-price">
+            {market ? formatMarketPrice(service.price, market) : money(service.price, currency)}
+          </strong>
         </div>
       </div>
     </motion.article>
