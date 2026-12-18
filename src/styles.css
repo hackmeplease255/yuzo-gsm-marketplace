@@ -13661,137 +13661,6 @@ body {
   }
 }
 
-/* ===== Hero deck on phones/tablets: keep delivery + price inside each card ===== */
-@media (max-width: 900px) {
-  .hero-service-slot .hero-service-info {
-    padding: 9px 10px 10px;
-    min-width: 0;
-  }
-  .hero-service-slot .hero-service-info > div,
-  .hero-service-slot.is-active .hero-service-info > div {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 4px 3px;
-    width: 100%;
-    min-width: 0;
-    padding-top: 6px;
-  }
-  .hero-service-slot .hero-service-info small {
-    flex: 0 1 auto;
-    min-width: 0;
-    gap: 3px;
-    font-size: 9.5px;
-    line-height: 1.1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .hero-service-slot .hero-service-info small svg {
-    flex: none;
-    width: 9px;
-    height: 9px;
-  }
-  .hero-service-slot .hero-service-info .hero-price-trail {
-    flex: 1 1 4px;
-    min-width: 4px;
-    height: 0;
-    border-bottom-width: 2px;
-  }
-  .hero-service-slot .hero-service-info strong,
-  .hero-service-slot.is-active .hero-service-info strong {
-    flex: 0 0 auto;
-    margin-left: auto;
-    max-width: 100%;
-    padding: 2px 4px;
-    border-radius: 6px;
-    font-size: 9.5px;
-    line-height: 1.25;
-    white-space: nowrap;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    padding: 3px 7px;
-    border-radius: 7px;
-    font-size: 12px;
-  }
-  .hero-service-slot.is-active .hero-service-info small {
-    font-size: 10.5px;
-  }
-  .hero-service-slot .hero-service-info h2 {
-    margin: 4px 0 6px;
-    min-height: 0;
-    font-size: 12.5px;
-    line-height: 1.28;
-  }
-  .hero-service-slot.is-active .hero-service-info h2 {
-    font-size: 13.5px;
-  }
-  .hero-service-slot .hero-service-info > .hero-service-category {
-    font-size: 9.5px;
-    gap: 4px;
-  }
-  .hero-service-slot .hero-service-info > .hero-service-category svg {
-    width: 11px;
-    height: 11px;
-  }
-}
-@media (max-width: 359px) {
-  .hero-service-slot .hero-service-info {
-    padding: 8px 8px 9px;
-  }
-  .hero-service-slot .hero-service-info h2,
-  .hero-service-slot.is-active .hero-service-info h2 {
-    margin: 3px 0 5px;
-    font-size: 11.5px;
-  }
-  .hero-service-slot .hero-service-info small {
-    font-size: 9px;
-  }
-  .hero-service-slot.is-active .hero-service-info small {
-    font-size: 9.5px;
-  }
-  .hero-service-slot .hero-service-info strong {
-    font-size: 9px;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    padding: 2px 6px;
-    font-size: 11.5px;
-  }
-  .hero-service-slot .hero-service-info > .hero-service-category {
-    font-size: 9px;
-  }
-}
-
-/* Tighter side padding on the hero deck so delivery + price share one row from 375px up */
-@media (max-width: 900px) {
-  .hero-service-slot .hero-service-info {
-    padding: 9px 8px 10px;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    padding: 3px 6px;
-    font-size: 12px;
-  }
-  .hero-service-slot.is-active .hero-service-info small {
-    font-size: 10px;
-  }
-  .hero-service-slot .hero-service-info > div,
-  .hero-service-slot.is-active .hero-service-info > div {
-    gap: 4px 3px;
-  }
-}
-
-/* Tiny phones: the price wraps under the delivery line, so drop the leader dot
-   rather than leaving a stub line next to "Instant". */
-@media (max-width: 359px) {
-  .hero-service-slot .hero-service-info .hero-price-trail {
-    display: none;
-  }
-  .hero-service-slot .hero-service-info > div,
-  .hero-service-slot.is-active .hero-service-info > div {
-    row-gap: 2px;
-  }
-}
-
 /* Related services on the service detail page */
 .detail-related {
   margin-top: 64px;
@@ -13805,220 +13674,6 @@ body {
   }
   .detail-related .section-head h2 {
     font-size: 21px;
-  }
-}
-
-/* ===== Homepage correction: three readable hero cards, no overlap ===== */
-.hero-visual {
-  --hero-col-gap: 14px;
-  --hero-col-w: calc((100% - (var(--hero-col-gap) * 2)) / 3);
-}
-.hero-service-slot {
-  top: 34px;
-  left: 0;
-  width: var(--hero-col-w);
-  margin-left: 0;
-  transform-origin: 50% 50%;
-  transition:
-    left 0.62s cubic-bezier(0.22, 0.8, 0.24, 1),
-    transform 0.62s cubic-bezier(0.22, 0.8, 0.24, 1),
-    opacity 0.3s ease;
-  will-change: left, transform;
-}
-.hero-service-slot.is-left {
-  left: 0;
-  transform: translateY(24px) scale(0.94);
-}
-.hero-service-slot.is-active {
-  left: calc(var(--hero-col-w) + var(--hero-col-gap));
-  transform: translateY(0) scale(1.055);
-}
-.hero-service-slot.is-right {
-  left: calc((var(--hero-col-w) + var(--hero-col-gap)) * 2);
-  transform: translateY(24px) scale(0.94);
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-service-slot {
-    transition: none;
-  }
-}
-
-/* Show each card's full service name and full price, never clamp or clip. */
-.hero-service-slot .hero-service-info h2,
-.hero-service-slot.is-active .hero-service-info h2 {
-  display: flex;
-  overflow: visible;
-  min-height: 0;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: initial;
-}
-.hero-service-slot .hero-service-name {
-  display: block;
-  overflow: visible;
-  -webkit-line-clamp: unset;
-  -webkit-box-orient: initial;
-  overflow-wrap: break-word;
-  word-break: normal;
-}
-.hero-service-slot:not(.is-active) .hero-service-info h2 {
-  font-size: 13px;
-  line-height: 1.3;
-}
-
-@media (min-width: 1280px) {
-  .hero-service-slot:not(.is-active) .hero-service-info > .hero-service-category {
-    font-size: 11px;
-  }
-  .hero-service-slot .hero-service-info strong {
-    font-size: 13px;
-    padding: 4px 8px;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    font-size: 15px;
-    padding: 4px 10px;
-  }
-  .hero-service-slot .hero-service-info > div small {
-    font-size: 11px;
-  }
-  .hero-service-slot.is-active .hero-service-info > div small {
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 900px) {
-  .hero-visual {
-    --hero-col-gap: 10px;
-  }
-  .hero-service-slot {
-    top: 10px;
-  }
-  .hero-service-slot.is-left,
-  .hero-service-slot.is-right {
-    transform: translateY(16px) scale(0.94);
-  }
-  .hero-service-slot.is-active {
-    transform: translateY(0) scale(1.05);
-  }
-  .hero-service-slot .hero-service-info {
-    padding: 9px 8px 10px;
-  }
-  .hero-service-slot:not(.is-active) .hero-service-info h2 {
-    font-size: 12px;
-    line-height: 1.28;
-  }
-  .hero-service-slot.is-active .hero-service-info h2 {
-    font-size: 13px;
-    line-height: 1.28;
-  }
-  .hero-service-slot:not(.is-active) .hero-service-info > .hero-service-category {
-    font-size: 9px;
-    gap: 3px;
-  }
-  .hero-service-slot.is-active .hero-service-info > .hero-service-category {
-    font-size: 9.5px;
-    gap: 4px;
-  }
-  .hero-service-slot .hero-service-info > div small {
-    font-size: 9px;
-  }
-  .hero-service-slot.is-active .hero-service-info > div small {
-    font-size: 10px;
-  }
-  .hero-service-slot .hero-service-info strong {
-    font-size: 10px;
-    padding: 3px 5px;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    font-size: 12px;
-    padding: 3px 6px;
-  }
-}
-
-@media (max-width: 420px) {
-  .hero-visual {
-    --hero-col-gap: 8px;
-  }
-  .hero-service-slot {
-    top: 8px;
-  }
-  .hero-service-slot.is-left,
-  .hero-service-slot.is-right {
-    transform: translateY(12px) scale(0.94);
-  }
-  .hero-service-slot.is-active {
-    transform: translateY(0) scale(1.045);
-  }
-  .hero-service-slot .hero-service-info {
-    padding: 8px 7px 9px;
-  }
-  .hero-service-slot:not(.is-active) .hero-service-info > .hero-service-category {
-    font-size: 8.5px;
-  }
-  .hero-service-slot.is-active .hero-service-info > .hero-service-category {
-    font-size: 9px;
-  }
-  .hero-service-slot .hero-service-info h2 {
-    margin: 3px 0 5px;
-  }
-  .hero-service-slot:not(.is-active) .hero-service-info h2 {
-    font-size: 11px;
-  }
-  .hero-service-slot.is-active .hero-service-info h2 {
-    font-size: 12px;
-  }
-  .hero-service-slot .hero-service-info > div,
-  .hero-service-slot.is-active .hero-service-info > div {
-    gap: 3px 2px;
-    padding-top: 5px;
-  }
-  .hero-service-slot .hero-service-info > div small {
-    font-size: 8.5px;
-  }
-  .hero-service-slot.is-active .hero-service-info > div small {
-    font-size: 9.5px;
-  }
-  .hero-service-slot .hero-service-info strong {
-    font-size: 9.5px;
-    padding: 2px 4px;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    font-size: 11.5px;
-    padding: 3px 5px;
-  }
-}
-
-@media (max-width: 359px) {
-  .hero-service-slot {
-    top: 6px;
-  }
-  .hero-service-slot .hero-service-info {
-    padding: 8px 6px 9px;
-  }
-  .hero-service-slot:not(.is-active) .hero-service-info h2 {
-    font-size: 10.5px;
-  }
-  .hero-service-slot.is-active .hero-service-info h2 {
-    font-size: 11.5px;
-  }
-  .hero-service-slot .hero-service-info > div small {
-    font-size: 8px;
-  }
-  .hero-service-slot.is-active .hero-service-info > div small {
-    font-size: 9px;
-  }
-  .hero-service-slot .hero-service-info strong {
-    font-size: 9px;
-    padding: 2px 3px;
-  }
-  .hero-service-slot.is-active .hero-service-info strong {
-    font-size: 11px;
-    padding: 2px 4px;
-  }
-  .hero-service-slot .hero-service-info > .hero-service-category {
-    font-size: 8px;
-  }
-  .hero-service-slot.is-active .hero-service-info > .hero-service-category {
-    font-size: 8.5px;
   }
 }
 
@@ -14431,5 +14086,126 @@ body {
   }
   .icloud-float span {
     display: none;
+  }
+}
+
+/* Mobile hero deck: keep the active card title readable on two lines. */
+@media (max-width: 767px) {
+  .hero-service-slot.is-active .hero-service-info {
+    padding: 10px 10px 12px;
+  }
+  .hero-service-slot.is-active .hero-service-info h2 {
+    font-size: 13px;
+    line-height: 1.3;
+    margin: 4px 0 6px;
+    min-height: 0;
+  }
+}
+
+/* Tablet header: keep Login/Register icon-only so the actions never overflow. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .guest-actions .nav-label,
+  .account-menu .nav-label {
+    display: none;
+  }
+  .guest-actions .nav-login,
+  .guest-actions .nav-register {
+    padding-inline: 11px;
+  }
+}
+
+/* ===== Dark theme: restore readable surfaces and text over the reference skin ===== */
+.dark body { background: var(--background); color: var(--foreground); }
+.dark .home-catalogue {
+  background: linear-gradient(180deg, #0b172b 0%, #0d1c33 55%, #0b172b 100%);
+}
+.dark .home-catalogue::before { opacity: 0.14; }
+.dark .section-head h2 { color: #f2f7ff; }
+.dark .hero-service-slot .hero-service-float > a { background: #14243d; border-color: rgb(255 255 255 / 10%); }
+.dark .hero-service-slot.is-active .hero-service-float > a { background: #162941; }
+.dark .hero-service-slot .hero-service-info h2,
+.dark .hero-service-slot .hero-service-name { color: #f2f7ff; }
+.dark .hero-service-slot .hero-service-info > .hero-service-category { color: #a9c0e0; }
+.dark .hero-service-slot .hero-service-info > div small { color: #f3c56a; }
+.dark .pick-row { background: #14243d; border-color: rgb(255 255 255 / 8%); }
+.dark .pick-row:hover { background: #1a2e4d; }
+.dark .pick-row h4, .dark .pick-row h4 span { color: #eef5ff; }
+.dark .pick-copy .delivery-tag, .dark .pick-row .delivery-tag { color: #b9cbe6; }
+.dark .service-card { background: #14243d; border-color: rgb(255 255 255 / 8%); }
+.dark .service-card .art-link { background: #10203a; }
+.dark .service-card h3, .dark .service-card h3 > span { color: #f2f7ff; }
+.dark .service-card .service-category { color: #9db4d6; }
+.dark .category-item { background: #14243d; border-color: rgb(255 255 255 / 8%); }
+.dark .category-item .category-name { color: #f2f7ff; }
+.dark .category-item .category-desc { color: #a9bcd8; }
+.dark .category-item .category-go { color: #8fbcff; }
+
+/* ===== Split login dialog with dark brand panel (desktop reference) ===== */
+.auth-dialog.auth-dialog-split {
+  width: min(900px, calc(100% - 32px)) !important;
+  max-width: 900px !important;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  overflow: hidden;
+}
+.auth-dialog-split > button {
+  z-index: 3;
+  right: 16px;
+  top: 16px;
+}
+.auth-dialog-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 36px 34px;
+  color: var(--on-dark);
+  background:
+    radial-gradient(circle at 20% 15%, rgb(59 130 246 / 32%), transparent 55%),
+    linear-gradient(160deg, #102a55 0%, #0b1f3f 60%, #0a1830 100%);
+}
+.auth-dialog-brand h2 {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1.18;
+  font-weight: 800;
+  color: #fff;
+}
+.auth-dialog-brand h2 span { color: var(--gold); }
+.auth-dialog-brand p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgb(214 226 245 / 82%);
+}
+.auth-dialog-brand .hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgb(226 236 250 / 88%);
+}
+.auth-dialog-body {
+  padding: 31px 38px 28px;
+  overflow: auto;
+  max-height: calc(100dvh - 32px);
+  background: var(--card);
+}
+@media (max-width: 860px) {
+  .auth-dialog.auth-dialog-split {
+    display: block;
+    width: min(580px, calc(100% - 24px)) !important;
+    padding: 31px 24px 24px !important;
+  }
+  .auth-dialog-brand { display: none; }
+  .auth-dialog-body {
+    padding: 0;
+    overflow: visible;
+    max-height: none;
+    background: transparent;
   }
 }
