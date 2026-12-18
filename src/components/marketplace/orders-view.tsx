@@ -406,7 +406,7 @@ export function OrderTracking({
 
               <div className="tracking-sheet-footer">
                 <Button asChild>
-                  <Link to="/orders">
+                  <Link to={demo ? "/demo" : "/orders"} search={demo ? { view: "orders" } : {}}>
                     <span aria-hidden="true">▣</span>
                     My orders
                   </Link>

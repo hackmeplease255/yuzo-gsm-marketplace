@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   ChevronDown,
+  Cloud,
   FileText,
   FolderDown,
   Gift,
@@ -32,16 +33,21 @@ import { Logo } from "./logo";
 import { useSession } from "./session";
 import { accountLinks } from "./account-layout";
 import { categories, money, whatsapp } from "@/lib/marketplace";
+import { markets } from "@/lib/markets";
 import { accountQuery } from "@/lib/queries";
 import { ProductArt } from "./product-art";
 import { AuthDialog } from "./auth-dialog";
 import { ToolCarousel } from "./tool-carousel";
+import { useMarket } from "./market-provider";
+import { MarketSelector } from "./country-selector";
+import { LanguageSelect } from "./language-select";
 
 const categoryIcons = [Smartphone, KeyRound, Layers, FolderDown];
 const drawerTools = ["TSM", "UnlockTool", "Chimera", "Phoenix"];
 
 export function Header() {
   const { user, signOut } = useSession();
+  const { market } = useMarket();
   const { data } = useQuery({ ...accountQuery, enabled: !!user });
   const [drawer, setDrawer] = useState(false);
   const [account, setAccount] = useState(false);
@@ -59,6 +65,23 @@ export function Header() {
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
+  }, []);
+  // The compact bottom bar on phones reuses this header's auth dialog and theme
+  // switch instead of mounting a second copy of either.
+  useEffect(() => {
+    function onAuth(event: Event) {
+      const mode = (event as CustomEvent<"login" | "register">).detail;
+      if (mode === "login" || mode === "register") openAuth(mode);
+    }
+    function onTheme() {
+      setDark((value) => !value);
+    }
+    window.addEventListener("tfx:auth", onAuth);
+    window.addEventListener("tfx:theme-toggle", onTheme);
+    return () => {
+      window.removeEventListener("tfx:auth", onAuth);
+      window.removeEventListener("tfx:theme-toggle", onTheme);
+    };
   }, []);
   useEffect(() => {
     if (!drawer) return;
@@ -139,13 +162,7 @@ export function Header() {
           </nav>
           <span className="nav-spacer" />
           <div className="nav-actions">
-            <span className="nav-language" title="English">
-              <span className="language-flag" aria-hidden="true">
-                <img src="/flags/tz.svg" alt="" />
-              </span>
-              <strong>EN</strong>
-              <ChevronDown />
-            </span>
+            <LanguageSelect />
             <Button
               className="nav-icon nav-theme"
               variant="ghost"
@@ -156,7 +173,8 @@ export function Header() {
             >
               {dark ? <Sun /> : <Moon />}
             </Button>
-            <span className="nav-currency">TZS</span>
+            <MarketSelector compact />
+            <span className="nav-currency">{market.currency}</span>
             {user && (
               <Button
                 asChild
@@ -233,11 +251,11 @@ export function Header() {
               <div className="guest-actions">
                 <Button className="outline-dark nav-login" onClick={() => openAuth("login")}>
                   <UserRound />
-                  Login
+                  <span className="nav-label">Login</span>
                 </Button>
                 <Button className="nav-register" onClick={() => openAuth("register")}>
                   <UserPlus />
-                  Register
+                  <span className="nav-label">Register</span>
                 </Button>
               </div>
             )}
@@ -399,14 +417,9 @@ export function Header() {
               <div className="drawer-preferences">
                 <span>
                   <Globe />
-                  TZS
+                  {market.currency}
                 </span>
-                <span>
-                  <span className="language-flag" aria-hidden="true">
-                    <img src="/flags/tz.svg" alt="" />
-                  </span>
-                  EN
-                </span>
+                <LanguageSelect className="drawer-language" />
                 <Button
                   variant="outline"
                   size="icon"
@@ -447,6 +460,7 @@ function WhatsAppIcon({ size = 24 }: { size?: number }) {
 
 export function Footer() {
   const { user } = useSession();
+  const { market } = useMarket();
   return (
     <>
       <div className="tool-strip">
@@ -472,7 +486,6 @@ export function Footer() {
                 <ShieldCheck size={13} /> Secure orders · tracked delivery
               </span>
             </div>
-            {}
             <div className="footer-contact-block">
               <h4>
                 <Headphones />
@@ -536,10 +549,17 @@ export function Footer() {
                   <Headphones />
                   Pricing &amp; support
                 </Link>
+                <Link to="/icloud-checker">
+                  <Cloud />
+                  iCloud checker
+                </Link>
               </div>
             </div>
             <div>
-              <h4>Account</h4>
+              <h4>
+                <UserRound />
+                Account
+              </h4>
               <div className="footer-links">
                 {accountLinks.slice(0, 7).map(({ to, name, Icon }) => (
                   <Link to={to} key={to}>
@@ -550,7 +570,10 @@ export function Footer() {
               </div>
             </div>
             <div>
-              <h4>Legal</h4>
+              <h4>
+                <FileText />
+                Legal
+              </h4>
               <div className="footer-links">
                 <Link to="/demo">
                   <Sparkles />
@@ -578,7 +601,7 @@ export function Footer() {
             <span>© {new Date().getFullYear()} TECHFIXUNLOCKER HUB. All rights reserved.</span>
             <span>Secure payments · Tracked orders · Professional support</span>
             <span>
-              <img className="inline-flag" src="/flags/tz.svg" alt="" /> Tanzania · English · TZS
+              {market.name} · English · {market.currency}
             </span>
           </div>
         </div>
@@ -593,17 +616,104 @@ export function Footer() {
       >
         <WhatsAppIcon size={25} />
       </a>
-      {user && (
-        <Link
-          to="/assistant"
-          className="ai-float"
-          aria-label="Ask the AI assistant"
-          title="Ask the AI assistant"
-        >
-          <Sparkles size={23} />
-          <span>AI</span>
-        </Link>
-      )}
+      <Link
+        to="/icloud-checker"
+        className="icloud-float"
+        aria-label="Check iCloud FMI status"
+        title="Check iCloud FMI status"
+      >
+        <Cloud size={15} />
+        <span>Check iCloud</span>
+      </Link>
+      <Link
+        to="/assistant"
+        className="ai-float"
+        aria-label={user ? "Ask the AI assistant" : "AI assistant — sign in required for account answers"}
+        title={user ? "Ask the AI assistant" : "AI assistant — sign in required for account answers"}
+      >
+        <Sparkles size={23} />
+        <span>AI</span>
+      </Link>
     </>
+  );
+}
+
+/**
+ * Compact bar pinned to the bottom of phone screens: brand, country/currency,
+ * language, theme, and sign-in actions. It is hidden on tablet and desktop and
+ * delegates auth/theme to the main header so nothing is duplicated.
+ */
+export function MobileTabBar() {
+  const { user } = useSession();
+  const { market, selectMarket } = useMarket();
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setDark(document.documentElement.classList.contains("dark"));
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+
+  function openAuth(mode: "login" | "register") {
+    window.dispatchEvent(new CustomEvent("tfx:auth", { detail: mode }));
+  }
+
+  return (
+    <nav className="mobile-tabbar" aria-label="Quick navigation">
+      <Link to="/" className="tabbar-brand" aria-label="TECHFIXUNLOCKER HUB home">
+        <Logo compact />
+      </Link>
+      <label className="tabbar-market" title={`${market.name} · prices in ${market.currency}`}>
+        <img src={`/flags/${market.code}.svg`} alt="" width={16} height={11} aria-hidden="true" />
+        <select
+          value={market.code}
+          onChange={(event) => selectMarket(event.target.value)}
+          aria-label={`Country and currency: ${market.name}, prices in ${market.currency}`}
+        >
+          {markets.map((option) => (
+            <option key={option.code} value={option.code}>
+              {option.currency}
+            </option>
+          ))}
+        </select>
+        <ChevronDown aria-hidden="true" />
+      </label>
+      <span className="tabbar-lang" title="Language: English">
+        <Globe aria-hidden="true" />
+        <strong>EN</strong>
+      </span>
+      <button
+        type="button"
+        className="tabbar-icon tabbar-theme"
+        onClick={() => window.dispatchEvent(new CustomEvent("tfx:theme-toggle"))}
+        aria-label={dark ? "Use light theme" : "Use dark theme"}
+        title={dark ? "Light theme" : "Dark theme"}
+      >
+        {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+      </button>
+      {user ? (
+        <Link to="/dashboard" className="tabbar-btn tabbar-account">
+          <UserRound aria-hidden="true" />
+          <span>Account</span>
+        </Link>
+      ) : (
+        <div className="tabbar-auth">
+          <button type="button" className="tabbar-btn tabbar-login" onClick={() => openAuth("login")}>
+            <UserRound aria-hidden="true" />
+            <span>Login</span>
+          </button>
+          <button
+            type="button"
+            className="tabbar-btn tabbar-register"
+            onClick={() => openAuth("register")}
+          >
+            <UserPlus aria-hidden="true" />
+            <span>Register</span>
+          </button>
+        </div>
+      )}
+    </nav>
   );
 }

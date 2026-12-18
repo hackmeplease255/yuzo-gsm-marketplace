@@ -61,8 +61,9 @@ function Referral() {
           <i /> Program active
         </span>
         <p className="referral-copy">
-          Nothing new yet. Share your link: every friend who makes a first top-up earns you a free
-          rental.
+          {a.referralInvited > 0
+            ? `${a.referralInvited} ${a.referralInvited === 1 ? "person has" : "people have"} joined with your link so far. Keep sharing to grow your referrals.`
+            : "No sign-ups yet. Share your link with friends who use GSM tools. Sign-ups through your link are tracked here, and our team confirms reward eligibility."}
         </p>
         <div className="referral-actions">
           <Button variant="outline" onClick={() => void copy()}>
@@ -116,16 +117,12 @@ function Referral() {
         </p>
         <div className="referral-stats">
           <div>
-            <span>Validated referrals</span>
-            <strong>
-              0 <small>/ {a.referralInvited} sign-ups</small>
-            </strong>
+            <span>Sign-ups with your link</span>
+            <strong>{a.referralInvited}</strong>
           </div>
           <div>
-            <span>Free rentals</span>
-            <strong>
-              0 <small>available</small>
-            </strong>
+            <span>Your referral code</span>
+            <strong>{a.profile?.referral_code}</strong>
           </div>
         </div>
       </div>

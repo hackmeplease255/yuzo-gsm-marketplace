@@ -57,6 +57,32 @@ export function head(title: string, description: string) {
     ],
   };
 }
+/**
+ * A service is verified when it carries a configured marketplace rank.
+ * This is the same rule the hero deck uses for its verified check.
+ */
+export function isVerifiedService(service: Pick<Service, "rank">) {
+  return (service.rank ?? 0) > 0;
+}
+
+/** NEW badge freshness window in days. */
+export const NEW_SERVICE_DAYS = 30;
+
+/**
+ * NEW is shown only for services an administrator marked as new AND that were
+ * created inside the freshness window. This keeps the badge on genuinely recent
+ * products instead of marking the whole catalogue as new.
+ */
+export function isFreshService(
+  service: Pick<Service, "is_new" | "created_at">,
+  now = Date.now(),
+) {
+  if (!service.is_new) return false;
+  const created = Date.parse(service.created_at);
+  if (Number.isNaN(created)) return true;
+  return now - created <= NEW_SERVICE_DAYS * 24 * 60 * 60 * 1000;
+}
+
 export function statusLabel(status: string) {
   return (
     (

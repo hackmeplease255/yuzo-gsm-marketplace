@@ -1,0 +1,23 @@
+{
+  "hero": {
+    "unlocktool": "/assets/reference-look/hero-unlocktool.webp",
+    "053llm": "/assets/reference-look/hero-053llm.webp",
+    "tecno": "/assets/reference-look/hero-tecno.webp"
+  },
+  "picks": {
+    "unlocktool": "/assets/reference-look/pick-unlocktool.webp",
+    "chimera": "/assets/reference-look/pick-chimera.webp",
+    "rental": "/assets/reference-look/pick-rentals.webp"
+  },
+  "brands": {
+    "UnlockTool": "/assets/reference-look/hero-unlocktool.webp",
+    "053LLM": "/assets/reference-look/hero-053llm.webp",
+    "Tecno": "/assets/reference-look/hero-tecno.webp",
+    "Chimera": "/assets/reference-look/art-chimera.webp",
+    "TSM": "/assets/reference-look/art-tsm.webp",
+    "DFT Pro": "/assets/reference-look/art-dft.webp",
+    "AMT": "/assets/reference-look/art-amt.webp",
+    "Phoenix": "/assets/reference-look/art-phoenix.webp",
+    "MDM Fix": "/assets/reference-look/art-mdmfix.webp"
+  }
+}

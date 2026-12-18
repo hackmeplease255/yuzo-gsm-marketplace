@@ -6,10 +6,13 @@ import { Clock3, ShieldCheck, ChevronRight, ArrowRight, CheckCircle2 } from "luc
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { ProductArt } from "@/components/marketplace/product-art";
+import { ServiceCard } from "@/components/marketplace/service-card";
 import { useSession } from "@/components/marketplace/session";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
 import { servicesQuery } from "@/lib/queries";
-import { money, categories, head } from "@/lib/marketplace";
+import { categories, head } from "@/lib/marketplace";
+import { formatMarketPrice } from "@/lib/markets";
+import { useMarket } from "@/components/marketplace/market-provider";
 import { placeOrder } from "@/lib/marketplace.functions";
 export const Route = createFileRoute("/services_/$slug")({
   loader: async ({ context, params }) => {
@@ -32,6 +35,7 @@ function ServiceDetail() {
   const { slug } = Route.useParams();
   const s = data.find((s) => s.slug === slug);
   const { user } = useSession();
+  const { market } = useMarket();
   const [imei, setImei] = useState("");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -39,6 +43,19 @@ function ServiceDetail() {
   const navigate = useNavigate();
   const qc = useQueryClient();
   if (!s) return <PageNotFound />;
+  const related = data
+    .filter(
+      (item) =>
+        item.id !== s.id &&
+        item.available &&
+        (item.brand === s.brand || item.category === s.category),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.brand === s.brand) - Number(a.brand === s.brand) ||
+        a.name.localeCompare(b.name),
+    )
+    .slice(0, 4);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!s) return;
@@ -76,7 +93,7 @@ function ServiceDetail() {
           <span className="badge">{categories.find((c) => c.id === s.category)?.name}</span>
           <h1>{s.name}</h1>
           <p>{s.description}</p>
-          <div className="detail-price">{money(s.price)}</div>
+          <div className="detail-price">{formatMarketPrice(s.price, market)}</div>
           <div className="detail-specs">
             <span>
               <Clock3 />
@@ -123,7 +140,9 @@ function ServiceDetail() {
                 disabled={busy || !s.available}
                 type="submit"
               >
-                {busy ? "Placing order…" : `Order now · ${money(s.price)}`}
+                {busy
+                  ? "Placing order…"
+                  : `Order now · ${formatMarketPrice(s.price, market)}`}
                 <ArrowRight />
               </Button>
               <p className="text-xs">
@@ -166,6 +185,25 @@ function ServiceDetail() {
           </ul>
         </div>
       </div>
+      {related.length > 0 && (
+        <section className="detail-related">
+          <div className="section-head">
+            <div>
+              <p className="section-eyebrow">YOU MAY ALSO NEED</p>
+              <h2>Related services</h2>
+            </div>
+            <Link className="text-link" to="/services" search={{ category: s.category }}>
+              View all
+              <ArrowRight />
+            </Link>
+          </div>
+          <div className="product-grid">
+            {related.map((item) => (
+              <ServiceCard key={item.id} service={item} market={market} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

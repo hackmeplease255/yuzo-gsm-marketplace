@@ -262,9 +262,18 @@ function AdminOrder({
     </div>
   );
 }
+const PICK_OPTIONS = [
+  { value: "", label: "Not featured" },
+  { value: "unlocktool", label: "Our picks · UnlockTool" },
+  { value: "chimera", label: "Our picks · Chimera" },
+  { value: "rental", label: "Our picks · Tool rental" },
+];
 function AdminService({ service, onSaved }: { service: Service; onSaved: () => Promise<void> }) {
   const [price, setPrice] = useState(service.price);
   const [available, setAvailable] = useState(service.available);
+  const [isNew, setIsNew] = useState(service.is_new);
+  const [isPick, setIsPick] = useState(service.is_pick ?? "");
+  const [rank, setRank] = useState(service.rank != null ? String(service.rank) : "");
   const [busy, setBusy] = useState(false);
   return (
     <form
@@ -272,7 +281,16 @@ function AdminService({ service, onSaved }: { service: Service; onSaved: () => P
       onSubmit={async (e) => {
         e.preventDefault();
         setBusy(true);
-        const r = await supabase.from("services").update({ price, available }).eq("id", service.id);
+        const r = await supabase
+          .from("services")
+          .update({
+            price,
+            available,
+            is_new: isNew,
+            is_pick: isPick ? isPick : null,
+            rank: rank.trim() === "" ? null : Number(rank),
+          })
+          .eq("id", service.id);
         if (r.error) toast.error(r.error.message);
         else {
           toast.success("Service updated");
@@ -297,6 +315,28 @@ function AdminService({ service, onSaved }: { service: Service; onSaved: () => P
           value={price}
           onChange={(e) => setPrice(Number(e.target.value))}
         />
+        <select
+          aria-label={`Featured group for ${service.name}`}
+          className="plain-select"
+          value={isPick}
+          onChange={(e) => setIsPick(e.target.value)}
+        >
+          {PICK_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+        <input
+          aria-label={`Popular ranking for ${service.name}`}
+          className="plain-select"
+          type="number"
+          min={1}
+          placeholder="Rank"
+          value={rank}
+          onChange={(e) => setRank(e.target.value)}
+          style={{ width: 78 }}
+        />
         <label className="flex items-center gap-2 text-xs">
           <input
             type="checkbox"
@@ -304,6 +344,10 @@ function AdminService({ service, onSaved }: { service: Service; onSaved: () => P
             onChange={(e) => setAvailable(e.target.checked)}
           />
           Available
+        </label>
+        <label className="flex items-center gap-2 text-xs">
+          <input type="checkbox" checked={isNew} onChange={(e) => setIsNew(e.target.checked)} />
+          New
         </label>
         <Button size="sm" disabled={busy} type="submit" aria-label={`Save ${service.name}`}>
           <Save />

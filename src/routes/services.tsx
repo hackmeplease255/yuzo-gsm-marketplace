@@ -6,6 +6,7 @@ import { ServiceCard } from "@/components/marketplace/service-card";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
 import { servicesQuery } from "@/lib/queries";
 import { categories, head } from "@/lib/marketplace";
+import { useMarket } from "@/components/marketplace/market-provider";
 export const Route = createFileRoute("/services")({
   validateSearch: (
     s: Record<string, unknown>,
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/services")({
   head: () =>
     head(
       "Explore GSM Services",
-      "Browse IMEI unlocking, GSM tool rental, licenses, credits and firmware on YUZOFASTERUNLOCKER.",
+      "Browse IMEI unlocking, GSM tool rental, licenses, credits and firmware on TECHFIXUNLOCKER HUB.",
     ),
   component: Services,
   errorComponent: PageError,
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/services")({
 });
 function Services() {
   const { data } = useSuspenseQuery(servicesQuery);
+  const { market } = useMarket();
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/services" });
   let filtered = data.filter(
@@ -93,7 +95,7 @@ function Services() {
       </div>
       <div className="product-grid">
         {filtered.map((s) => (
-          <ServiceCard key={s.id} service={s} />
+          <ServiceCard key={s.id} service={s} market={market} />
         ))}
       </div>
       {filtered.length === 0 && <div className="orders-empty">No services match your search.</div>}

@@ -1,57 +1,108 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { money, categories, type Service } from "@/lib/marketplace";
+import { BadgeCheck } from "lucide-react";
+import { money, categories, isFreshService, isVerifiedService, type Service } from "@/lib/marketplace";
+import { formatMarketPrice, type Market } from "@/lib/markets";
 import { ProductArt } from "./product-art";
 import { DeliveryTag } from "./delivery-tag";
+
+type ServiceCardProps = {
+  service: Service;
+  /** Show a ranking badge. Pass a number to use dynamic ranking, or true for service.rank. */
+  ranking?: boolean;
+  /** Dynamic rank position (1-based). Falls back to service.rank when omitted. */
+  rank?: number;
+  currency?: string;
+  market?: Market;
+  index?: number;
+  /** grid = standard product card, compact = horizontal row for featured groups. */
+  variant?: "grid" | "compact";
+};
 
 export function ServiceCard({
   service,
   ranking = false,
+  rank,
   currency = "TZS",
+  market,
   index = 0,
-}: {
-  service: Service;
-  ranking?: boolean;
-  currency?: string;
-  index?: number;
-}) {
+  variant = "grid",
+}: ServiceCardProps) {
   const reduced = useReducedMotion();
+  const verified = isVerifiedService(service);
+  const showNew = isFreshService(service);
+  const price = market ? formatMarketPrice(service.price, market) : money(service.price, currency);
+  const categoryName = categories.find((category) => category.id === service.category)?.name;
+
+  if (variant === "compact") {
+    return (
+      <Link
+        to="/services/$slug"
+        params={{ slug: service.slug }}
+        className={`pick-row service-compact${service.available ? "" : " is-unavailable"}`}
+        aria-label={`${service.name}${service.available ? "" : " (unavailable)"}`}
+      >
+        <ProductArt brand={service.brand} small />
+        <div className="pick-copy">
+          <h4>
+            <span>{service.name}</span>
+            {verified && (
+              <BadgeCheck className="verified-mark" aria-label="Verified service" />
+            )}
+          </h4>
+          <div className="pick-row-details">
+            <DeliveryTag time={service.delivery_time} />
+            <i className="service-leader" aria-hidden="true" />
+            <strong>{price}</strong>
+          </div>
+        </div>
+      </Link>
+    );
+  }
+
+  const rankValue = typeof rank === "number" ? rank : ranking ? service.rank : null;
+  const showRank = typeof rankValue === "number" && rankValue > 0;
+
   return (
     <motion.article
-      className="service-card"
-      initial={reduced ? false : { opacity: 0, y: 22, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      className={`service-card${service.available ? "" : " is-unavailable"}`}
+      initial={reduced ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.5,
-        delay: reduced ? 0 : Math.min(index * 0.045, 0.28),
+        duration: 0.45,
+        delay: reduced ? 0 : Math.min(index * 0.04, 0.24),
         ease: [0.16, 1, 0.3, 1],
       }}
-      {...(reduced ? {} : { whileHover: { y: -7 }, whileTap: { scale: 0.985 } })}
+      {...(reduced ? {} : { whileHover: { y: -6 } })}
     >
       <Link
         to="/services/$slug"
         params={{ slug: service.slug }}
         className="art-link"
-        aria-label={service.name}
+        aria-label={`${service.name}${service.available ? "" : " (unavailable)"}`}
       >
-        <ProductArt brand={service.brand} />
-        {ranking && service.rank && (
-          <span className={`rank ${service.rank === 1 ? "first" : ""}`}>{service.rank}</span>
+        <div className="service-media">
+          <ProductArt brand={service.brand} />
+        </div>
+        {showRank && (
+          <span className={`rank${rankValue === 1 ? " first" : ""}`}>{rankValue}</span>
         )}
-        {service.is_new && <span className="new-badge">NEW</span>}
+        {showNew && <span className="new-badge">NEW</span>}
+        {!service.available && <span className="soldout-badge">Unavailable</span>}
       </Link>
       <div className="service-body">
-        <p className="service-category">
-          {categories.find((category) => category.id === service.category)?.name}
-        </p>
-        <Link to="/services/$slug" params={{ slug: service.slug }}>
-          <h3>{service.name}</h3>
+        <p className="service-category">{categoryName}</p>
+        <Link to="/services/$slug" params={{ slug: service.slug }} className="service-title-link">
+          <h3>
+            <span>{service.name}</span>
+            {verified && <BadgeCheck className="verified-mark" aria-label="Verified service" />}
+          </h3>
         </Link>
         <div className="service-foot">
           <DeliveryTag time={service.delivery_time} />
           <i className="service-leader" aria-hidden="true" />
-          <strong className="service-price">{money(service.price, currency)}</strong>
+          <strong className="service-price">{price}</strong>
         </div>
       </div>
     </motion.article>
