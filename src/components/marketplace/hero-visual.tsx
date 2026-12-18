@@ -134,7 +134,6 @@ export function HeroVisual({ services }: { services: Service[] }) {
 
   function relative(index: number) {
     let distance = index - active;
-    if (total === 2) return distance;
     if (distance > total / 2) distance -= total;
     if (distance <= -total / 2) distance += total;
     return distance;
@@ -199,14 +198,31 @@ export function HeroVisual({ services }: { services: Service[] }) {
           const depth = Math.min(Math.abs(distance), 3);
           const isActive = distance === 0;
           const visible = Math.abs(distance) <= 1;
-          const slotClass = isActive ? "is-active" : distance < 0 ? "is-left" : "is-right";
           return (
-            <div
-              className={`hero-service hero-service-slot ${slotClass}`}
+            <motion.div
+              className={`hero-service hero-service-slot${isActive ? " is-active" : ""}`}
               key={service.id}
               aria-hidden={!visible}
+              initial={false}
+              animate={{
+                x: `${distance * 72}%`,
+                y: isActive ? 0 : 45,
+                rotateY: 0,
+                rotateZ: 0,
+                z: 0,
+                scale: isActive ? 1 : 1,
+                opacity: visible ? 1 : 0,
+              }}
+              transition={{
+                type: "spring",
+                stiffness: 115,
+                damping: 19,
+                mass: 0.9,
+                opacity: { duration: 0.3 },
+              }}
               style={{
                 zIndex: 10 - depth,
+                transformPerspective: 1100,
                 pointerEvents: visible ? "auto" : "none",
               }}
             >
@@ -244,7 +260,7 @@ export function HeroVisual({ services }: { services: Service[] }) {
                   </div>
                 </Link>
               </div>
-            </div>
+            </motion.div>
           );
         })}
 

@@ -39,7 +39,6 @@ import { ProductArt } from "./product-art";
 import { AuthDialog } from "./auth-dialog";
 import { ToolCarousel } from "./tool-carousel";
 import { useMarket } from "./market-provider";
-import { MarketSelector } from "./country-selector";
 import { LanguageSelect } from "./language-select";
 
 const categoryIcons = [Smartphone, KeyRound, Layers, FolderDown];
@@ -173,7 +172,6 @@ export function Header() {
             >
               {dark ? <Sun /> : <Moon />}
             </Button>
-            <MarketSelector compact />
             <span className="nav-currency">{market.currency}</span>
             {user && (
               <Button
