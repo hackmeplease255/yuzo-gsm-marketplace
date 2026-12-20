@@ -1,4 +1,57 @@
 /**
+ * Animated cyan circuit light that runs behind the hero cards, travelling
+ * bottom -> top along a PCB trace. The dash pattern is normalised with
+ * pathLength so one dash crosses the whole trace each loop.
+ */
+export function HeroCircuitFlow() {
+  return (
+    <div className="hero-circuit-flow" aria-hidden="true">
+      <svg viewBox="0 0 640 470" preserveAspectRatio="none" focusable="false">
+        <g className="hero-circuit-traces">
+          <path
+            d="M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M22 448V370L8 356V228L26 210V86L10 70V14"
+            vectorEffect="non-scaling-stroke"
+          />
+        </g>
+        <path
+          className="hero-circuit-glow"
+          d="M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10"
+          pathLength={1000}
+        />
+        <path
+          className="hero-circuit-spark"
+          d="M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10"
+          pathLength={1000}
+        />
+        <path
+          className="hero-circuit-glow is-alt"
+          d="M22 448V370L8 356V228L26 210V86L10 70V14"
+          pathLength={1000}
+        />
+        <path
+          className="hero-circuit-spark is-alt"
+          d="M22 448V370L8 356V228L26 210V86L10 70V14"
+          pathLength={1000}
+        />
+        <g>
+          <circle className="hero-circuit-node" cx="552" cy="462" r="3.2" />
+          <circle className="hero-circuit-node" cx="612" cy="402" r="3.2" />
+          <circle className="hero-circuit-node" cx="592" cy="296" r="3.2" />
+          <circle className="hero-circuit-node" cx="614" cy="160" r="3.2" />
+          <circle className="hero-circuit-node" cx="596" cy="46" r="3.2" />
+          <circle className="hero-circuit-node" cx="26" cy="210" r="2.8" />
+          <circle className="hero-circuit-node" cx="10" cy="70" r="2.8" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/**
  * Reference-style hero backdrop: a faint phone-teardown circuit board that sits
  * behind the service deck. Pure SVG + CSS, no dependency and no layout weight.
  */

@@ -13,7 +13,7 @@ import { type Service } from "@/lib/marketplace";
 import { formatMarketPrice } from "@/lib/markets";
 import { useMarket } from "./market-provider";
 import { ProductArt } from "./product-art";
-import { HeroBoard } from "./hero-board";
+import { HeroBoard, HeroCircuitFlow } from "./hero-board";
 
 const MAX_CARDS = 3;
 
@@ -185,6 +185,7 @@ export function HeroVisual({ services }: { services: Service[] }) {
       }}
     >
       <HeroBoard />
+      <HeroCircuitFlow />
       <motion.div
         className="hero-scene"
         {...(reduced
