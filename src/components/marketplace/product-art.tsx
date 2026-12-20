@@ -21,6 +21,7 @@ const brandSlugs: Record<string, string> = {
   Fenix: "fenix",
   IAPro: "iapro",
   IEZPro: "iezpro",
+  Infinix: "infinix",
   "MDM Fix": "mdmfix",
   OTIX: "otix",
   Phoenix: "phoenix",
@@ -37,7 +38,8 @@ function iconFor(brand: string) {
   if (brand === "Phoenix" || brand === "Fenix") return Flame;
   if (brand === "TSM") return Cpu;
   if (brand === "DFT Pro") return Layers;
-  if (brand === "Samsung" || brand === "Xiaomi" || brand === "Tecno") return Smartphone;
+  if (brand === "Samsung" || brand === "Xiaomi" || brand === "Tecno" || brand === "Infinix")
+    return Smartphone;
   if (brand === "Files" || brand === "IMEI") return FolderDown;
   return KeyRound;
 }
@@ -52,6 +54,8 @@ export function BrandLogo({ brand, onFail }: { brand: string; onFail?: () => voi
       className="brand-logo"
       src={`/brands/${slug}.${extension}`}
       alt={`${brand} logo`}
+      width={640}
+      height={400}
       loading="lazy"
       decoding="async"
       onError={() => {

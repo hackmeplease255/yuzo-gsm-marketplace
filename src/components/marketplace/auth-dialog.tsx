@@ -29,6 +29,7 @@ export function AuthDialog({
             mode={mode}
             presentation="modal"
             onModeChange={onModeChange}
+            onClose={onClose}
             onSuccess={onClose}
           />
         )}

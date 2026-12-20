@@ -3,9 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-export const getServices = createServerFn({ method: "GET" }).handler(async () => {
+function publicClient() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  const db = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
     auth: { persistSession: false, autoRefreshToken: false },
     global: {
       fetch: (input, init) => {
@@ -17,9 +17,54 @@ export const getServices = createServerFn({ method: "GET" }).handler(async () =>
       },
     },
   });
+}
+function serviceClient() {
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
+  if (!url || !key) return null;
+  return createClient<Database>(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: {
+      fetch: (input, init) => {
+        const h = new Headers(init?.headers);
+        if (h.get("Authorization") === "Bearer " + key && key.startsWith("sb_")) h.delete("Authorization");
+        h.set("apikey", key);
+        return fetch(input, { ...init, headers: h });
+      },
+    },
+  });
+}
+
+export const getServices = createServerFn({ method: "GET" }).handler(async () => {
+  const db = publicClient();
   const { data, error } = await db.from("services").select("*").order("created_at").order("name");
   if (error) throw new Error(error.message);
   return data;
+});
+/**
+ * Real order counts per service, used to rank "Most ordered services".
+ * When order rows are not readable (or there are none yet), the homepage falls
+ * back to the administrator-configured ranking order.
+ */
+export const getOrderStats = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    // Service-role read is limited to aggregate counts; no customer order rows are exposed.
+    const db = serviceClient() ?? publicClient();
+    const { data, error } = await db
+      .from("orders")
+      .select("service_id, status")
+      .limit(10000);
+    if (error || !data) return {} as Record<string, number>;
+    const counts: Record<string, number> = {};
+    for (const row of data) {
+      if (!row.service_id) continue;
+      if (row.status === "cancelled" || row.status === "rejected") continue;
+      counts[row.service_id] = (counts[row.service_id] ?? 0) + 1;
+    }
+    return counts;
+  } catch {
+    return {} as Record<string, number>;
+  }
 });
 export const getAccount = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

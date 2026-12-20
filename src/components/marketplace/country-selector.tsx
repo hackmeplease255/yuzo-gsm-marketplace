@@ -5,7 +5,7 @@ import { markets, type Market } from "@/lib/markets";
 import { useMarket } from "./market-provider";
 
 /** Selected country pill with an accessible market menu. */
-export function MarketSelector() {
+export function MarketSelector({ compact = false }: { compact?: boolean }) {
   const { market, selectMarket } = useMarket();
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -28,10 +28,10 @@ export function MarketSelector() {
   }, [open]);
 
   return (
-    <div className="market-selector" ref={wrap}>
+    <div className={`market-selector${compact ? " nav-market" : ""}`} ref={wrap}>
       <button
         type="button"
-        className="market-pill"
+        className={`market-pill${compact ? " market-pill-compact" : ""}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Country: ${market.name}, prices in ${market.currency}. Change country`}
@@ -40,8 +40,14 @@ export function MarketSelector() {
         <span className="market-pill-flag" aria-hidden="true">
           <img src={`/flags/${market.code}.svg`} alt="" />
         </span>
-        <strong>{market.name}</strong>
-        <span className="market-pill-currency">· prices in {market.currency}</span>
+        {compact ? (
+          <strong>{market.currency}</strong>
+        ) : (
+          <>
+            <strong>{market.name}</strong>
+            <span className="market-pill-currency">· prices in {market.currency}</span>
+          </>
+        )}
         <ChevronDown aria-hidden="true" className="market-pill-chevron" />
       </button>
       <AnimatePresence>

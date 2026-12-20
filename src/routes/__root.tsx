@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SessionProvider } from "@/components/marketplace/session";
 import { MarketProvider } from "@/components/marketplace/market-provider";
-import { Header, Footer } from "@/components/marketplace/layout";
+import { Header, Footer, MobileTabBar } from "@/components/marketplace/layout";
 import { Preloader } from "@/components/marketplace/preloader";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -170,6 +170,7 @@ function RootComponent() {
           <Header />
           <Outlet />
           <Footer />
+          <MobileTabBar />
           <Toaster richColors position="bottom-left" />
         </MarketProvider>
       </SessionProvider>

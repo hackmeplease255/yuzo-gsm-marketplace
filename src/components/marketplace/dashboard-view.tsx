@@ -255,8 +255,8 @@ export function DashboardView({
           <div>
             <h4>Invite your friends to TECHFIXUNLOCKER HUB</h4>
             <p>
-              Earn 1% of every friend&apos;s first top-up, up to 1 000 TZS as soon as your friend
-              makes their first top-up.
+              Share your personal referral link. Sign-ups through your link are tracked on your
+              referral page, and reward eligibility is confirmed by our team.
             </p>
             <Link className="text-link" to="/referral">
               Invite my friends
@@ -268,9 +268,12 @@ export function DashboardView({
           <Code2 />
           <div>
             <h4>Reseller API</h4>
-            <p>Sell your own mobile software and place orders automatically through our API.</p>
+            <p>
+              Interested in reselling TECHFIXUNLOCKER HUB services? Talk to our team about
+              activating a reseller account.
+            </p>
             <Link className="text-link" to="/support">
-              Activate my account
+              Contact support
               <ArrowRight />
             </Link>
           </div>

@@ -38,7 +38,9 @@ if (-not (Test-Path ".output\public\assets")) { throw ".output/public/assets mis
 Write-Host "==> Packaging" -ForegroundColor Cyan
 $tarball = Join-Path $env:TEMP "techfix-release.tar.gz"
 if (Test-Path $tarball) { Remove-Item $tarball -Force }
-tar -czf $tarball -C .output .
+$tarExe = Join-Path $env:SystemRoot "System32\tar.exe"
+if (-not (Test-Path $tarExe)) { $tarExe = "tar" }
+& $tarExe -czf $tarball -C .output .
 if ($LASTEXITCODE -ne 0) { throw "Packaging failed" }
 Write-Host ("    {0} MB" -f [math]::Round((Get-Item $tarball).Length / 1MB, 1))
 
@@ -52,16 +54,23 @@ $envLines = Get-Content ".env" | Where-Object {
 }
 if (-not $envLines) { throw "No SUPABASE_* values found in .env" }
 $envFile = Join-Path $env:TEMP "techfix.env"
-Set-Content -Path $envFile -Value $envLines -Encoding ascii -NoNewline:$false
-& scp @sshOpts $envFile "${target}:/etc/techfixunlocker.env"
+$envContent = ($envLines -join "`n") + "`n"
+[System.IO.File]::WriteAllText($envFile, $envContent, [System.Text.Encoding]::ASCII)
+& scp @sshOpts $envFile "${target}:/tmp/techfix-public.env"
 if ($LASTEXITCODE -ne 0) { throw "Env upload failed" }
 
 & scp @sshOpts (Join-Path $PSScriptRoot "activate.sh") "${target}:/tmp/activate.sh"
 if ($LASTEXITCODE -ne 0) { throw "Script upload failed" }
 
+& scp @sshOpts (Join-Path $PSScriptRoot "techfix-start.sh") "${target}:/tmp/techfix-start.sh"
+if ($LASTEXITCODE -ne 0) { throw "Start script upload failed" }
+
+& scp @sshOpts (Join-Path $PSScriptRoot "techfix-ecosystem.config.cjs") "${target}:/tmp/techfix-ecosystem.config.cjs"
+if ($LASTEXITCODE -ne 0) { throw "Ecosystem config upload failed" }
+
 Write-Host "==> Activating release" -ForegroundColor Cyan
 & ssh @sshOpts $target "chmod 600 /etc/techfixunlocker.env && bash /tmp/activate.sh"
-if ($LASTEXITCODE -ne 0) { throw "Activation failed - check: journalctl -u techfixunlocker -n 50" }
+if ($LASTEXITCODE -ne 0) { throw "Activation failed - check: pm2 logs techfixunlocker --lines 50" }
 
 Write-Host ""
 Write-Host "Live: http://$HostName/" -ForegroundColor Green

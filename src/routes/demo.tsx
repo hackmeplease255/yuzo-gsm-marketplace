@@ -126,7 +126,7 @@ function Demo() {
           <OrdersView orders={orders} services={services} demo />
         </>
       ) : view === "wallet" ? (
-        <WalletView wallet={wallet} deposits={[]} transactions={tx} />
+        <WalletView wallet={wallet} deposits={[]} transactions={tx} demo />
       ) : view === "transactions" ? (
         <>
           <div className="account-title">

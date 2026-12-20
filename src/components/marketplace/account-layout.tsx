@@ -7,9 +7,11 @@ import {
   ShoppingBag,
   ReceiptText,
   Gift,
+  ArrowLeftRight,
   Headphones,
   ShieldCheck,
   Sparkles,
+  Code2,
 } from "lucide-react";
 export const accountLinks = [
   { to: "/dashboard", name: "Dashboard", Icon: LayoutDashboard },
@@ -17,8 +19,9 @@ export const accountLinks = [
   { to: "/wallet", name: "Add balance", Icon: Wallet },
   { to: "/orders", name: "My orders", Icon: ShoppingBag },
   { to: "/invoices", name: "My invoices", Icon: ReceiptText },
+  { to: "/transactions", name: "My transactions", Icon: ArrowLeftRight },
   { to: "/referral", name: "Referral", Icon: Gift },
-  { to: "/transactions", name: "Transactions", Icon: ReceiptText },
+  { to: "/reseller-api", name: "Reseller API", Icon: Code2 },
   { to: "/support", name: "Support", Icon: Headphones },
   { to: "/assistant", name: "Assistant", Icon: Sparkles },
 ] as const;
@@ -28,7 +31,7 @@ const quickLinks = [
   { to: "/profile", name: "My profile", Icon: UserRound },
   { to: "/wallet", name: "Add balance", Icon: Wallet },
   { to: "/orders", name: "My orders", Icon: ShoppingBag },
-  { to: "/invoices", name: "My invoices", Icon: ReceiptText },
+  { to: "/transactions", name: "Transactions", Icon: ArrowLeftRight },
 ] as const;
 
 export function AccountLayout({

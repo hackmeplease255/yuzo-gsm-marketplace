@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as IcloudCheckerRouteImport } from './routes/icloud-checker'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -26,10 +27,12 @@ import { Route as AuthenticatedInvoicesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
 import { Route as AuthenticatedReferralRouteImport } from './routes/_authenticated/referral'
+import { Route as AuthenticatedResellerApiRouteImport } from './routes/_authenticated/reseller-api'
 import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated/transactions'
 import { Route as AuthenticatedWalletRouteImport } from './routes/_authenticated/wallet'
 import { Route as LegalPolicyRouteImport } from './routes/legal.$policy'
 import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
+import { Route as ApiFimipayWebhookRouteImport } from './routes/api/fimipay/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -53,6 +56,11 @@ const DemoRoute = DemoRouteImport.update({
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IcloudCheckerRoute = IcloudCheckerRouteImport.update({
+  id: '/icloud-checker',
+  path: '/icloud-checker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -115,6 +123,12 @@ const AuthenticatedReferralRoute = AuthenticatedReferralRouteImport.update({
   path: '/referral',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedResellerApiRoute =
+  AuthenticatedResellerApiRouteImport.update({
+    id: '/reseller-api',
+    path: '/reseller-api',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedTransactionsRoute =
   AuthenticatedTransactionsRouteImport.update({
     id: '/transactions',
@@ -136,12 +150,18 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFimipayWebhookRoute = ApiFimipayWebhookRouteImport.update({
+  id: '/api/fimipay/webhook',
+  path: '/api/fimipay/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/icloud-checker': typeof IcloudCheckerRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -154,16 +174,19 @@ export interface FileRoutesByFullPath {
   '/orders': typeof AuthenticatedOrdersRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/referral': typeof AuthenticatedReferralRoute
+  '/reseller-api': typeof AuthenticatedResellerApiRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
   '/wallet': typeof AuthenticatedWalletRoute
   '/legal/$policy': typeof LegalPolicyRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/api/fimipay/webhook': typeof ApiFimipayWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/icloud-checker': typeof IcloudCheckerRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -176,10 +199,12 @@ export interface FileRoutesByTo {
   '/orders': typeof AuthenticatedOrdersRoute
   '/profile': typeof AuthenticatedProfileRoute
   '/referral': typeof AuthenticatedReferralRoute
+  '/reseller-api': typeof AuthenticatedResellerApiRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
   '/wallet': typeof AuthenticatedWalletRoute
   '/legal/$policy': typeof LegalPolicyRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/api/fimipay/webhook': typeof ApiFimipayWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,6 +213,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
+  '/icloud-checker': typeof IcloudCheckerRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -200,10 +226,12 @@ export interface FileRoutesById {
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/profile': typeof AuthenticatedProfileRoute
   '/_authenticated/referral': typeof AuthenticatedReferralRoute
+  '/_authenticated/reseller-api': typeof AuthenticatedResellerApiRoute
   '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
   '/_authenticated/wallet': typeof AuthenticatedWalletRoute
   '/legal/$policy': typeof LegalPolicyRoute
   '/services_/$slug': typeof ServicesSlugRoute
+  '/api/fimipay/webhook': typeof ApiFimipayWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -212,6 +240,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/demo'
     | '/forgot-password'
+    | '/icloud-checker'
     | '/register'
     | '/reset-password'
     | '/services'
@@ -224,16 +253,19 @@ export interface FileRouteTypes {
     | '/orders'
     | '/profile'
     | '/referral'
+    | '/reseller-api'
     | '/transactions'
     | '/wallet'
     | '/legal/$policy'
     | '/services/$slug'
+    | '/api/fimipay/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/demo'
     | '/forgot-password'
+    | '/icloud-checker'
     | '/register'
     | '/reset-password'
     | '/services'
@@ -246,10 +278,12 @@ export interface FileRouteTypes {
     | '/orders'
     | '/profile'
     | '/referral'
+    | '/reseller-api'
     | '/transactions'
     | '/wallet'
     | '/legal/$policy'
     | '/services/$slug'
+    | '/api/fimipay/webhook'
   id:
     | '__root__'
     | '/'
@@ -257,6 +291,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/demo'
     | '/forgot-password'
+    | '/icloud-checker'
     | '/register'
     | '/reset-password'
     | '/services'
@@ -269,10 +304,12 @@ export interface FileRouteTypes {
     | '/_authenticated/orders'
     | '/_authenticated/profile'
     | '/_authenticated/referral'
+    | '/_authenticated/reseller-api'
     | '/_authenticated/transactions'
     | '/_authenticated/wallet'
     | '/legal/$policy'
     | '/services_/$slug'
+    | '/api/fimipay/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -281,6 +318,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   DemoRoute: typeof DemoRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
+  IcloudCheckerRoute: typeof IcloudCheckerRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
@@ -288,6 +326,7 @@ export interface RootRouteChildren {
   SupportRoute: typeof SupportRoute
   LegalPolicyRoute: typeof LegalPolicyRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  ApiFimipayWebhookRoute: typeof ApiFimipayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -325,6 +364,13 @@ declare module '@tanstack/react-router' {
       path: '/forgot-password'
       fullPath: '/forgot-password'
       preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/icloud-checker': {
+      id: '/icloud-checker'
+      path: '/icloud-checker'
+      fullPath: '/icloud-checker'
+      preLoaderRoute: typeof IcloudCheckerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -411,6 +457,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReferralRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reseller-api': {
+      id: '/_authenticated/reseller-api'
+      path: '/reseller-api'
+      fullPath: '/reseller-api'
+      preLoaderRoute: typeof AuthenticatedResellerApiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/transactions': {
       id: '/_authenticated/transactions'
       path: '/transactions'
@@ -439,6 +492,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/fimipay/webhook': {
+      id: '/api/fimipay/webhook'
+      path: '/api/fimipay/webhook'
+      fullPath: '/api/fimipay/webhook'
+      preLoaderRoute: typeof ApiFimipayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -450,6 +510,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
   AuthenticatedReferralRoute: typeof AuthenticatedReferralRoute
+  AuthenticatedResellerApiRoute: typeof AuthenticatedResellerApiRoute
   AuthenticatedTransactionsRoute: typeof AuthenticatedTransactionsRoute
   AuthenticatedWalletRoute: typeof AuthenticatedWalletRoute
 }
@@ -462,6 +523,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
   AuthenticatedReferralRoute: AuthenticatedReferralRoute,
+  AuthenticatedResellerApiRoute: AuthenticatedResellerApiRoute,
   AuthenticatedTransactionsRoute: AuthenticatedTransactionsRoute,
   AuthenticatedWalletRoute: AuthenticatedWalletRoute,
 }
@@ -475,6 +537,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   DemoRoute: DemoRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
+  IcloudCheckerRoute: IcloudCheckerRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
@@ -482,6 +545,7 @@ const rootRouteChildren: RootRouteChildren = {
   SupportRoute: SupportRoute,
   LegalPolicyRoute: LegalPolicyRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  ApiFimipayWebhookRoute: ApiFimipayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
