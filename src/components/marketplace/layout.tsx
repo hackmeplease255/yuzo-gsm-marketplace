@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Cloud,
   FileText,
-  FolderDown,
   Gift,
   Globe,
   Headphones,
@@ -42,7 +41,7 @@ import { useMarket } from "./market-provider";
 import { MarketSelector } from "./country-selector";
 import { LanguageSelect } from "./language-select";
 
-const categoryIcons = [Smartphone, KeyRound, Layers, FolderDown];
+const categoryIcons = [Smartphone, KeyRound, Layers];
 const drawerTools = ["TSM", "UnlockTool", "Chimera", "Phoenix"];
 
 export function Header() {

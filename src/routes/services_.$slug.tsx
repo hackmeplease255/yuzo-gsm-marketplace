@@ -10,7 +10,7 @@ import { ServiceCard } from "@/components/marketplace/service-card";
 import { useSession } from "@/components/marketplace/session";
 import { PageError, PageNotFound } from "@/components/marketplace/route-state";
 import { servicesQuery } from "@/lib/queries";
-import { categories, head } from "@/lib/marketplace";
+import { categoryLabel, head } from "@/lib/marketplace";
 import { formatMarketPrice } from "@/lib/markets";
 import { useMarket } from "@/components/marketplace/market-provider";
 import { placeOrder } from "@/lib/marketplace.functions";
@@ -90,7 +90,7 @@ function ServiceDetail() {
           </p>
         </div>
         <div className="detail-info">
-          <span className="badge">{categories.find((c) => c.id === s.category)?.name}</span>
+          <span className="badge">{categoryLabel(s.category)}</span>
           <h1>{s.name}</h1>
           <p>{s.description}</p>
           <div className="detail-price">{formatMarketPrice(s.price, market)}</div>

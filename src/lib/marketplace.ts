@@ -23,13 +23,15 @@ export const categories = [
     description: "Powerful tools. Only when you need them.",
     icon: "Layers",
   },
-  {
-    id: "files",
-    name: "File Services",
-    description: "Firmware, software & device resources",
-    icon: "FolderDown",
-  },
 ] as const;
+// Labels for catalogue items whose category is not offered as a top-level option.
+const categoryLabels: Record<string, string> = {
+  files: "File Services",
+};
+export function categoryLabel(id: string | null | undefined) {
+  if (!id) return undefined;
+  return categories.find((category) => category.id === id)?.name ?? categoryLabels[id];
+}
 export function money(value: number, currency = "TZS") {
   return (
     new Intl.NumberFormat("en-TZ", { maximumFractionDigits: currency === "TZS" ? 0 : 2 }).format(

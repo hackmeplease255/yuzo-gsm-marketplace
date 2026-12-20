@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { BadgeCheck } from "lucide-react";
-import { money, categories, isFreshService, isVerifiedService, type Service } from "@/lib/marketplace";
+import { money, categoryLabel, isFreshService, isVerifiedService, type Service } from "@/lib/marketplace";
 import { formatMarketPrice, type Market } from "@/lib/markets";
 import { ProductArt } from "./product-art";
 import { DeliveryTag } from "./delivery-tag";
@@ -32,7 +32,7 @@ export function ServiceCard({
   const verified = isVerifiedService(service);
   const showNew = isFreshService(service);
   const price = market ? formatMarketPrice(service.price, market) : money(service.price, currency);
-  const categoryName = categories.find((category) => category.id === service.category)?.name;
+  const categoryName = categoryLabel(service.category);
 
   if (variant === "compact") {
     return (

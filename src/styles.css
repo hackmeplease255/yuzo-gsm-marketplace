@@ -860,7 +860,7 @@ svg {
 }
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 .category-item {
@@ -11450,7 +11450,7 @@ select.plain-select {
 /* Category cards: match reference nx-cat */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 .category-item {
@@ -12783,7 +12783,7 @@ body {
 /* ---- Category cards ---- */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .category-grid > * {
