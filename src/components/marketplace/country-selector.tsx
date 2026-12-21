@@ -1,31 +1,173 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 import { markets, type Market } from "@/lib/markets";
 import { useMarket } from "./market-provider";
 
+const MENU_GAP = 8;
+const MENU_PAD = 12;
+const MENU_WIDTH = 250;
+const MENU_MAX_HEIGHT = 460;
+
+/**
+ * The hero clips its decorative circuit board with `overflow: clip`, which also
+ * cut off the country menu below ~5 rows. The hero menu is therefore portalled
+ * to <body> with viewport-fixed coordinates, and it flips above the pill when
+ * there is not enough room below it.
+ */
+type MenuPlacement = {
+  position: "fixed";
+  left: number;
+  top: number | "auto";
+  bottom: number | "auto";
+  width: number;
+  maxHeight: number;
+};
+
+function measurePlacement(pill: HTMLElement): MenuPlacement {
+  const rect = pill.getBoundingClientRect();
+  const viewW = window.innerWidth;
+  const viewH = window.innerHeight;
+  const width = Math.min(MENU_WIDTH, viewW - MENU_PAD * 2);
+  const left = Math.min(
+    Math.max(MENU_PAD, rect.left),
+    Math.max(MENU_PAD, viewW - width - MENU_PAD),
+  );
+  const below = viewH - rect.bottom - MENU_GAP - MENU_PAD;
+  const above = rect.top - MENU_GAP - MENU_PAD;
+  const openUp = below < 260 && above > below;
+  const maxHeight = Math.min(MENU_MAX_HEIGHT, Math.max(140, openUp ? above : below));
+  if (openUp) {
+    return {
+      position: "fixed",
+      left,
+      bottom: viewH - rect.top + MENU_GAP,
+      top: "auto",
+      width,
+      maxHeight,
+    };
+  }
+  return {
+    position: "fixed",
+    left,
+    top: rect.bottom + MENU_GAP,
+    bottom: "auto",
+    width,
+    maxHeight,
+  };
+}
+
 /** Selected country pill with an accessible market menu. */
 export function MarketSelector({ compact = false }: { compact?: boolean }) {
   const { market, selectMarket } = useMarket();
   const [open, setOpen] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
+  const [placement, setPlacement] = useState<MenuPlacement | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLUListElement>(null);
   const reduced = useReducedMotion();
+
+  const syncPlacement = useCallback(() => {
+    const pill = wrap.current?.querySelector<HTMLElement>(".market-pill");
+    if (!pill) return;
+    const next = measurePlacement(pill);
+    setPlacement((prev) =>
+      prev &&
+      prev.left === next.left &&
+      prev.top === next.top &&
+      prev.bottom === next.bottom &&
+      prev.width === next.width &&
+      prev.maxHeight === next.maxHeight
+        ? prev
+        : next,
+    );
+  }, []);
 
   useEffect(() => {
     if (!open) return;
     function outside(event: PointerEvent) {
-      if (!wrap.current?.contains(event.target as Node)) setOpen(false);
+      const target = event.target as Node;
+      if (!wrap.current?.contains(target) && !menuRef.current?.contains(target)) {
+        setOpen(false);
+      }
     }
     function escape(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
     }
     document.addEventListener("pointerdown", outside);
     window.addEventListener("keydown", escape);
+    // The hero settles for a few frames after load and scrolling moves the pill,
+    // so keep the fixed menu pinned to the pill until it closes.
+    let frame = 0;
+    if (!compact) {
+      const track = () => {
+        syncPlacement();
+        frame = requestAnimationFrame(track);
+      };
+      frame = requestAnimationFrame(track);
+    }
     return () => {
       document.removeEventListener("pointerdown", outside);
       window.removeEventListener("keydown", escape);
+      cancelAnimationFrame(frame);
     };
-  }, [open]);
+  }, [open, compact, syncPlacement]);
+
+  function toggleMenu() {
+    if (open) {
+      setOpen(false);
+      return;
+    }
+    if (!compact) {
+      syncPlacement();
+      setPortalReady(true);
+    }
+    setOpen(true);
+  }
+
+  const menu = (
+    <AnimatePresence>
+      {open && (
+        <motion.ul
+          ref={menuRef}
+          className={`market-menu${compact ? "" : " market-menu-floating"}`}
+          style={compact || !placement ? {} : placement}
+          role="listbox"
+          aria-label="Choose your country"
+          initial={reduced ? false : { opacity: 0, y: -6, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {markets.map((option) => (
+            <li key={option.code}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={option.code === market.code}
+                className={option.code === market.code ? "is-active" : ""}
+                onClick={() => {
+                  selectMarket(option.code);
+                  setOpen(false);
+                }}
+              >
+                <img src={`/flags/${option.code}.svg`} alt="" loading="lazy" />
+                <span>{option.name}</span>
+                <small>{option.currency}</small>
+                {option.code === market.code && <Check aria-hidden="true" />}
+              </button>
+            </li>
+          ))}
+        </motion.ul>
+      )}
+    </AnimatePresence>
+  );
 
   return (
     <div className={`market-selector${compact ? " nav-market" : ""}`} ref={wrap}>
@@ -35,7 +177,7 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Country: ${market.name}, prices in ${market.currency}. Change country`}
-        onClick={() => setOpen((value) => !value)}
+        onClick={toggleMenu}
       >
         <span className="market-pill-flag" aria-hidden="true">
           <img src={`/flags/${market.code}.svg`} alt="" />
@@ -50,39 +192,7 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
         )}
         <ChevronDown aria-hidden="true" className="market-pill-chevron" />
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.ul
-            className="market-menu"
-            role="listbox"
-            aria-label="Choose your country"
-            initial={reduced ? false : { opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {markets.map((option) => (
-              <li key={option.code}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={option.code === market.code}
-                  className={option.code === market.code ? "is-active" : ""}
-                  onClick={() => {
-                    selectMarket(option.code);
-                    setOpen(false);
-                  }}
-                >
-                  <img src={`/flags/${option.code}.svg`} alt="" loading="lazy" />
-                  <span>{option.name}</span>
-                  <small>{option.currency}</small>
-                  {option.code === market.code && <Check aria-hidden="true" />}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        )}
-      </AnimatePresence>
+      {compact || !portalReady ? menu : createPortal(menu, document.body)}
     </div>
   );
 }

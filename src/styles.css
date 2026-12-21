@@ -12302,6 +12302,15 @@ select.plain-select {
   }
 }
 
+/* Hero country menu lives on <body> so the hero's overflow clip cannot cut it
+   off; its fixed coordinates and max-height are measured from the pill. */
+.market-menu.market-menu-floating {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  z-index: 80;
+}
+
 /* ===== Homepage marketplace sections pass (Dec 2026) ===== */
 :root {
   --tile: rgb(234, 241, 252);
