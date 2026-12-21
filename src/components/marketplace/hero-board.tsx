@@ -31,13 +31,12 @@ export function HeroCircuitFlow({ signalId = 0 }: { signalId?: number }) {
         </g>
         {signalId > 0 && (
           <>
+            {/* CSS offset-path drives the travel: SMIL animateMotion anchors to
+                the SVG timeline start, so a runner mounted later freezes at
+                the path end instead of climbing the trace. */}
             <g key={`runner-${signalId}`} className="hero-circuit-runner">
-              <circle className="hero-circuit-runner-glow" r="8">
-                <animateMotion dur="1s" path={CIRCUIT_MAIN} fill="freeze" />
-              </circle>
-              <circle className="hero-circuit-runner-core" r="2.8">
-                <animateMotion dur="1s" path={CIRCUIT_MAIN} fill="freeze" />
-              </circle>
+              <circle className="hero-circuit-runner-glow" r="8" />
+              <circle className="hero-circuit-runner-core" r="2.8" />
             </g>
             <circle
               key={`burst-${signalId}`}

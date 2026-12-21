@@ -13815,9 +13815,8 @@ body {
 .hero-visual {
   --hero-card-w: 276px;
   --hero-card-top: 18px;
-  --hero-fan-shift: calc(var(--hero-card-w) * 0.54);
+  --hero-fan-shift: calc(var(--hero-card-w) * 0.615);
   --hero-fan-drop: 7%;
-  --hero-fan-cover: 0.55;
   --hero-fan-scale: 0.9;
   --hero-fan-tilt: 7deg;
   perspective: 1400px;
@@ -13846,18 +13845,11 @@ body {
   transform: translate3d(var(--hero-fan-shift), var(--hero-fan-drop), 0)
     rotate(var(--hero-fan-tilt)) scale(var(--hero-fan-scale));
 }
-/* Side cards sit behind the centre card: keep their full text in the visible
-   outer strip by padding the side that the centre card overlaps. */
+/* Side cards keep the same full-width body as the centre card, like the
+   reference fan; the overlap with the centre card is handled by the layer
+   order instead of squeezing the text into a narrow strip. */
 .hero-service-slot .hero-service-info {
-  transition:
-    padding 0.78s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease;
-}
-.hero-service-slot.is-left .hero-service-info {
-  padding-right: calc(var(--hero-card-w) * var(--hero-fan-cover));
-}
-.hero-service-slot.is-right .hero-service-info {
-  padding-left: calc(var(--hero-card-w) * var(--hero-fan-cover));
+  transition: background-color 0.3s ease;
 }
 /* Reference-style deck motion: side cards lift on hover, the next card wakes
    before it turns, and the card wrapping behind dips out of the way. */
@@ -13952,15 +13944,54 @@ body {
     opacity: 0;
   }
 }
-/* Side cards have a narrow visible text column, so the price wraps under the
-   delivery line instead of sliding under the centre card or being clipped. */
+/* Side cards tuck behind the centre card, so the delivery + price footer sits
+   in the visible outer strip: stacked and aligned to the outer edge, without
+   the dotted leader. The centre card keeps the full inline footer row. */
 .hero-service-slot:not(.is-active) .hero-service-info > div {
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: flex-start;
-  gap: 5px 4px;
+  gap: 3px;
 }
-.hero-service-slot:not(.is-active) .hero-service-info > div strong {
+.hero-service-slot.is-right .hero-service-info > div {
+  align-items: flex-end;
+}
+.hero-service-slot:not(.is-active) .hero-service-info .hero-price-trail {
+  display: none;
+}
+.hero-service-slot:not(.is-active) .hero-service-info small {
+  line-height: 1.2;
+}
+.hero-service-slot:not(.is-active) .hero-service-info strong {
   margin-left: 0;
+  padding: 2px 7px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+@media (max-width: 900px) {
+  .hero-service-slot:not(.is-active) .hero-service-info strong {
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  .hero-service-slot:not(.is-active) .hero-service-info strong {
+    padding: 2px 5px;
+    font-size: 10.5px;
+  }
+}
+@media (max-width: 359px) {
+  .hero-service-slot:not(.is-active) .hero-service-info {
+    padding-inline: 6px;
+  }
+  .hero-service-slot:not(.is-active) .hero-service-info small {
+    font-size: 9px;
+  }
+  .hero-service-slot:not(.is-active) .hero-service-info strong {
+    padding: 1px 4px;
+    font-size: 9px;
+  }
 }
 /* Depth: side cards fall back and dim slightly, centre card lifts on a deep shadow. */
 .hero-service-slot > .hero-service-float > a {
@@ -14070,6 +14101,12 @@ body {
 .hero-circuit-runner {
   animation: heroSignalFade 1s linear both;
 }
+.hero-circuit-runner-glow,
+.hero-circuit-runner-core {
+  offset-path: path("M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10");
+  offset-rotate: 0deg;
+  animation: heroSignalTravel 1s linear both;
+}
 .hero-circuit-runner-glow {
   fill: rgb(34 211 238 / 0.4);
   filter: blur(4px);
@@ -14079,6 +14116,14 @@ body {
   filter:
     drop-shadow(0 0 5px #67e8f9)
     drop-shadow(0 0 12px #22d3ee);
+}
+@keyframes heroSignalTravel {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
 }
 .hero-circuit-burst {
   fill: none;
@@ -14356,6 +14401,55 @@ body {
   .hero-service-slot:not(.is-active) .hero-service-info > .hero-service-category svg {
     width: 9px;
     height: 9px;
+  }
+}
+
+/* ===== Hero fan fix: uniform card height + full-width side content =====
+   The reference fan stacks equal-height cards: the centre card is full size
+   and the neighbours are the same card scaled down and tucked behind it.
+   Grid-stacking the three slots lets the tallest card set one shared height,
+   so side cards never end up taller than the active card and every footer
+   stays pinned to the bottom edge. */
+.hero-scene {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  justify-items: center;
+  padding-top: var(--hero-card-top);
+}
+.hero-service-slot {
+  position: relative;
+  grid-area: 1 / 1;
+  left: auto;
+  top: auto;
+  margin-left: 0;
+  align-self: stretch;
+}
+.hero-service-slot > .hero-service-float {
+  height: 100%;
+}
+.hero-service-slot .hero-service-float > a {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+}
+.hero-service-slot .product-art {
+  flex: none;
+}
+.hero-service-slot .hero-service-info {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.hero-service-slot .hero-service-info > div {
+  margin-top: auto;
+}
+@media (max-width: 900px) {
+  .hero-visual {
+    --hero-fan-shift: calc(var(--hero-card-w) * 0.54);
   }
 }
 
