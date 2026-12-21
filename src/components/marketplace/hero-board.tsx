@@ -1,42 +1,25 @@
+const CIRCUIT_MAIN = "M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10";
+const CIRCUIT_ALT = "M22 448V370L8 356V228L26 210V86L10 70V14";
+
 /**
  * Animated cyan circuit light that runs behind the hero cards, travelling
  * bottom -> top along a PCB trace. The dash pattern is normalised with
- * pathLength so one dash crosses the whole trace each loop.
+ * pathLength so one dash crosses the whole trace each loop. When `signalId`
+ * changes, a one-shot signal runs up the main trace and bursts at the top to
+ * announce the next card (same sequence as the reference hero).
  */
-export function HeroCircuitFlow() {
+export function HeroCircuitFlow({ signalId = 0 }: { signalId?: number }) {
   return (
     <div className="hero-circuit-flow" aria-hidden="true">
       <svg viewBox="0 0 640 470" preserveAspectRatio="none" focusable="false">
         <g className="hero-circuit-traces">
-          <path
-            d="M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10"
-            vectorEffect="non-scaling-stroke"
-          />
-          <path
-            d="M22 448V370L8 356V228L26 210V86L10 70V14"
-            vectorEffect="non-scaling-stroke"
-          />
+          <path d={CIRCUIT_MAIN} vectorEffect="non-scaling-stroke" />
+          <path d={CIRCUIT_ALT} vectorEffect="non-scaling-stroke" />
         </g>
-        <path
-          className="hero-circuit-glow"
-          d="M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10"
-          pathLength={1000}
-        />
-        <path
-          className="hero-circuit-spark"
-          d="M120 462H552L612 402V316L592 296V182L614 160V64L596 46V10"
-          pathLength={1000}
-        />
-        <path
-          className="hero-circuit-glow is-alt"
-          d="M22 448V370L8 356V228L26 210V86L10 70V14"
-          pathLength={1000}
-        />
-        <path
-          className="hero-circuit-spark is-alt"
-          d="M22 448V370L8 356V228L26 210V86L10 70V14"
-          pathLength={1000}
-        />
+        <path className="hero-circuit-glow" d={CIRCUIT_MAIN} pathLength={1000} />
+        <path className="hero-circuit-spark" d={CIRCUIT_MAIN} pathLength={1000} />
+        <path className="hero-circuit-glow is-alt" d={CIRCUIT_ALT} pathLength={1000} />
+        <path className="hero-circuit-spark is-alt" d={CIRCUIT_ALT} pathLength={1000} />
         <g>
           <circle className="hero-circuit-node" cx="552" cy="462" r="3.2" />
           <circle className="hero-circuit-node" cx="612" cy="402" r="3.2" />
@@ -46,6 +29,25 @@ export function HeroCircuitFlow() {
           <circle className="hero-circuit-node" cx="26" cy="210" r="2.8" />
           <circle className="hero-circuit-node" cx="10" cy="70" r="2.8" />
         </g>
+        {signalId > 0 && (
+          <>
+            <g key={`runner-${signalId}`} className="hero-circuit-runner">
+              <circle className="hero-circuit-runner-glow" r="8">
+                <animateMotion dur="1s" path={CIRCUIT_MAIN} fill="freeze" />
+              </circle>
+              <circle className="hero-circuit-runner-core" r="2.8">
+                <animateMotion dur="1s" path={CIRCUIT_MAIN} fill="freeze" />
+              </circle>
+            </g>
+            <circle
+              key={`burst-${signalId}`}
+              className="hero-circuit-burst"
+              cx="596"
+              cy="46"
+              r="8"
+            />
+          </>
+        )}
       </svg>
     </div>
   );

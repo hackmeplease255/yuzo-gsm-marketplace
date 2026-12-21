@@ -13859,6 +13859,99 @@ body {
 .hero-service-slot.is-right .hero-service-info {
   padding-left: calc(var(--hero-card-w) * var(--hero-fan-cover));
 }
+/* Reference-style deck motion: side cards lift on hover, the next card wakes
+   before it turns, and the card wrapping behind dips out of the way. */
+.hero-service-slot > .hero-service-float {
+  position: relative;
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.45s ease;
+}
+.hero-service-slot:not(.is-active):not(.is-wrapping):hover > .hero-service-float {
+  transform: translateY(-8px);
+}
+.hero-service-slot.is-waking > .hero-service-float {
+  transform: translateY(-8px);
+}
+.hero-service-slot.is-waking:not(.is-active) > .hero-service-float > a {
+  filter: brightness(1) saturate(1);
+  box-shadow:
+    0 30px 54px rgb(2 9 25 / 0.58),
+    0 10px 22px rgb(2 9 25 / 0.38);
+}
+.hero-service-slot.is-wrapping > .hero-service-float {
+  animation: heroWrapDip 0.72s cubic-bezier(0.45, 0, 0.25, 1);
+}
+@keyframes heroWrapDip {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(18px) scale(0.86);
+    filter: brightness(0.76);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(0.9);
+  }
+}
+/* Cyan outline that draws around the card arriving at the front. */
+.hero-card-outline {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.hero-card-outline svg {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  overflow: visible;
+  opacity: 0;
+}
+.hero-card-outline.is-glow svg {
+  animation: heroOutlineFade 1.55s linear both;
+}
+.hero-card-outline path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.01;
+}
+.hero-card-outline .is-halo {
+  stroke: rgb(143 243 255 / 0.24);
+  stroke-width: 4.5;
+}
+.hero-card-outline .is-line {
+  stroke: #cdf9ff;
+  stroke-width: 1.6;
+}
+.hero-card-outline.is-glow path {
+  animation: heroOutlineDraw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.38s both;
+}
+@keyframes heroOutlineDraw {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes heroOutlineFade {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
 /* Side cards have a narrow visible text column, so the price wraps under the
    delivery line instead of sliding under the centre card or being clipped. */
 .hero-service-slot:not(.is-active) .hero-service-info > div {
@@ -13973,6 +14066,53 @@ body {
     opacity: 1;
   }
 }
+/* One-shot signal that climbs the trace before the next card wakes. */
+.hero-circuit-runner {
+  animation: heroSignalFade 1s linear both;
+}
+.hero-circuit-runner-glow {
+  fill: rgb(34 211 238 / 0.4);
+  filter: blur(4px);
+}
+.hero-circuit-runner-core {
+  fill: #e6feff;
+  filter:
+    drop-shadow(0 0 5px #67e8f9)
+    drop-shadow(0 0 12px #22d3ee);
+}
+.hero-circuit-burst {
+  fill: none;
+  stroke: #c8fbff;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 8px #22d3ee);
+  animation: heroSignalBurst 0.55s ease-out 0.9s both;
+}
+@keyframes heroSignalFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes heroSignalBurst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
 .hero-scene {
   z-index: 2;
 }
@@ -13981,13 +14121,22 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-service-slot,
-  .hero-service-slot .hero-service-info {
+  .hero-service-slot .hero-service-info,
+  .hero-service-slot > .hero-service-float {
     transition: none;
   }
   .hero-circuit-glow,
   .hero-circuit-spark,
   .hero-circuit-node {
     animation: none;
+  }
+  .hero-service-slot.is-wrapping > .hero-service-float {
+    animation: none;
+  }
+  .hero-card-outline,
+  .hero-circuit-runner,
+  .hero-circuit-burst {
+    display: none;
   }
   .hero-service-slot.is-active .hero-service-float > a::after {
     animation: none;
