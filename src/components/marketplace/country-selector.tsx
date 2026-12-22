@@ -3,6 +3,7 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -183,14 +184,16 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
           <img src={`/flags/${market.code}.svg`} alt="" />
         </span>
         {compact ? (
-          <strong>{market.currency}</strong>
-        ) : (
           <>
-            <strong>{market.name}</strong>
-            <span className="market-pill-currency">· prices in {market.currency}</span>
+            <strong>{market.currency}</strong>
+            <ChevronDown aria-hidden="true" className="market-pill-chevron" />
           </>
+        ) : (
+          <span className="market-pill-label">
+            <strong>{market.name}</strong>{" "}
+            <span className="market-pill-currency">· prices in {market.currency}</span>
+          </span>
         )}
-        <ChevronDown aria-hidden="true" className="market-pill-chevron" />
       </button>
       {compact || !portalReady ? menu : createPortal(menu, document.body)}
     </div>
@@ -198,8 +201,11 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
 }
 
 /**
- * Two staggered rows of every other market, wired together like a circuit.
- * The selected country never appears here — it lives in the pill above.
+ * The countries we serve, wired in a row along a circuit trace like the
+ * reference hero: the visitor pill feeds a gold elbow into a single wire, and
+ * every other market sits in a box above or below it. A light travels the wire
+ * and each box's ring and via light up as it passes. The selected country is
+ * never repeated here — it lives in the pill above.
  */
 export function CountryFlagNetwork({
   selected,
@@ -208,48 +214,62 @@ export function CountryFlagNetwork({
   selected: Market;
   onSelect: (code: string) => void;
 }) {
+  const busRef = useRef<HTMLDivElement>(null);
   const others = markets.filter((option) => option.code !== selected.code);
-  const rows = [others.slice(0, 6), others.slice(6)];
+
+  useEffect(() => {
+    const bus = busRef.current;
+    if (!bus || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (entry) bus.classList.toggle("is-idle", !entry.isIntersecting);
+    });
+    observer.observe(bus);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="country-network" aria-label="Markets we serve">
-      <svg
-        className="country-network-lines"
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path className="network-track" d="M0 22H100" />
-        <path className="network-track" d="M9 78H91" />
-        <path className="network-track" d="M3 22V78" />
-        <path className="network-pulse" d="M0 22H100" />
-        <path className="network-pulse is-return" d="M91 78H9" />
-      </svg>
-      <span className="network-node" style={{ left: "3%", top: "22%" }} aria-hidden="true" />
-      <span className="network-node" style={{ left: "97%", top: "22%" }} aria-hidden="true" />
-      <span className="network-node" style={{ left: "9%", top: "78%" }} aria-hidden="true" />
-      <span className="network-node" style={{ left: "91%", top: "78%" }} aria-hidden="true" />
-      {rows.map((row, rowIndex) => (
-        <ul
-          className={`network-row${rowIndex === 1 ? " is-offset" : ""}`}
-          key={`row-${rowIndex}`}
-        >
-          {row.map((option) => (
-            <li key={option.code}>
-              <button
-                type="button"
-                className="network-flag"
-                onClick={() => onSelect(option.code)}
-                title={`${option.name} · ${option.currency}`}
-                aria-label={`Show ${option.name} prices in ${option.currency}`}
-              >
-                <img src={`/flags/${option.code}.svg`} alt="" loading="lazy" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ))}
+    <div
+      className="country-network"
+      ref={busRef}
+      role="group"
+      aria-label="Countries our customers top up from"
+    >
+      <span className="network-elbow" aria-hidden="true" />
+      <span className="network-wire" aria-hidden="true" />
+      <span className="network-track" aria-hidden="true">
+        <span className="network-move">
+          <span className="network-signal" />
+        </span>
+      </span>
+      <ul className="network-pads">
+        {others.map((option, index) => (
+          <li
+            key={option.code}
+            className={`network-pad${index % 2 ? " is-down" : ""}`}
+            style={
+              {
+                "--f":
+                  others.length > 1
+                    ? Number((index / (others.length - 1)).toFixed(3))
+                    : 0,
+              } as CSSProperties
+            }
+          >
+            <button
+              type="button"
+              className="network-flag"
+              onClick={() => onSelect(option.code)}
+              title={`${option.name} · ${option.currency}`}
+              aria-label={`Show ${option.name} prices in ${option.currency}`}
+            >
+              <img src={`/flags/${option.code}.svg`} alt="" loading="lazy" />
+              <span className="network-ring" aria-hidden="true" />
+            </button>
+            <span className="network-via" aria-hidden="true" />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
