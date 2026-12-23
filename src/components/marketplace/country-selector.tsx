@@ -1,10 +1,4 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-} from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
@@ -30,6 +24,8 @@ type MenuPlacement = {
   width: number;
   maxHeight: number;
 };
+
+type AnchorRef = { current: HTMLElement | null };
 
 function measurePlacement(pill: HTMLElement): MenuPlacement {
   const rect = pill.getBoundingClientRect();
@@ -64,18 +60,16 @@ function measurePlacement(pill: HTMLElement): MenuPlacement {
   };
 }
 
-/** Selected country pill with an accessible market menu. */
-export function MarketSelector({ compact = false }: { compact?: boolean }) {
-  const { market, selectMarket } = useMarket();
+/** Shared open/close, outside-click and fixed-placement logic for the market menu. */
+function useMarketMenu(compact: boolean, anchorRef: AnchorRef) {
   const [open, setOpen] = useState(false);
   const [portalReady, setPortalReady] = useState(false);
   const [placement, setPlacement] = useState<MenuPlacement | null>(null);
-  const wrap = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLUListElement>(null);
   const reduced = useReducedMotion();
 
   const syncPlacement = useCallback(() => {
-    const pill = wrap.current?.querySelector<HTMLElement>(".market-pill");
+    const pill = anchorRef.current;
     if (!pill) return;
     const next = measurePlacement(pill);
     setPlacement((prev) =>
@@ -88,13 +82,13 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
         ? prev
         : next,
     );
-  }, []);
+  }, [anchorRef]);
 
   useEffect(() => {
     if (!open) return;
     function outside(event: PointerEvent) {
       const target = event.target as Node;
-      if (!wrap.current?.contains(target) && !menuRef.current?.contains(target)) {
+      if (!anchorRef.current?.contains(target) && !menuRef.current?.contains(target)) {
         setOpen(false);
       }
     }
@@ -118,7 +112,7 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
       window.removeEventListener("keydown", escape);
       cancelAnimationFrame(frame);
     };
-  }, [open, compact, syncPlacement]);
+  }, [open, compact, syncPlacement, anchorRef]);
 
   function toggleMenu() {
     if (open) {
@@ -132,7 +126,26 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
     setOpen(true);
   }
 
-  const menu = (
+  return { open, setOpen, portalReady, placement, menuRef, reduced, toggleMenu };
+}
+
+function MarketMenu({
+  open,
+  onClose,
+  compact,
+  placement,
+  menuRef,
+  reduced,
+}: {
+  open: boolean;
+  onClose: () => void;
+  compact: boolean;
+  placement: MenuPlacement | null;
+  menuRef: React.RefObject<HTMLUListElement | null>;
+  reduced: boolean | null;
+}) {
+  const { market, selectMarket } = useMarket();
+  return (
     <AnimatePresence>
       {open && (
         <motion.ul
@@ -155,7 +168,7 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
                 className={option.code === market.code ? "is-active" : ""}
                 onClick={() => {
                   selectMarket(option.code);
-                  setOpen(false);
+                  onClose();
                 }}
               >
                 <img src={`/flags/${option.code}.svg`} alt="" loading="lazy" />
@@ -169,10 +182,31 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
       )}
     </AnimatePresence>
   );
+}
+
+/** Selected country pill for the compact sticky navbar selector. */
+export function MarketSelector({ compact = false }: { compact?: boolean }) {
+  const { market } = useMarket();
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const { open, setOpen, portalReady, placement, menuRef, reduced, toggleMenu } = useMarketMenu(
+    compact,
+    pillRef,
+  );
+  const menu = (
+    <MarketMenu
+      open={open}
+      onClose={() => setOpen(false)}
+      compact={compact}
+      placement={placement}
+      menuRef={menuRef}
+      reduced={reduced}
+    />
+  );
 
   return (
-    <div className={`market-selector${compact ? " nav-market" : ""}`} ref={wrap}>
+    <div className={`market-selector${compact ? " nav-market" : ""}`}>
       <button
+        ref={pillRef}
         type="button"
         className={`market-pill${compact ? " market-pill-compact" : ""}`}
         aria-haspopup="listbox"
@@ -200,6 +234,52 @@ export function MarketSelector({ compact = false }: { compact?: boolean }) {
   );
 }
 
+/** Hero visitor pill, matching the reference's .nx-visitor capsule. */
+export function HeroMarketSelector() {
+  const { market } = useMarket();
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const { open, setOpen, portalReady, placement, menuRef, reduced, toggleMenu } = useMarketMenu(
+    false,
+    pillRef,
+  );
+  const menu = (
+    <MarketMenu
+      open={open}
+      onClose={() => setOpen(false)}
+      compact={false}
+      placement={placement}
+      menuRef={menuRef}
+      reduced={reduced}
+    />
+  );
+
+  return (
+    <>
+      <button
+        ref={pillRef}
+        type="button"
+        className="nx-visitor"
+        title={`Prices shown in your currency — change country (${market.name})`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`Country: ${market.name}, prices in ${market.currency}. Change country`}
+        onClick={toggleMenu}
+      >
+        <span
+          className="nx-fl"
+          style={{ backgroundImage: `url(/flags/${market.code}.svg)` }}
+          aria-hidden="true"
+        />
+        <span>
+          <b>{market.name}</b>
+          <span className="nx-visitor-cur"> · prices in {market.currency}</span>
+        </span>
+      </button>
+      {portalReady ? createPortal(menu, document.body) : null}
+    </>
+  );
+}
+
 /**
  * The countries we serve, wired in a row along a circuit trace like the
  * reference hero: the visitor pill feeds a gold elbow into a single wire, and
@@ -214,59 +294,48 @@ export function CountryFlagNetwork({
   selected: Market;
   onSelect: (code: string) => void;
 }) {
-  const busRef = useRef<HTMLDivElement>(null);
   const others = markets.filter((option) => option.code !== selected.code);
-
-  useEffect(() => {
-    const bus = busRef.current;
-    if (!bus || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver((entries) => {
-      const entry = entries[entries.length - 1];
-      if (entry) bus.classList.toggle("is-idle", !entry.isIntersecting);
-    });
-    observer.observe(bus);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div
-      className="country-network"
-      ref={busRef}
+      className="nx-band-bus"
       role="group"
       aria-label="Countries our customers top up from"
+      data-band-bus=""
     >
-      <span className="network-elbow" aria-hidden="true" />
-      <span className="network-wire" aria-hidden="true" />
-      <span className="network-track" aria-hidden="true">
-        <span className="network-move">
-          <span className="network-signal" />
+      <span className="nx-bus-elbow" aria-hidden="true" />
+      <span className="nx-bus-wire" aria-hidden="true" />
+      <span className="nx-bus-track" aria-hidden="true">
+        <span className="nx-bus-move">
+          <span className="nx-bus-sig" />
         </span>
       </span>
-      <ul className="network-pads">
+      <ul className="nx-bus-pads">
         {others.map((option, index) => (
           <li
             key={option.code}
-            className={`network-pad${index % 2 ? " is-down" : ""}`}
+            className={`nx-bus-pad${index % 2 ? " is-down" : ""}`}
             style={
               {
-                "--f":
-                  others.length > 1
-                    ? Number((index / (others.length - 1)).toFixed(3))
-                    : 0,
+                "--f": others.length > 1 ? Number((index / (others.length - 1)).toFixed(3)) : 0,
               } as CSSProperties
             }
+            title={`${option.name} · ${option.currency}`}
           >
             <button
               type="button"
-              className="network-flag"
+              className="nx-bus-box"
               onClick={() => onSelect(option.code)}
-              title={`${option.name} · ${option.currency}`}
               aria-label={`Show ${option.name} prices in ${option.currency}`}
             >
-              <img src={`/flags/${option.code}.svg`} alt="" loading="lazy" />
-              <span className="network-ring" aria-hidden="true" />
+              <span
+                className="nx-fl"
+                style={{ backgroundImage: `url(/flags/${option.code}.svg)` }}
+                aria-hidden="true"
+              />
+              <span className="nx-bus-ring" aria-hidden="true" />
             </button>
-            <span className="network-via" aria-hidden="true" />
+            <span className="nx-bus-via" aria-hidden="true" />
           </li>
         ))}
       </ul>

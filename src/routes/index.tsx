@@ -3,14 +3,16 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { servicesQuery, orderStatsQuery } from "@/lib/queries";
 import { head, categories, type Service } from "@/lib/marketplace";
 import { ServiceCard } from "@/components/marketplace/service-card";
 import { ProductArt, BrandLogo } from "@/components/marketplace/product-art";
-import { HeroVisual } from "@/components/marketplace/hero-visual";
-import { MarketSelector, CountryFlagNetwork } from "@/components/marketplace/country-selector";
+import { HeroFan, HeroArrow } from "@/components/marketplace/hero-visual";
+import { HeroMarketSelector, CountryFlagNetwork } from "@/components/marketplace/country-selector";
 import { PaymentMethodLogos } from "@/components/marketplace/payment-logos";
+import { initHero } from "@/components/marketplace/hero-fan";
 import { useMarket } from "@/components/marketplace/market-provider";
 import { ScanReveal } from "@/components/marketplace/scan-reveal";
 import { SocialProof } from "@/components/marketplace/social-proof";
@@ -88,37 +90,6 @@ function promoBadges(items: Service[]) {
   return labels.slice(0, 4);
 }
 
-function AnimatedLine({
-  text,
-  offset,
-  reduced,
-}: {
-  text: string;
-  offset: number;
-  reduced: boolean;
-}) {
-  const words = text.split(" ");
-  return (
-    <span className="headline-line" aria-hidden="true">
-      {words.map((word, wordIndex) => (
-        <motion.span
-          className="headline-word"
-          key={`${word}-${wordIndex}`}
-          initial={reduced ? false : { opacity: 0, y: 18, rotateX: -38 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{
-            duration: 0.5,
-            delay: reduced ? 0 : offset + wordIndex * 0.07,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-        >
-          {word}
-        </motion.span>
-      ))}
-    </span>
-  );
-}
-
 function RevealSection({ children, className }: { children: ReactNode; className: string }) {
   const reduced = useReducedMotion();
   return (
@@ -158,6 +129,22 @@ function Home() {
     .slice(0, 8);
 
   const heroServices = popular.length >= 3 ? popular : available;
+  // Open the deck on the UnlockTool rental when it is part of the featured set,
+  // matching the previous hero's opening card. The order is real catalogue data.
+  const heroDeck = (() => {
+    const deck = heroServices.slice(0, 3);
+    const opening = deck.findIndex((service) => service.slug === "unlocktool-rent-6h");
+    if (opening > 0) return [deck[opening]!, ...deck.slice(0, opening), ...deck.slice(opening + 1)];
+    return deck;
+  })();
+
+  const heroRef = useRef<HTMLDivElement>(null);
+  const heroDeckKey = heroDeck.map((service) => service.id).join("|");
+  useEffect(() => {
+    const root = heroRef.current;
+    if (!root) return undefined;
+    return initHero(root);
+  }, [heroDeckKey]);
 
   // Latest: newest services by real creation date.
   const latest = [...available]
@@ -171,61 +158,36 @@ function Home() {
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-layout">
-          <motion.div
-            className="hero-content"
-            initial={reduced ? false : { opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <h1 aria-label="GSM server to order your services online">
-              <AnimatedLine text="GSM server to order" offset={0.16} reduced={reduced} />
-              <em>
-                <AnimatedLine text="your services online" offset={0.4} reduced={reduced} />
-              </em>
-            </h1>
-            <motion.p
-              className="hero-copy"
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.72, duration: 0.55 }}
-            >
-              TECHFIXUNLOCKER HUB — Your trusted GSM service marketplace. Access professional
-              unlocking services, credits, tool rentals, and more.
-            </motion.p>
-            <motion.div
-              className="hero-buttons"
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.84, type: "spring", stiffness: 180, damping: 18 }}
-            >
-              <Button asChild className="gold-button">
-                <Link to="/register">
-                  Create my free account
-                  <ArrowRight />
+      <div className="nx-hero-root" ref={heroRef}>
+        <section className="nx-hero nx-bleed" aria-label="GSM server for your online orders">
+          <div className="nx-shell nx-hero-grid">
+            <div className="nx-hero-copy">
+              <h1>
+                GSM server to order <span className="nx-grad">your services online</span>
+              </h1>
+              <p className="nx-hero-sub">
+                TECHFIXUNLOCKER HUB — Your trusted GSM service marketplace. Access professional
+                unlocking services, credits, tool rentals, and more.
+              </p>
+              <div className="nx-hero-cta">
+                <Link className="nx-btn nx-btn-gold" to="/register">
+                  Create my free account <HeroArrow size={18} className="icon nx-ico" />
+                </Link>{" "}
+                <Link className="nx-btn nx-btn-glass" to="/services">
+                  Browse services
+                  <HeroArrow size={16} className="icon nx-ico nx-hero-link-ico" />
                 </Link>
-              </Button>
-              <Button asChild className="outline-dark">
-                <Link to="/services">Browse services</Link>
-              </Button>
-            </motion.div>
-            <motion.div
-              className="hero-payments"
-              initial={reduced ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.98, duration: 0.55 }}
-            >
-              <div className="hero-payments-top">
-                <MarketSelector />
-                <PaymentMethodLogos market={market} />
               </div>
-              <CountryFlagNetwork selected={market} onSelect={selectMarket} />
-            </motion.div>
-          </motion.div>
-          <HeroVisual services={heroServices} />
-        </div>
-      </section>
+              <div className="nx-hero-band">
+                <HeroMarketSelector />
+                <PaymentMethodLogos market={market} />
+                <CountryFlagNetwork selected={market} onSelect={selectMarket} />
+              </div>
+            </div>
+            <HeroFan services={heroDeck} />
+          </div>
+        </section>
+      </div>
 
       <SocialProof />
 

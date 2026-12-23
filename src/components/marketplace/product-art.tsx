@@ -32,6 +32,11 @@ const brandSlugs: Record<string, string> = {
   Xiaomi: "xiaomi",
 };
 
+export function brandImageSrc(brand: string) {
+  const slug = brandSlugs[brand];
+  return slug ? `/brands/${slug}.png` : null;
+}
+
 function iconFor(brand: string) {
   if (brand === "UnlockTool") return UnlockKeyhole;
   if (brand === "Chimera" || brand === "Cerberus") return ShieldCheck;

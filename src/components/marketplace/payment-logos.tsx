@@ -12,20 +12,30 @@ function BankMark() {
   );
 }
 
-/** Circular payment badges for the routes that are live in the selected market. */
+/**
+ * The payment routes live for the selected market, rendered as the reference
+ * hero's round white badges inside `.nx-band-pay`.
+ */
 export function PaymentMethodLogos({ market }: { market: Market }) {
   return (
-    <ul className="hero-coins" aria-label={`Payment methods accepted in ${market.name}`}>
+    <div
+      className="nx-band-pay"
+      role="group"
+      aria-label={`Payment methods accepted in ${market.name}`}
+    >
       {marketPayments(market).map((provider) => (
-        <li
+        <span
           key={provider.id}
-          className={`pay-${provider.tone}`}
+          className={`nx-band-logo pay-${provider.tone}`}
           title={provider.name}
           aria-label={provider.name}
+          role="img"
         >
-          <span>{provider.kind === "bank" ? <BankMark /> : provider.mark}</span>
-        </li>
+          <span className={`nx-pay-mark pay-${provider.tone}`} aria-hidden="true">
+            {provider.kind === "bank" ? <BankMark /> : provider.mark}
+          </span>
+        </span>
       ))}
-    </ul>
+    </div>
   );
 }
