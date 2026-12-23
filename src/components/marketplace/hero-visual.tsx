@@ -156,7 +156,7 @@ function FanCard({ service, slot, market }: { service: Service; slot: number; ma
           data-speed={bars}
           tabIndex={slot === 0 ? 0 : -1}
         >
-          <span className="nx-card-media">
+          <span className="nx-card-media" data-acc={acc}>
             {art && !artFailed ? (
               <img
                 src={art}
