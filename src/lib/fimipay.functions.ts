@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { MAINTENANCE_BLOCKED_MESSAGE } from "@/lib/maintenance";
 
 export const FIMIPAY_METHODS = [
   "M-Pesa",
@@ -34,6 +35,10 @@ export const startFimipayDeposit = createServerFn({ method: "POST" })
       .parse(v),
   )
   .handler(async ({ data, context }) => {
+    const { readMaintenanceState } = await import("./admin.server");
+    if ((await readMaintenanceState()).enabled) {
+      throw new Error(MAINTENANCE_BLOCKED_MESSAGE);
+    }
     const fp = await import("./fimipay.server");
     if (!fp.fimipayConfigured()) {
       throw new Error("Fimi Pay is not set up on this site yet. Please contact support.");
@@ -121,11 +126,19 @@ export const checkFimipayDeposit = createServerFn({ method: "POST" })
     }
     const known = (FIMIPAY_METHODS as readonly string[]).includes(own.data.method);
     if (!known) {
-      return { depositStatus: own.data.status as "pending" | "rejected", providerStatus: "UNKNOWN", message: "" };
+      return {
+        depositStatus: own.data.status as "pending" | "rejected",
+        providerStatus: "UNKNOWN",
+        message: "",
+      };
     }
     const fp = await import("./fimipay.server");
     if (!fp.fimipayConfigured()) {
-      return { depositStatus: own.data.status as "pending" | "rejected", providerStatus: "NOT_CONFIGURED", message: "" };
+      return {
+        depositStatus: own.data.status as "pending" | "rejected",
+        providerStatus: "NOT_CONFIGURED",
+        message: "",
+      };
     }
     const result = await fp.reconcileFimipayOrder(data.id);
     return {

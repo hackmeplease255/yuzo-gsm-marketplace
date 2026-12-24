@@ -81,7 +81,10 @@ function friendlyAuthError(caught: unknown, fallback = "Something went wrong. Pl
   if (/email not confirmed/i.test(message) || code === "email_not_confirmed") {
     return "Your email address is not confirmed yet. Open the confirmation link we sent you, or resend it below.";
   }
-  if (/user already registered|already been registered/i.test(message) || code === "user_already_exists") {
+  if (
+    /user already registered|already been registered/i.test(message) ||
+    code === "user_already_exists"
+  ) {
     return "An account already exists for this email. Sign in instead, or reset your password.";
   }
   if (/failed to fetch|network|load failed|fetch failed/i.test(message)) {
@@ -99,7 +102,10 @@ function friendlyAuthError(caught: unknown, fallback = "Something went wrong. Pl
   if (/redirect/i.test(message)) {
     return "Google sign-in returned to an address this site is not allowed to use yet. Use email and password below.";
   }
-  if (/expired|invalid.*token|otp_expired|invalid.*link/i.test(message) || /otp_expired/i.test(code)) {
+  if (
+    /expired|invalid.*token|otp_expired|invalid.*link/i.test(message) ||
+    /otp_expired/i.test(code)
+  ) {
     return "This link has expired or is invalid. Request a new one.";
   }
   if (/signup is disabled|signups? not allowed/i.test(message)) {
@@ -592,11 +598,7 @@ export function AuthForm({
                   {mode === "reset" ? "New password" : "Password"}
                 </label>
                 {mode === "login" && (
-                  <Link
-                    className="auth-forgot"
-                    to="/forgot-password"
-                    onClick={() => onClose?.()}
-                  >
+                  <Link className="auth-forgot" to="/forgot-password" onClick={() => onClose?.()}>
                     Forgot password?
                   </Link>
                 )}
@@ -632,7 +634,10 @@ export function AuthForm({
                 <div className="pw-strength-top">
                   <div className="pw-bars" aria-hidden="true">
                     {[0, 1, 2, 3].map((index) => (
-                      <i key={index} className={index < strength.score ? `is-on s${strength.score}` : ""} />
+                      <i
+                        key={index}
+                        className={index < strength.score ? `is-on s${strength.score}` : ""}
+                      />
                     ))}
                   </div>
                   <span>{password ? strength.label : "Password strength"}</span>
@@ -670,20 +675,17 @@ export function AuthForm({
               {error}
             </p>
           )}
-          {error &&
-            pendingEmail &&
-            mode === "login" &&
-            /not confirmed/i.test(error) && (
-              <Button
-                type="button"
-                variant="outline"
-                className="auth-resend mb-4"
-                disabled={busy || confirmationResent}
-                onClick={() => void resendConfirmation()}
-              >
-                {confirmationResent ? "Email sent again" : "Resend confirmation email"}
-              </Button>
-            )}
+          {error && pendingEmail && mode === "login" && /not confirmed/i.test(error) && (
+            <Button
+              type="button"
+              variant="outline"
+              className="auth-resend mb-4"
+              disabled={busy || confirmationResent}
+              onClick={() => void resendConfirmation()}
+            >
+              {confirmationResent ? "Email sent again" : "Resend confirmation email"}
+            </Button>
+          )}
 
           {mode === "register" && (
             <label className="auth-terms">
@@ -776,6 +778,23 @@ export function AuthForm({
                 </Link>
               )}
             </p>
+          )}
+          {mode === "login" && (
+            <Link
+              to="/admin/login"
+              className="auth-admin-link"
+              onClick={() => onClose?.()}
+              aria-label="Sign in as Administrator — open the restricted administrator console"
+            >
+              <span className="auth-admin-icon" aria-hidden="true">
+                <ShieldCheck />
+              </span>
+              <span className="auth-admin-copy">
+                <strong>Sign in as Administrator</strong>
+                <em>Restricted console for site administrators</em>
+              </span>
+              <ArrowRight className="auth-admin-arrow" aria-hidden="true" />
+            </Link>
           )}
         </>
       )}

@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -15,8 +16,11 @@ import { SessionProvider } from "@/components/marketplace/session";
 import { MarketProvider } from "@/components/marketplace/market-provider";
 import { Header, Footer, MobileTabBar } from "@/components/marketplace/layout";
 import { Preloader } from "@/components/marketplace/preloader";
+import { MaintenanceScreen } from "@/components/admin/maintenance-screen";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { getMaintenanceState } from "@/lib/admin.functions";
+import type { MaintenanceState } from "@/lib/maintenance";
 
 function NotFoundComponent() {
   return (
@@ -79,6 +83,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async (): Promise<{ maintenance: MaintenanceState }> => ({
+    maintenance: await getMaintenanceState(),
+  }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -159,7 +166,32 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { maintenance } = Route.useLoaderData();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const adminArea = pathname === "/admin" || pathname.startsWith("/admin/");
   useAuthLinkBridge();
+
+  // Global maintenance gate: every customer-facing route shows the notice,
+  // including direct URLs and in-app navigations. Administrator routes stay
+  // available so staff can manage prices and switch maintenance back off.
+  if (maintenance.enabled && !adminArea) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <MaintenanceScreen state={maintenance} />
+        <Toaster richColors position="bottom-left" />
+      </QueryClientProvider>
+    );
+  }
+
+  // The administrator console owns its full-screen layout.
+  if (adminArea) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+        <Toaster richColors position="top-right" />
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
