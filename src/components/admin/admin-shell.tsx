@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Headphones,
+  KeyRound,
   LayoutDashboard,
   Loader2,
   LogOut,
@@ -21,6 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useBodyLock, useEscape, initials } from "./admin-ui";
+import { ChangePasswordDialog } from "./change-password-dialog";
 import type { MaintenanceState } from "@/lib/maintenance";
 
 export type AdminSectionId =
@@ -154,6 +156,7 @@ export function AdminShell({
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -398,6 +401,17 @@ export function AdminShell({
                     className="adm-profile-item"
                     onClick={() => {
                       setProfileOpen(false);
+                      setPasswordOpen(true);
+                    }}
+                  >
+                    <KeyRound aria-hidden="true" /> Change password
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="adm-profile-item"
+                    onClick={() => {
+                      setProfileOpen(false);
                       onRefresh();
                     }}
                   >
@@ -447,6 +461,10 @@ export function AdminShell({
           {children}
         </main>
       </div>
+
+      {passwordOpen && (
+        <ChangePasswordDialog adminEmail={adminEmail} onClose={() => setPasswordOpen(false)} />
+      )}
     </div>
   );
 }
