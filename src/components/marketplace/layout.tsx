@@ -458,7 +458,8 @@ function WhatsAppIcon({ size = 24 }: { size?: number }) {
 }
 
 export function Footer() {
-  const { user } = useSession();
+  const { user, ready } = useSession();
+  const signedIn = ready && !!user;
   const { market } = useMarket();
   return (
     <>
@@ -473,7 +474,10 @@ export function Footer() {
       </div>
       <footer className="footer">
         <div className="container">
-          <div className="footer-grid">
+          <div
+            className="footer-grid"
+            data-auth-state={!ready ? "loading" : signedIn ? "signed-in" : "signed-out"}
+          >
             <div className="footer-brand">
               <Logo />
               <p>YOUR GSM SERVICES. FASTER.</p>
@@ -552,22 +556,40 @@ export function Footer() {
                   <Cloud />
                   iCloud checker
                 </Link>
+                {ready && !signedIn && (
+                  <>
+                    <Link to="/auth">
+                      <KeyRound />
+                      Login
+                    </Link>
+                    <Link to="/register">
+                      <UserPlus />
+                      Register
+                    </Link>
+                  </>
+                )}
               </div>
             </div>
-            <div>
-              <h4>
-                <UserRound />
-                Account
-              </h4>
-              <div className="footer-links">
-                {accountLinks.slice(0, 7).map(({ to, name, Icon }) => (
-                  <Link to={to} key={to}>
-                    <Icon />
-                    {name}
-                  </Link>
-                ))}
+            {signedIn && (
+              <div>
+                <h4>
+                  <UserRound />
+                  Account
+                </h4>
+                <div className="footer-links">
+                  {accountLinks
+                    .filter(({ to }) =>
+                      ["/dashboard", "/wallet", "/orders", "/transactions"].includes(to),
+                    )
+                    .map(({ to, name, Icon }) => (
+                      <Link to={to} key={to}>
+                        <Icon />
+                        {name}
+                      </Link>
+                    ))}
+                </div>
               </div>
-            </div>
+            )}
             <div>
               <h4>
                 <FileText />
@@ -605,16 +627,18 @@ export function Footer() {
           </div>
         </div>
       </footer>
-      <a
-        className="whatsapp-float"
-        href={`https://wa.me/${whatsapp}`}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="WhatsApp support"
-        title="WhatsApp support"
-      >
-        <WhatsAppIcon size={25} />
-      </a>
+      {ready && !signedIn && (
+        <a
+          className="whatsapp-float"
+          href={`https://wa.me/${whatsapp}`}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="WhatsApp support"
+          title="WhatsApp support"
+        >
+          <WhatsAppIcon size={25} />
+        </a>
+      )}
       <Link
         to="/icloud-checker"
         className="icloud-float"
@@ -624,15 +648,17 @@ export function Footer() {
         <Cloud size={15} />
         <span>Check iCloud</span>
       </Link>
-      <Link
-        to="/assistant"
-        className="ai-float"
-        aria-label={user ? "Ask the AI assistant" : "AI assistant — sign in required for account answers"}
-        title={user ? "Ask the AI assistant" : "AI assistant — sign in required for account answers"}
-      >
-        <Sparkles size={23} />
-        <span>AI</span>
-      </Link>
+      {signedIn && (
+        <Link
+          to="/assistant"
+          className="ai-float"
+          aria-label="Ask the AI assistant"
+          title="Ask the AI assistant"
+        >
+          <Sparkles size={23} />
+          <span>AI</span>
+        </Link>
+      )}
     </>
   );
 }

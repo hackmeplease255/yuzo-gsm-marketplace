@@ -10016,3 +10016,25 @@ body {
     display: none;
   }
 }
+
+/* Auth-aware footer: retain existing visual treatments and mobile breakpoints. */
+.footer-grid[data-auth-state] > .footer-brand {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .footer-grid[data-auth-state] {
+    grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid[data-auth-state="signed-in"] {
+    grid-template-columns: minmax(0, 1.8fr) repeat(3, minmax(0, 1fr));
+  }
+}
+/* The AI launcher replaces WhatsApp rather than occupying a second slot. */
+.ai-float {
+  bottom: 23px;
+}
+@media (max-width: 700px) {
+  .ai-float {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
