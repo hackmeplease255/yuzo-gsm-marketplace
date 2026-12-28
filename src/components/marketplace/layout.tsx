@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
@@ -6,21 +6,26 @@ import {
   ArrowRight,
   ChevronDown,
   Cloud,
-  FileText,
+  Cpu,
+  File,
   Gift,
   Globe,
   Headphones,
+  type LucideIcon,
   PackageSearch,
   KeyRound,
   Layers,
+  LogIn,
   LogOut,
   Menu,
   MessageCircle,
   Moon,
+  Shield,
   ShieldCheck,
   Smartphone,
-  Sparkles,
   Sun,
+  Tag,
+  User,
   UserPlus,
   UserRound,
   Wallet,
@@ -37,6 +42,7 @@ import { accountQuery } from "@/lib/queries";
 import { ProductArt } from "./product-art";
 import { AuthDialog } from "./auth-dialog";
 import { ToolDock } from "./tool-carousel";
+import { AssistantWidget } from "./assistant-widget";
 import { useMarket } from "./market-provider";
 import { MarketSelector } from "./country-selector";
 import { LanguageSelect } from "./language-select";
@@ -449,11 +455,46 @@ export function Header() {
   );
 }
 
-function WhatsAppIcon({ size = 24 }: { size?: number }) {
+function WhatsAppIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884a9.82 9.82 0 0 1 6.988 2.898 9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+      <path
+        transform="translate(7.6 6.6) scale(0.4)"
+        fill="currentColor"
+        stroke="none"
+        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+      />
     </svg>
+  );
+}
+
+function FooterNav({
+  title,
+  icon: Icon,
+  children,
+}: {
+  title: string;
+  icon: LucideIcon;
+  children: ReactNode;
+}) {
+  return (
+    <nav className="footer-nav" aria-label={title}>
+      <strong className="footer-column-title">
+        <Icon className="size-4 shrink-0 text-footer-accent" />
+        {title}
+      </strong>
+      {children}
+    </nav>
   );
 }
 
@@ -462,6 +503,7 @@ export function Footer() {
   const signedIn = ready && !!user;
   const { market } = useMarket();
   const year = new Date().getFullYear();
+  const whatsappUrl = `https://wa.me/${whatsapp}`;
 
   const quickAccess: {
     to: string;
@@ -475,189 +517,155 @@ export function Footer() {
       name: category.name,
       Icon: categoryIcons[index] ?? Smartphone,
     })),
-    { to: "/services", name: "GSM tools", Icon: Layers },
-    { to: "/support", name: "Pricing & support", Icon: Headphones },
+    { to: "/services", name: "GSM tools", Icon: Cpu },
+    { to: "/support", name: "Pricing & support", Icon: Tag },
     { to: "/icloud-checker", name: "iCloud checker", Icon: Cloud },
   ];
 
+  const legalLinks: { policy: "terms" | "privacy" | "refund" | "delivery"; label: string }[] = [
+    { policy: "terms", label: "Terms of Service" },
+    { policy: "privacy", label: "Privacy Policy" },
+    { policy: "refund", label: "Refund Policy" },
+    { policy: "delivery", label: "Delivery Policy" },
+  ];
+
   return (
-    <>
+    <footer
+      className="site-footer font-sans"
+      data-auth-state={!ready ? "loading" : signedIn ? "signed-in" : "signed-out"}
+    >
       <ToolDock />
 
-      <footer
-        className="site-footer"
-        data-auth-state={!ready ? "loading" : signedIn ? "signed-in" : "signed-out"}
-      >
-        <div className="footer-wrap footer-inner">
-          <div className="footer-columns" style={{ ["--footer-cols" as string]: signedIn ? 3 : 2 }}>
-            <section aria-labelledby="footerContactTitle">
-              <strong id="footerContactTitle" className="footer-column-title">
-                <Headphones className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
-                Contact
-              </strong>
-              <div className="footer-contact-rows">
-                <a
-                  className="footer-contact-item"
-                  href={`https://wa.me/${whatsapp}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <MessageCircle className="size-[17px]" />
-                  </span>
-                  <span className="min-w-0">
-                    <small>WhatsApp</small>
-                    <span>+255 772 940 535</span>
-                  </span>
-                </a>
-                <Link className="footer-contact-item" to="/support">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <Headphones className="size-[17px]" />
-                  </span>
-                  <span className="min-w-0">
-                    <small>Support</small>
-                    <span>Support &amp; FAQ</span>
-                  </span>
-                </Link>
-                <Link className="footer-contact-item" to="/orders">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <PackageSearch className="size-[17px]" />
-                  </span>
-                  <span className="min-w-0">
-                    <small>Orders</small>
-                    <span>Track an order</span>
-                  </span>
-                </Link>
-              </div>
-            </section>
-
-            <nav className="footer-nav" aria-label="Quick access">
-              <strong className="footer-column-title">
-                <Zap className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
-                Quick access
-              </strong>
-              {quickAccess.map(({ to, search, name, Icon }) => (
-                <Link key={`${to}-${name}`} to={to} {...(search ? { search } : {})}>
-                  <Icon className="footer-link-icon size-3.5" aria-hidden="true" />
-                  {name}
-                </Link>
-              ))}
-              {ready && !signedIn && (
-                <>
-                  <Link to="/auth">
-                    <KeyRound className="footer-link-icon size-3.5" aria-hidden="true" />
-                    Login
-                  </Link>
-                  <Link to="/register">
-                    <UserPlus className="footer-link-icon size-3.5" aria-hidden="true" />
-                    Register
-                  </Link>
-                </>
-              )}
-            </nav>
-
-            {signedIn && (
-              <nav className="footer-nav" aria-label="Account">
-                <strong className="footer-column-title">
-                  <UserRound className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
-                  Account
-                </strong>
-                {accountLinks
-                  .filter(({ to }) =>
-                    ["/dashboard", "/wallet", "/orders", "/transactions"].includes(to),
-                  )
-                  .map(({ to, name, Icon }) => (
-                    <Link key={to} to={to}>
-                      <Icon className="footer-link-icon size-3.5" aria-hidden="true" />
-                      {name}
-                    </Link>
-                  ))}
-              </nav>
-            )}
-
-            <nav className="footer-nav" aria-label="Legal">
-              <strong className="footer-column-title">
-                <FileText className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
-                Legal
-              </strong>
-              <Link to="/demo">
-                <Sparkles className="footer-link-icon size-3.5" aria-hidden="true" />
-                Explore account demo
+      <div className="footer-wrap footer-inner">
+        <div
+          className="footer-columns"
+          style={{ "--footer-cols": signedIn ? 3 : 2 } as CSSProperties}
+        >
+          <section aria-labelledby="footerContactTitle">
+            <strong id="footerContactTitle" className="footer-column-title">
+              <Headphones className="size-4 shrink-0 text-footer-accent" />
+              Contact
+            </strong>
+            <div className="grid gap-2.5">
+              <a
+                className="footer-contact-item"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="footer-contact-icon">
+                  <WhatsAppIcon className="size-[17px]" />
+                </span>
+                <span className="min-w-0 break-words">
+                  <small>WhatsApp</small>+255 772 940 535
+                </span>
+              </a>
+              <Link className="footer-contact-item" to="/support">
+                <span className="footer-contact-icon">
+                  <Headphones className="size-[17px]" />
+                </span>
+                <span className="min-w-0 break-words">
+                  <small>Support</small>Support &amp; FAQ
+                </span>
               </Link>
-              {["terms", "privacy", "refund", "delivery"].map((policy) => (
-                <Link key={policy} to="/legal/$policy" params={{ policy }}>
-                  <FileText className="footer-link-icon size-3.5" aria-hidden="true" />
-                  {
-                    (
-                      {
-                        terms: "Terms of Service",
-                        privacy: "Privacy Policy",
-                        refund: "Refund Policy",
-                        delivery: "Delivery Policy",
-                      } as Record<string, string>
-                    )[policy]
-                  }
+              <Link className="footer-contact-item" to="/orders">
+                <span className="footer-contact-icon">
+                  <PackageSearch className="size-[17px]" />
+                </span>
+                <span className="min-w-0 break-words">
+                  <small>Orders</small>Track an order
+                </span>
+              </Link>
+            </div>
+          </section>
+
+          <FooterNav title="Quick access" icon={Zap}>
+            {quickAccess.map(({ to, search, name, Icon }) => (
+              <Link key={`${to}-${name}`} to={to} {...(search ? { search } : {})}>
+                <Icon className="footer-link-icon size-3.5" />
+                {name}
+              </Link>
+            ))}
+            {ready && !signedIn && (
+              <>
+                <Link to="/auth">
+                  <LogIn className="footer-link-icon size-3.5" />
+                  Login
                 </Link>
-              ))}
-            </nav>
-          </div>
+                <Link to="/register">
+                  <UserPlus className="footer-link-icon size-3.5" />
+                  Register
+                </Link>
+              </>
+            )}
+          </FooterNav>
 
-          <div className="footer-bottom">
-            <span>© {year} TECHFIXUNLOCKER HUB. All rights reserved.</span>
-            <span className="footer-bottom-right">
-              Secure payments · Tracked orders · Professional support
-            </span>
-          </div>
+          {signedIn && (
+            <FooterNav title="Account" icon={User}>
+              {accountLinks
+                .filter(({ to }) =>
+                  ["/dashboard", "/wallet", "/orders", "/transactions"].includes(to),
+                )
+                .map(({ to, name, Icon }) => (
+                  <Link key={to} to={to}>
+                    <Icon className="footer-link-icon size-3.5" />
+                    {name}
+                  </Link>
+                ))}
+            </FooterNav>
+          )}
 
-          <div className="footer-langs" aria-label="Market and language">
-            <Globe className="size-3.5 shrink-0 opacity-70" aria-hidden="true" />
-            <strong aria-current="true">{market.name}</strong>
-            <span aria-hidden="true" className="opacity-45">
-              ·
-            </span>
-            <span>English</span>
-            <span aria-hidden="true" className="opacity-45">
-              ·
-            </span>
-            <span>{market.currency}</span>
-          </div>
+          <FooterNav title="Legal" icon={Shield}>
+            <Link to="/demo">
+              <File className="footer-link-icon size-3.5" />
+              Explore account demo
+            </Link>
+            {legalLinks.map(({ policy, label }) => (
+              <Link key={policy} to="/legal/$policy" params={{ policy }}>
+                <File className="footer-link-icon size-3.5" />
+                {label}
+              </Link>
+            ))}
+          </FooterNav>
         </div>
 
-        {ready && !signedIn && (
-          <a
-            className="corner-fab corner-fab-whatsapp"
-            href={`https://wa.me/${whatsapp}`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="WhatsApp support"
-            title="WhatsApp support"
-          >
-            <WhatsAppIcon size={28} />
-          </a>
-        )}
+        <div className="footer-bottom">
+          <span>&copy; {year} TECHFIXUNLOCKER HUB. All rights reserved.</span>
+          <span className="max-w-[62ch] md:text-right">
+            Secure payments, tracked orders and professional support.
+          </span>
+        </div>
 
-        {signedIn && (
-          <Link
-            to="/assistant"
-            className="corner-fab corner-fab-ai"
-            aria-label="Ask the AI assistant"
-            title="Ask the AI assistant"
-          >
-            <Sparkles size={24} />
-          </Link>
-        )}
-      </footer>
+        <div className="footer-langs" aria-label="Market and language">
+          <Globe className="size-3.5 shrink-0 opacity-70" aria-hidden="true" />
+          <strong aria-current="true" className="font-bold text-footer-foreground">
+            {market.name}
+          </strong>
+          <span aria-hidden="true" className="opacity-45">
+            &bull;
+          </span>
+          <span>English</span>
+          <span aria-hidden="true" className="opacity-45">
+            &bull;
+          </span>
+          <span>{market.currency}</span>
+        </div>
+      </div>
 
-      <Link
-        to="/icloud-checker"
-        className="icloud-float"
-        aria-label="Check iCloud FMI status"
-        title="Check iCloud FMI status"
-      >
-        <Cloud size={15} />
-        <span>Check iCloud</span>
-      </Link>
-    </>
+      {signedIn ? (
+        <AssistantWidget whatsappUrl={whatsappUrl} />
+      ) : ready ? (
+        <a
+          className="corner-fab"
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <WhatsAppIcon className="size-7" />
+        </a>
+      ) : null}
+    </footer>
   );
 }
 

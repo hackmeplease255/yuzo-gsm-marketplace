@@ -1,8 +1,9 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
-import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Footer } from "@/components/marketplace/layout";
 import { SessionProvider } from "@/components/marketplace/session";
+import { askAssistant } from "@/lib/assistant.functions";
 
 const auth = vi.hoisted(() => ({
   listener: null as null | ((event: string, session: unknown) => void),
@@ -52,6 +53,8 @@ vi.mock("@/components/marketplace/logo", () => ({ Logo: () => null }));
 vi.mock("@/components/marketplace/product-art", () => ({ ProductArt: () => null }));
 vi.mock("@/components/marketplace/auth-dialog", () => ({ AuthDialog: () => null }));
 vi.mock("@/components/marketplace/tool-carousel", () => ({ ToolDock: () => null }));
+vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock("@/lib/assistant.functions", () => ({ askAssistant: vi.fn() }));
 vi.mock("@/components/marketplace/market-provider", () => ({
   useMarket: () => ({ market: { name: "Tanzania", currency: "TZS" } }),
 }));
@@ -71,9 +74,7 @@ function emit(event: string, currentUser: typeof user | null) {
   act(() => auth.listener?.(event, currentUser ? { user: currentUser } : null));
 }
 function quickAccess() {
-  const nav = screen.queryByRole("navigation", { name: "Quick access" });
-  if (nav) return within(nav);
-  return within(screen.getByRole("heading", { name: "Quick access" }).parentElement!);
+  return within(screen.getByRole("navigation", { name: "Quick access" }));
 }
 function expectGuest() {
   expect(quickAccess().getByRole("link", { name: "Login" })).toHaveAttribute("href", "/auth");
@@ -81,15 +82,13 @@ function expectGuest() {
     "href",
     "/register",
   );
-  expect(screen.queryByRole("heading", { name: "Account" })).not.toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "WhatsApp support" })).toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: "Ask the AI assistant" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("navigation", { name: "Account" })).not.toBeInTheDocument();
+  const whatsapp = screen.getByRole("link", { name: "Chat on WhatsApp" });
+  expect(whatsapp).toHaveAttribute("href", "https://wa.me/255772940535");
+  expect(screen.queryByRole("button", { name: "Open help menu" })).not.toBeInTheDocument();
 }
 function expectAccount() {
-  const accountNav = screen.queryByRole("navigation", { name: "Account" });
-  const account = accountNav
-    ? within(accountNav)
-    : within(screen.getByRole("heading", { name: "Account" }).parentElement!);
+  const account = within(screen.getByRole("navigation", { name: "Account" }));
   expect(
     account.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")]),
   ).toEqual([
@@ -100,10 +99,10 @@ function expectAccount() {
   ]);
   expect(quickAccess().queryByRole("link", { name: "Login" })).not.toBeInTheDocument();
   expect(quickAccess().queryByRole("link", { name: "Register" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: "WhatsApp support" })).not.toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "Ask the AI assistant" })).toHaveAttribute(
-    "href",
-    "/assistant",
+  expect(screen.queryByRole("link", { name: "Chat on WhatsApp" })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Open help menu" })).toHaveAttribute(
+    "aria-expanded",
+    "false",
   );
 }
 
@@ -120,7 +119,7 @@ describe("Footer follows the existing authentication session", () => {
     mount();
     await waitFor(expectGuest);
   });
-  it("shows the four account links and only AI after login", async () => {
+  it("shows the four account links and the AI assistant after login", async () => {
     mount();
     await waitFor(expectGuest);
     emit("SIGNED_IN", user);
@@ -150,6 +149,20 @@ describe("Footer follows the existing authentication session", () => {
     await waitFor(expectGuest);
     expect(auth.getUser).toHaveBeenCalledTimes(2);
   });
+  it("opens the assistant panel and calls the existing askAssistant server function", async () => {
+    vi.mocked(askAssistant).mockResolvedValue({ reply: "Test reply", suggestions: [], mode: "guide" });
+    auth.getUser.mockResolvedValue({ data: { user } });
+    mount();
+    fireEvent.click(await screen.findByRole("button", { name: "Open help menu" }));
+    fireEvent.click(screen.getByRole("button", { name: /AI assistant/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Track my order/ }));
+    await waitFor(() =>
+      expect(askAssistant).toHaveBeenCalledWith({
+        data: { message: "Where is my latest order?" },
+      }),
+    );
+    expect(await screen.findByText("Test reply")).toBeInTheDocument();
+  });
   it("does not flash guest controls while the existing session is loading", async () => {
     let finish!: (result: { data: { user: typeof user } }) => void;
     auth.getUser.mockReturnValue(
@@ -160,8 +173,8 @@ describe("Footer follows the existing authentication session", () => {
     mount();
     expect(quickAccess().queryByRole("link", { name: "Login" })).not.toBeInTheDocument();
     expect(quickAccess().queryByRole("link", { name: "Register" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "WhatsApp support" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Ask the AI assistant" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Chat on WhatsApp" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Open help menu" })).not.toBeInTheDocument();
     await act(async () => finish({ data: { user } }));
     expectAccount();
   });
