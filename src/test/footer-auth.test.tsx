@@ -51,7 +51,7 @@ vi.mock("@/lib/queries", () => ({ accountQuery: {} }));
 vi.mock("@/components/marketplace/logo", () => ({ Logo: () => null }));
 vi.mock("@/components/marketplace/product-art", () => ({ ProductArt: () => null }));
 vi.mock("@/components/marketplace/auth-dialog", () => ({ AuthDialog: () => null }));
-vi.mock("@/components/marketplace/tool-carousel", () => ({ ToolCarousel: () => null }));
+vi.mock("@/components/marketplace/tool-carousel", () => ({ ToolDock: () => null }));
 vi.mock("@/components/marketplace/market-provider", () => ({
   useMarket: () => ({ market: { name: "Tanzania", currency: "TZS" } }),
 }));
@@ -71,6 +71,8 @@ function emit(event: string, currentUser: typeof user | null) {
   act(() => auth.listener?.(event, currentUser ? { user: currentUser } : null));
 }
 function quickAccess() {
+  const nav = screen.queryByRole("navigation", { name: "Quick access" });
+  if (nav) return within(nav);
   return within(screen.getByRole("heading", { name: "Quick access" }).parentElement!);
 }
 function expectGuest() {
@@ -84,7 +86,10 @@ function expectGuest() {
   expect(screen.queryByRole("link", { name: "Ask the AI assistant" })).not.toBeInTheDocument();
 }
 function expectAccount() {
-  const account = within(screen.getByRole("heading", { name: "Account" }).parentElement!);
+  const accountNav = screen.queryByRole("navigation", { name: "Account" });
+  const account = accountNav
+    ? within(accountNav)
+    : within(screen.getByRole("heading", { name: "Account" }).parentElement!);
   expect(
     account.getAllByRole("link").map((link) => [link.textContent, link.getAttribute("href")]),
   ).toEqual([

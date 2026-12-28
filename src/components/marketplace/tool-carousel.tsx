@@ -1,99 +1,85 @@
-import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
-import { BrandLogo } from "./product-art";
+import { type CSSProperties, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { BrandLogo, brandImageSrc } from "./product-art";
 
 const tools = [
-  { brand: "TSM", label: "TSM Tool", sub: "Licenses & activations" },
-  { brand: "AMT", label: "AMT", sub: "Credits & tool access" },
-  { brand: "DFT Pro", label: "DFT Pro", sub: "Firmware & flashing" },
-  { brand: "UnlockTool", label: "UnlockTool", sub: "Licenses & renewals" },
-  { brand: "Phoenix", label: "Phoenix", sub: "IMEI services" },
+  { brand: "AMT", name: "AMT" },
+  { brand: "UnlockTool", name: "UnlockTool" },
+  { brand: "Phoenix", name: "Phoenix" },
+  { brand: "TSM", name: "TSM Tool" },
+  { brand: "EFT Pro", name: "EFT Pro" },
+  { brand: "DFT Pro", name: "DFT Pro" },
+  { brand: "Chimera", name: "Chimera" },
 ];
+const dockItems = [...tools, ...tools];
+const DOCK_PERIOD = 64.88;
 
-/** Centre-focused glass capsule with an infinite logo carousel. */
-export function ToolCarousel() {
-  const reduced = useReducedMotion() ?? false;
-  const [active, setActive] = useState(0);
+function DockLogo({ brand }: { brand: string }) {
+  const src = brandImageSrc(brand);
+  if (src) return <img src={src} alt="" width={180} height={120} loading="lazy" decoding="async" />;
+  return <BrandLogo brand={brand} />;
+}
+
+export function ToolDock() {
   const [paused, setPaused] = useState(false);
-  const total = tools.length;
-
-  useEffect(() => {
-    if (reduced || paused) return;
-    const timer = window.setInterval(() => {
-      setActive((current) => (current + 1) % total);
-    }, 3400);
-    return () => window.clearInterval(timer);
-  }, [paused, reduced, total]);
-
-  function relative(index: number) {
-    let distance = index - active;
-    if (distance > total / 2) distance -= total;
-    if (distance <= -total / 2) distance += total;
-    return distance;
-  }
-
-  const current = tools[active] ?? tools[0]!;
+  const ToggleIcon = paused ? Play : Pause;
 
   return (
-    <div
-      className="tool-carousel"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div
-        className="tool-capsule"
-        role="group"
-        aria-label="GSM tools available on TECHFIXUNLOCKER HUB"
-      >
-        <span className="tool-capsule-shine" aria-hidden="true" />
-        <span className="tool-capsule-glint" aria-hidden="true" />
-        {tools.map((tool, index) => {
-          const distance = relative(index);
-          const isActive = distance === 0;
-          const depth = Math.min(Math.abs(distance), 2);
-          return (
-            <motion.div
-              className={`tool-capsule-item${isActive ? " is-active" : ""}`}
-              key={tool.brand}
-              initial={false}
-              animate={{
-                x: distance * 94,
-                scale: isActive ? 1.12 : 0.86 - (depth === 2 ? 0.06 : 0),
-                opacity: Math.abs(distance) <= 1 ? 1 : 0.34,
-              }}
-              transition={{ type: "spring", stiffness: 150, damping: 20 }}
-              style={{
-                zIndex: 5 - depth,
-                pointerEvents: Math.abs(distance) <= 1 ? "auto" : "none",
-              }}
-              aria-hidden={Math.abs(distance) > 1}
+    <section className="tool-dock" aria-labelledby="toolDockTitle">
+      <div className="footer-wrap tool-dock-inner">
+        <div className="tool-dock-copy">
+          <div className="tool-dock-title-row">
+            <strong id="toolDockTitle" className="tool-dock-title">
+              Your GSM tools
+            </strong>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? "Play tools carousel" : "Pause tools carousel"}
+              className="tool-dock-toggle"
             >
-              <Link
-                to="/services"
-                search={{ q: tool.brand }}
-                aria-label={`${tool.label}: ${tool.sub}`}
-                tabIndex={isActive ? 0 : -1}
-              >
-                <span className="tool-disc">
-                  <span className="tool-disc-fallback" aria-hidden="true">
-                    {tool.brand.slice(0, 2).toUpperCase()}
-                  </span>
-                  <BrandLogo brand={tool.brand} />
-                </span>
-                <span className="tool-name">{tool.label}</span>
-              </Link>
-            </motion.div>
-          );
-        })}
+              <ToggleIcon className="size-2.5" fill="currentColor" aria-hidden="true" />
+            </button>
+          </div>
+          <span className="tool-dock-sub">
+            Licenses and activations available on TECHFIXUNLOCKER HUB.
+          </span>
+        </div>
+
+        <div className={`tool-dock-rail${paused ? " is-paused" : ""}`}>
+          <div
+            className="tool-dock-viewport"
+            tabIndex={0}
+            aria-label="Animated list of available GSM tools"
+          >
+            <div className="tool-dock-track">
+              {[0, 1, 2].map((group) => (
+                <div key={group} className="tool-dock-group" aria-hidden={group > 0}>
+                  {dockItems.map((tool, i) => {
+                    const peak = DOCK_PERIOD * ((i + 0.5) / dockItems.length - 1.5);
+                    return (
+                      <figure
+                        key={`${group}-${tool.brand}-${i}`}
+                        className="tool-dock-item"
+                        aria-hidden={group > 0}
+                        style={{ "--tool-dock-peak": `${peak.toFixed(2)}s` } as CSSProperties}
+                      >
+                        <span className="tool-dock-bead">
+                          <span className="tool-dock-logo">
+                            <DockLogo brand={tool.brand} />
+                          </span>
+                        </span>
+                        <figcaption>{tool.name}</figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+          <span className="tool-dock-lens" aria-hidden="true" />
+        </div>
       </div>
-      <span className="tool-rail" aria-hidden="true" />
-      <p className="tool-caption" aria-live="polite">
-        <strong>{current.label}</strong>
-        <span>{current.sub}</span>
-      </p>
-    </div>
+    </section>
   );
 }

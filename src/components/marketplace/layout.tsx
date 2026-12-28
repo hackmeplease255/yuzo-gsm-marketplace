@@ -36,7 +36,7 @@ import { markets } from "@/lib/markets";
 import { accountQuery } from "@/lib/queries";
 import { ProductArt } from "./product-art";
 import { AuthDialog } from "./auth-dialog";
-import { ToolCarousel } from "./tool-carousel";
+import { ToolDock } from "./tool-carousel";
 import { useMarket } from "./market-provider";
 import { MarketSelector } from "./country-selector";
 import { LanguageSelect } from "./language-select";
@@ -461,184 +461,193 @@ export function Footer() {
   const { user, ready } = useSession();
   const signedIn = ready && !!user;
   const { market } = useMarket();
+  const year = new Date().getFullYear();
+
+  const quickAccess: {
+    to: string;
+    search?: Record<string, string>;
+    name: string;
+    Icon: typeof Smartphone;
+  }[] = [
+    ...categories.map((category, index) => ({
+      to: "/services",
+      search: { category: category.id },
+      name: category.name,
+      Icon: categoryIcons[index] ?? Smartphone,
+    })),
+    { to: "/services", name: "GSM tools", Icon: Layers },
+    { to: "/support", name: "Pricing & support", Icon: Headphones },
+    { to: "/icloud-checker", name: "iCloud checker", Icon: Cloud },
+  ];
+
   return (
     <>
-      <div className="tool-strip">
-        <div className="container">
-          <div className="tool-strip-copy">
-            <h4>Your GSM tools</h4>
-            <p>Licenses and activations available on TECHFIXUNLOCKER HUB.</p>
-          </div>
-          <ToolCarousel />
-        </div>
-      </div>
-      <footer className="footer">
-        <div className="container">
-          <div
-            className="footer-grid"
-            data-auth-state={!ready ? "loading" : signedIn ? "signed-in" : "signed-out"}
-          >
-            <div className="footer-brand">
-              <Logo />
-              <p>YOUR GSM SERVICES. FASTER.</p>
-              <span className="footer-note">
-                Mobile unlocking, IMEI services, GSM tool licenses and rentals. Secure local
-                payments across Africa.
-              </span>
-              <span className="footer-badge">
-                <ShieldCheck size={13} /> Secure orders · tracked delivery
-              </span>
-            </div>
-            <div className="footer-contact-block">
-              <h4>
-                <Headphones />
+      <ToolDock />
+
+      <footer
+        className="site-footer"
+        data-auth-state={!ready ? "loading" : signedIn ? "signed-in" : "signed-out"}
+      >
+        <div className="footer-wrap footer-inner">
+          <div className="footer-columns" style={{ ["--footer-cols" as string]: signedIn ? 3 : 2 }}>
+            <section aria-labelledby="footerContactTitle">
+              <strong id="footerContactTitle" className="footer-column-title">
+                <Headphones className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
                 Contact
-              </h4>
+              </strong>
               <div className="footer-contact-rows">
                 <a
-                  className="footer-contact-row"
+                  className="footer-contact-item"
                   href={`https://wa.me/${whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <span className="footer-contact-icon">
-                    <MessageCircle />
+                  <span className="footer-contact-icon" aria-hidden="true">
+                    <MessageCircle className="size-[17px]" />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <small>WhatsApp</small>
-                    <strong>+255 772 940 535</strong>
+                    <span>+255 772 940 535</span>
                   </span>
                 </a>
-                <Link className="footer-contact-row" to="/support">
-                  <span className="footer-contact-icon">
-                    <Headphones />
+                <Link className="footer-contact-item" to="/support">
+                  <span className="footer-contact-icon" aria-hidden="true">
+                    <Headphones className="size-[17px]" />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <small>Support</small>
-                    <strong>Support &amp; FAQ</strong>
+                    <span>Support &amp; FAQ</span>
                   </span>
                 </Link>
-                <Link className="footer-contact-row" to="/orders">
-                  <span className="footer-contact-icon">
-                    <PackageSearch />
+                <Link className="footer-contact-item" to="/orders">
+                  <span className="footer-contact-icon" aria-hidden="true">
+                    <PackageSearch className="size-[17px]" />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <small>Orders</small>
-                    <strong>Track an order</strong>
+                    <span>Track an order</span>
                   </span>
                 </Link>
               </div>
-            </div>
-            <div>
-              <h4>
-                <Zap />
+            </section>
+
+            <nav className="footer-nav" aria-label="Quick access">
+              <strong className="footer-column-title">
+                <Zap className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
                 Quick access
-              </h4>
-              <div className="footer-links">
-                {categories.map((category, index) => {
-                  const Icon = categoryIcons[index] ?? Smartphone;
-                  return (
-                    <Link to="/services" search={{ category: category.id }} key={category.id}>
-                      <Icon />
-                      {category.name}
-                    </Link>
-                  );
-                })}
-                <Link to="/services">
-                  <Layers />
-                  GSM tools
+              </strong>
+              {quickAccess.map(({ to, search, name, Icon }) => (
+                <Link key={`${to}-${name}`} to={to} {...(search ? { search } : {})}>
+                  <Icon className="footer-link-icon size-3.5" aria-hidden="true" />
+                  {name}
                 </Link>
-                <Link to="/support">
-                  <Headphones />
-                  Pricing &amp; support
-                </Link>
-                <Link to="/icloud-checker">
-                  <Cloud />
-                  iCloud checker
-                </Link>
-                {ready && !signedIn && (
-                  <>
-                    <Link to="/auth">
-                      <KeyRound />
-                      Login
-                    </Link>
-                    <Link to="/register">
-                      <UserPlus />
-                      Register
-                    </Link>
-                  </>
-                )}
-              </div>
-            </div>
-            {signedIn && (
-              <div>
-                <h4>
-                  <UserRound />
-                  Account
-                </h4>
-                <div className="footer-links">
-                  {accountLinks
-                    .filter(({ to }) =>
-                      ["/dashboard", "/wallet", "/orders", "/transactions"].includes(to),
-                    )
-                    .map(({ to, name, Icon }) => (
-                      <Link to={to} key={to}>
-                        <Icon />
-                        {name}
-                      </Link>
-                    ))}
-                </div>
-              </div>
-            )}
-            <div>
-              <h4>
-                <FileText />
-                Legal
-              </h4>
-              <div className="footer-links">
-                <Link to="/demo">
-                  <Sparkles />
-                  Explore account demo
-                </Link>
-                {["terms", "privacy", "refund", "delivery"].map((policy) => (
-                  <Link key={policy} to="/legal/$policy" params={{ policy }}>
-                    <FileText />
-                    {
-                      (
-                        {
-                          terms: "Terms of Service",
-                          privacy: "Privacy Policy",
-                          refund: "Refund Policy",
-                          delivery: "Delivery Policy",
-                        } as Record<string, string>
-                      )[policy]
-                    }
+              ))}
+              {ready && !signedIn && (
+                <>
+                  <Link to="/auth">
+                    <KeyRound className="footer-link-icon size-3.5" aria-hidden="true" />
+                    Login
                   </Link>
-                ))}
-              </div>
-            </div>
+                  <Link to="/register">
+                    <UserPlus className="footer-link-icon size-3.5" aria-hidden="true" />
+                    Register
+                  </Link>
+                </>
+              )}
+            </nav>
+
+            {signedIn && (
+              <nav className="footer-nav" aria-label="Account">
+                <strong className="footer-column-title">
+                  <UserRound className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
+                  Account
+                </strong>
+                {accountLinks
+                  .filter(({ to }) =>
+                    ["/dashboard", "/wallet", "/orders", "/transactions"].includes(to),
+                  )
+                  .map(({ to, name, Icon }) => (
+                    <Link key={to} to={to}>
+                      <Icon className="footer-link-icon size-3.5" aria-hidden="true" />
+                      {name}
+                    </Link>
+                  ))}
+              </nav>
+            )}
+
+            <nav className="footer-nav" aria-label="Legal">
+              <strong className="footer-column-title">
+                <FileText className="size-4 shrink-0 footer-accent-icon" aria-hidden="true" />
+                Legal
+              </strong>
+              <Link to="/demo">
+                <Sparkles className="footer-link-icon size-3.5" aria-hidden="true" />
+                Explore account demo
+              </Link>
+              {["terms", "privacy", "refund", "delivery"].map((policy) => (
+                <Link key={policy} to="/legal/$policy" params={{ policy }}>
+                  <FileText className="footer-link-icon size-3.5" aria-hidden="true" />
+                  {
+                    (
+                      {
+                        terms: "Terms of Service",
+                        privacy: "Privacy Policy",
+                        refund: "Refund Policy",
+                        delivery: "Delivery Policy",
+                      } as Record<string, string>
+                    )[policy]
+                  }
+                </Link>
+              ))}
+            </nav>
           </div>
+
           <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} TECHFIXUNLOCKER HUB. All rights reserved.</span>
-            <span>Secure payments · Tracked orders · Professional support</span>
-            <span>
-              {market.name} · English · {market.currency}
+            <span>© {year} TECHFIXUNLOCKER HUB. All rights reserved.</span>
+            <span className="footer-bottom-right">
+              Secure payments · Tracked orders · Professional support
             </span>
           </div>
+
+          <div className="footer-langs" aria-label="Market and language">
+            <Globe className="size-3.5 shrink-0 opacity-70" aria-hidden="true" />
+            <strong aria-current="true">{market.name}</strong>
+            <span aria-hidden="true" className="opacity-45">
+              ·
+            </span>
+            <span>English</span>
+            <span aria-hidden="true" className="opacity-45">
+              ·
+            </span>
+            <span>{market.currency}</span>
+          </div>
         </div>
+
+        {ready && !signedIn && (
+          <a
+            className="corner-fab corner-fab-whatsapp"
+            href={`https://wa.me/${whatsapp}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp support"
+            title="WhatsApp support"
+          >
+            <WhatsAppIcon size={28} />
+          </a>
+        )}
+
+        {signedIn && (
+          <Link
+            to="/assistant"
+            className="corner-fab corner-fab-ai"
+            aria-label="Ask the AI assistant"
+            title="Ask the AI assistant"
+          >
+            <Sparkles size={24} />
+          </Link>
+        )}
       </footer>
-      {ready && !signedIn && (
-        <a
-          className="whatsapp-float"
-          href={`https://wa.me/${whatsapp}`}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="WhatsApp support"
-          title="WhatsApp support"
-        >
-          <WhatsAppIcon size={25} />
-        </a>
-      )}
+
       <Link
         to="/icloud-checker"
         className="icloud-float"
@@ -648,17 +657,6 @@ export function Footer() {
         <Cloud size={15} />
         <span>Check iCloud</span>
       </Link>
-      {signedIn && (
-        <Link
-          to="/assistant"
-          className="ai-float"
-          aria-label="Ask the AI assistant"
-          title="Ask the AI assistant"
-        >
-          <Sparkles size={23} />
-          <span>AI</span>
-        </Link>
-      )}
     </>
   );
 }
@@ -725,7 +723,11 @@ export function MobileTabBar() {
         </Link>
       ) : (
         <div className="tabbar-auth">
-          <button type="button" className="tabbar-btn tabbar-login" onClick={() => openAuth("login")}>
+          <button
+            type="button"
+            className="tabbar-btn tabbar-login"
+            onClick={() => openAuth("login")}
+          >
             <UserRound aria-hidden="true" />
             <span>Login</span>
           </button>
