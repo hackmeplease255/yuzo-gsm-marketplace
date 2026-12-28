@@ -3,14 +3,14 @@ import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { UserRound, Save, KeyRound } from "lucide-react";
-import { TwoFactor } from "@/components/marketplace/two-factor";
+import { TwoFactor } from "@/components/marketplace/login/two-factor";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { accountQuery } from "@/lib/queries";
 import { head } from "@/lib/marketplace";
-import { useSession } from "@/components/marketplace/session";
-import { AccountLayout } from "@/components/marketplace/account-layout";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { useSession } from "@/components/marketplace/login/session";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 export const Route = createFileRoute("/_authenticated/profile")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),
   head: () =>

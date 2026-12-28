@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AuthForm } from "@/components/marketplace/auth-form";
+import { AuthForm } from "@/components/marketplace/login/auth-form";
 import { head } from "@/lib/marketplace";
 export const Route = createFileRoute("/register")({
   head: () =>

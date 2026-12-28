@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { askAssistant } from "@/lib/assistant.functions";
 import { cn } from "@/lib/utils";
-import { ICloudCheckPanel } from "./icloud-check-panel";
+import { ICloudCheckPanel } from "./ICloudCheckPanel";
+import styles from "./Assistant.module.css";
 
 type View = "closed" | "menu" | "chat" | "icloud";
 type Message = { id: number; role: "user" | "bot"; text: string; handoff?: true };
@@ -172,6 +173,7 @@ export function AssistantWidget({ whatsappUrl }: { whatsappUrl: string }) {
     <div
       className={cn(
         "a2f",
+        styles["assistantRoot"],
         view !== "closed" && "is-active",
         view === "menu" && "is-menu",
         open && "is-open",

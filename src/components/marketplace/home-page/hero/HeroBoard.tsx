@@ -1,6 +1,6 @@
 /**
  * Circuit board behind the hero fan, carried over from the reference hero's
- * artwork. Every class is scoped by `.nx-hero-root .nx-board-*` in hero.css so
+ * artwork. Every class is scoped by `.nx-hero-root .nx-board-*` in Hero.module.css so
  * it only paints inside the hero.
  */
 export function HeroBoard() {

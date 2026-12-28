@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { accountQuery, servicesQuery } from "@/lib/queries";
 import { head } from "@/lib/marketplace";
-import { AccountLayout } from "@/components/marketplace/account-layout";
-import { DashboardView } from "@/components/marketplace/dashboard-view";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
+import { DashboardView } from "@/components/marketplace/dashboard/dashboard-view";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: async ({ context }) => {
     await Promise.all([

@@ -7,9 +7,9 @@ import { useServerFn } from "@tanstack/react-start";
 import { askAssistant } from "@/lib/assistant.functions";
 import { accountQuery } from "@/lib/queries";
 import { head } from "@/lib/marketplace";
-import { AccountLayout } from "@/components/marketplace/account-layout";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
 import { Button } from "@/components/ui/button";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 
 export const Route = createFileRoute("/_authenticated/assistant")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),

@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "./session";
 import { Button } from "@/components/ui/button";
-import { Logo } from "./logo";
+import { Logo } from "@/components/marketplace/other-features/logo";
 import { MfaChallenge } from "./mfa-challenge";
 
 type AuthMode = "login" | "register" | "forgot" | "reset";

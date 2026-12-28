@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { accountQuery } from "@/lib/queries";
 import { head } from "@/lib/marketplace";
-import { AccountLayout } from "@/components/marketplace/account-layout";
-import { WalletView } from "@/components/marketplace/wallet-view";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
+import { WalletView } from "@/components/marketplace/payments/wallet-view";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 export const Route = createFileRoute("/_authenticated/wallet")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),
   head: () =>

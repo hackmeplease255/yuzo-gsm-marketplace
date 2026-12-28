@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BellRing, CheckCircle2, X } from "lucide-react";
+import styles from "./SocialProof.module.css";
 
 /**
  * Clearly labelled demonstration data. No customer, order or wallet event is
@@ -60,7 +61,7 @@ export function SocialProof() {
     <AnimatePresence>
       {visible && !closed && (
         <motion.div
-          className="social-proof"
+          className={`social-proof ${styles["card"]}`}
           role="status"
           initial={reduced ? false : { opacity: 0, x: -18, y: 10 }}
           animate={{ opacity: 1, x: 0, y: 0 }}

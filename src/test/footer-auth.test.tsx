@@ -1,8 +1,8 @@
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Footer } from "@/components/marketplace/layout";
-import { SessionProvider } from "@/components/marketplace/session";
+import { Footer } from "@/components/marketplace/home-page/footer";
+import { SessionProvider } from "@/components/marketplace/login/session";
 import { askAssistant } from "@/lib/assistant.functions";
 
 const auth = vi.hoisted(() => ({
@@ -49,17 +49,17 @@ vi.mock("@tanstack/react-query", () => ({
   useQuery: () => ({ data: undefined }),
 }));
 vi.mock("@/lib/queries", () => ({ accountQuery: {} }));
-vi.mock("@/components/marketplace/logo", () => ({ Logo: () => null }));
-vi.mock("@/components/marketplace/product-art", () => ({ ProductArt: () => null }));
-vi.mock("@/components/marketplace/auth-dialog", () => ({ AuthDialog: () => null }));
-vi.mock("@/components/marketplace/tool-carousel", () => ({ ToolDock: () => null }));
+vi.mock("@/components/marketplace/other-features/logo", () => ({ Logo: () => null }));
+vi.mock("@/components/marketplace/other-features/product-art", () => ({ ProductArt: () => null }));
+vi.mock("@/components/marketplace/login/auth-dialog", () => ({ AuthDialog: () => null }));
+vi.mock("@/components/marketplace/home-page/footer/ToolDock", () => ({ ToolDock: () => null }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock("@/lib/assistant.functions", () => ({ askAssistant: vi.fn() }));
-vi.mock("@/components/marketplace/market-provider", () => ({
+vi.mock("@/components/marketplace/other-features/market-provider", () => ({
   useMarket: () => ({ market: { name: "Tanzania", currency: "TZS" } }),
 }));
-vi.mock("@/components/marketplace/country-selector", () => ({ MarketSelector: () => null }));
-vi.mock("@/components/marketplace/language-select", () => ({ LanguageSelect: () => null }));
+vi.mock("@/components/marketplace/other-features/country-selector", () => ({ MarketSelector: () => null }));
+vi.mock("@/components/marketplace/other-features/language-select", () => ({ LanguageSelect: () => null }));
 vi.mock("@/components/ui/button", () => ({ Button: () => null }));
 
 const user = { id: "footer-test-user", email: "footer-test@example.com" };

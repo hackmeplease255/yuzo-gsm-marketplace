@@ -17,7 +17,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { ProductArt } from "./product-art";
+import { ProductArt } from "@/components/marketplace/other-features/product-art";
 import { money, statusLabel, whatsapp, type Order, type Service } from "@/lib/marketplace";
 import { claimOrder } from "@/lib/marketplace.functions";
 

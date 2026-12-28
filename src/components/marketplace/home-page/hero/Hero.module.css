@@ -1,3 +1,8 @@
+/* Homepage hero: layout, card fan, circuit board and responsive motion.
+   Scoped to the hero root so nothing leaks into the rest of the marketplace.
+   The inner nx-* class hooks stay global because the takeover script
+   (hero-fan.ts) queries and animates them directly. */
+
 /*
  * Homepage hero, carried over from the reference top section with its original
  * values (azure-light theme, card fan, signal bus and motion rules). Every
@@ -5,7 +10,7 @@
  * catalogue, header or account pages.
  */
 
-.nx-hero-root {
+.heroRoot {
   color-scheme: light;
   --bg: #f4f8ff;
   --surface-2: #eaf1fc;
@@ -94,32 +99,32 @@
   font-optical-sizing: auto;
 }
 
-.nx-hero-root,
-.nx-hero-root *,
-.nx-hero-root *::before,
-.nx-hero-root *::after {
+:global(.nx-hero-root),
+:global(.nx-hero-root *),
+:global(.nx-hero-root *::before),
+:global(.nx-hero-root *::after) {
   box-sizing: border-box;
 }
 
 /* Base element resets from the reference page scope, scoped to the hero. */
-.nx-hero-root :where(img, svg) {
+:global(.nx-hero-root :where(img, svg)) {
   display: inline;
   vertical-align: baseline;
   max-width: none;
 }
-.nx-hero-root :where(ul) {
+:global(.nx-hero-root :where(ul)) {
   list-style: disc;
   margin: 14px 0;
   padding-left: 40px;
 }
-.nx-hero-root :where(small) {
+:global(.nx-hero-root :where(small)) {
   font-size: smaller;
 }
-.nx-hero-root :where(b) {
+:global(.nx-hero-root :where(b)) {
   font-weight: bold;
 }
-.nx-hero-root h1,
-.nx-hero-root h3 {
+:global(.nx-hero-root h1),
+:global(.nx-hero-root h3) {
   margin: 0;
   font-family: var(--nx-font-head);
   font-weight: 700;
@@ -128,66 +133,66 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-.nx-hero-root h1 {
+:global(.nx-hero-root h1) {
   font-size: clamp(24px, 3.4vw, 32px);
   font-weight: 800;
 }
-.nx-hero-root h3 {
+:global(.nx-hero-root h3) {
   font-size: 15px;
 }
-.nx-hero-root p {
+:global(.nx-hero-root p) {
   margin: 0 0 12px;
 }
-.nx-hero-root a {
+:global(.nx-hero-root a) {
   color: var(--brand);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
-.nx-hero-root a:hover {
+:global(.nx-hero-root a:hover) {
   text-decoration: underline;
 }
-.nx-hero-root :focus-visible {
+:global(.nx-hero-root :focus-visible) {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 4px;
 }
-.nx-hero-root :focus-visible {
+:global(.nx-hero-root :focus-visible) {
   outline: 3px solid color-mix(in srgb, var(--nx-teal-bright) 65%, transparent);
   outline-offset: 2px;
   border-radius: 8px;
 }
 
-.nx-hero-root .icon {
+:global(.nx-hero-root .icon) {
   flex: 0 0 auto;
 }
 
 /* Service meta styling used by the reference cards. */
-.nx-hero-root .service-card-head {
+:global(.nx-hero-root .service-card-head) {
   font-weight: 600;
 }
-.nx-hero-root .service-card-tail {
+:global(.nx-hero-root .service-card-tail) {
   font-weight: 400;
   color: var(--ink-soft);
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card)) {
   --speed-ink: var(--warn-ink);
   --flow-dur: 0.7s;
   --flow-runs: 4;
   --bar-dur: 1.8s;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card)[data-speed="4"] {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card)[data-speed="4"]) {
   --speed-ink: var(--ok);
   --flow-dur: 0.25s;
   --flow-runs: 10;
   --bar-dur: 0.9s;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card)[data-speed="3"] {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card)[data-speed="3"]) {
   --speed-ink: var(--ok);
   --flow-dur: 0.35s;
   --flow-runs: 7;
   --bar-dur: 1.2s;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed) {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -196,14 +201,14 @@
   color: var(--speed-ink);
   white-space: nowrap;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars) {
   display: inline-flex;
   align-items: flex-end;
   gap: 2px;
   flex: 0 0 auto;
   height: 13px;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i) {
   display: block;
   width: 3px;
   height: 4px;
@@ -211,19 +216,19 @@
   background: var(--line);
   transform-origin: 50% 100%;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i:nth-child(2) {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i:nth-child(2)) {
   height: 7px;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i:nth-child(3) {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i:nth-child(3)) {
   height: 10px;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i:nth-child(4) {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i:nth-child(4)) {
   height: 13px;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i.is-on {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-bars i.is-on) {
   background: var(--speed-ink);
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-label {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-speed-label) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -231,39 +236,39 @@
   font-weight: 700;
   letter-spacing: 0.005em;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead) {
   position: relative;
   flex: 1 1 0;
   align-self: stretch;
   min-width: 24px;
   margin: 0 8px 0 10px;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-line,
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-flow {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-line),
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-flow) {
   position: absolute;
   left: 0;
   right: 0;
   top: 50%;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-line {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-line) {
   height: 2px;
   margin-top: -1px;
   background: repeating-linear-gradient(90deg, var(--lead) 0 2px, transparent 2px 6px);
   transition: opacity 0.2s;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-flow {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-flow) {
   height: 4px;
   margin-top: -2px;
   overflow: hidden;
   opacity: 0;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-flow > i {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-lead-flow > i) {
   position: absolute;
   inset: 0 0 0 -7px;
   background: radial-gradient(circle, var(--speed-ink) 1.15px, transparent 1.65px) 0 50% / 7px 4px
     repeat-x;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-price {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-price) {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
@@ -283,60 +288,60 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-price-num {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-price-num) {
   font-size: 16px;
   letter-spacing: -0.01em;
 }
-.nx-hero-root :is(.shop-service-row, .nx-card) .service-price-cur {
+:global(.nx-hero-root :is(.shop-service-row, .nx-card) .service-price-cur) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .nx-hero-root :is(.shop-service-row, .nx-card):is(:hover, :focus-visible) .service-lead-line {
+  :global(.nx-hero-root :is(.shop-service-row, .nx-card):is(:hover, :focus-visible) .service-lead-line) {
     opacity: 0;
   }
-  .nx-hero-root :is(.shop-service-row, .nx-card):is(:hover, :focus-visible) .service-lead-flow {
+  :global(.nx-hero-root :is(.shop-service-row, .nx-card):is(:hover, :focus-visible) .service-lead-flow) {
     animation: 0.25s ease-out 0s 1 normal both running aFadeIn;
   }
-  .nx-hero-root :is(.shop-service-row, .nx-card):is(:hover, :focus-visible) .service-lead-flow > i {
+  :global(.nx-hero-root :is(.shop-service-row, .nx-card):is(:hover, :focus-visible) .service-lead-flow > i) {
     will-change: transform;
     animation: a2FlowX var(--flow-dur) linear infinite;
   }
-  .nx-hero-root
+  :global(.nx-hero-root
     :is(.shop-service-row, .nx-card):is(:hover, :focus-visible)
     .service-speed-bars
-    i.is-on {
+    i.is-on) {
     will-change: transform;
     animation: cdBar var(--bar-dur) ease-in-out infinite both;
   }
-  .nx-hero-root
+  :global(.nx-hero-root
     :is(.shop-service-row, .nx-card):is(:hover, :focus-visible)
     .service-speed-bars
-    i.is-on:nth-child(2) {
+    i.is-on:nth-child(2)) {
     animation-delay: 0.12s;
   }
-  .nx-hero-root
+  :global(.nx-hero-root
     :is(.shop-service-row, .nx-card):is(:hover, :focus-visible)
     .service-speed-bars
-    i.is-on:nth-child(3) {
+    i.is-on:nth-child(3)) {
     animation-delay: 0.24s;
   }
-  .nx-hero-root
+  :global(.nx-hero-root
     :is(.shop-service-row, .nx-card):is(:hover, :focus-visible)
     .service-speed-bars
-    i.is-on:nth-child(4) {
+    i.is-on:nth-child(4)) {
     animation-delay: 0.36s;
   }
 }
 
-.nx-hero-root .service-order-badge {
+:global(.nx-hero-root .service-order-badge) {
   --sob-fill: #7b8ca3;
 }
-.nx-hero-root .service-order-badge--gold {
+:global(.nx-hero-root .service-order-badge--gold) {
   --sob-fill: #d97706;
 }
-.nx-hero-root .service-order-badge {
+:global(.nx-hero-root .service-order-badge) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -345,21 +350,21 @@
   line-height: 1;
   flex: 0 0 auto;
 }
-.nx-hero-root .service-order-badge svg {
+:global(.nx-hero-root .service-order-badge svg) {
   display: block;
   width: var(--sob-size, 15px);
   height: var(--sob-size, 15px);
   flex: 0 0 auto;
   opacity: 1;
 }
-.nx-hero-root .service-order-badge .sob-seal {
+:global(.nx-hero-root .service-order-badge .sob-seal) {
   fill: var(--sob-fill);
 }
-.nx-hero-root .service-order-badge .sob-sheen {
+:global(.nx-hero-root .service-order-badge .sob-sheen) {
   fill: rgb(255, 255, 255);
   fill-opacity: 0.22;
 }
-.nx-hero-root .service-order-badge .sob-check {
+:global(.nx-hero-root .service-order-badge .sob-check) {
   fill: none;
   stroke: rgb(255, 255, 255);
   stroke-width: 2.55;
@@ -368,20 +373,20 @@
 }
 
 /* Hero shell and buttons. */
-.nx-hero-root .nx-bleed {
+:global(.nx-hero-root .nx-bleed) {
   width: var(--nx-vw, 100vw);
   margin-inline: calc(50% - var(--nx-vw, 100vw) / 2);
 }
-.nx-hero-root .nx-shell {
+:global(.nx-hero-root .nx-shell) {
   width: min(1180px, -40px + 100vw);
   margin-inline: auto;
 }
 @media (max-width: 560px) {
-  .nx-hero-root .nx-shell {
+  :global(.nx-hero-root .nx-shell) {
     width: calc(-32px + 100vw);
   }
 }
-.nx-hero-root .nx-btn {
+:global(.nx-hero-root .nx-btn) {
   position: relative;
   overflow: hidden;
   display: inline-flex;
@@ -404,23 +409,23 @@
     box-shadow 0.28s var(--nx-ease),
     background 0.28s var(--nx-ease);
 }
-.nx-hero-root .nx-btn:active {
+:global(.nx-hero-root .nx-btn:active) {
   transform: translateY(0) scale(0.985);
 }
-.nx-hero-root .nx-btn .nx-ico {
+:global(.nx-hero-root .nx-btn .nx-ico) {
   transition: transform 0.28s var(--nx-ease);
 }
-.nx-hero-root .nx-btn:hover .nx-ico {
+:global(.nx-hero-root .nx-btn:hover .nx-ico) {
   transform: translateX(4px);
 }
-.nx-hero-root .nx-btn-gold {
+:global(.nx-hero-root .nx-btn-gold) {
   background: linear-gradient(135deg, #ffdf8a 0%, var(--nx-gold) 55%, #e79f0a 100%);
   color: rgb(51, 39, 10);
   box-shadow:
     rgba(242, 180, 28, 0.35) 0 12px 30px,
     rgba(255, 255, 255, 0.5) 0 1px 0 inset;
 }
-.nx-hero-root .nx-btn-gold:hover {
+:global(.nx-hero-root .nx-btn-gold:hover) {
   transform: translateY(-2px);
   box-shadow:
     rgba(242, 180, 28, 0.48) 0 18px 42px,
@@ -428,7 +433,7 @@
   color: rgb(51, 39, 10);
   text-decoration: none;
 }
-.nx-hero-root .nx-btn-gold::after {
+:global(.nx-hero-root .nx-btn-gold::after) {
   content: "";
   position: absolute;
   inset: 0;
@@ -441,16 +446,16 @@
   transform: translateX(-120%);
   transition: transform 0.7s var(--nx-ease);
 }
-.nx-hero-root .nx-btn-gold:hover::after {
+:global(.nx-hero-root .nx-btn-gold:hover::after) {
   transform: translateX(120%);
 }
-.nx-hero-root .nx-btn-glass {
+:global(.nx-hero-root .nx-btn-glass) {
   background: var(--nx-glass);
   color: rgb(255, 255, 255);
   border: 1px solid var(--nx-glass-line);
   backdrop-filter: blur(10px);
 }
-.nx-hero-root .nx-btn-glass:hover {
+:global(.nx-hero-root .nx-btn-glass:hover) {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.14);
   color: rgb(255, 255, 255);
@@ -458,7 +463,7 @@
 }
 
 /* Hero layout. */
-.nx-hero-root .nx-hero {
+:global(.nx-hero-root .nx-hero) {
   --nx-hero-gold: #f6cc7d;
   --nx-fan-k: 1;
   position: relative;
@@ -474,7 +479,7 @@
     linear-gradient(152deg, var(--navy-deep) 0%, var(--navy) 58%, var(--navy) 100%);
 }
 @supports (color: color-mix(in srgb, red, blue)) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-hero-gold: var(--nx-gold-soft);
     background:
       radial-gradient(
@@ -495,7 +500,7 @@
       );
   }
 }
-.nx-hero-root .nx-hero-grid {
+:global(.nx-hero-root .nx-hero-grid) {
   position: relative;
   z-index: 1;
   display: grid;
@@ -503,12 +508,12 @@
   gap: 22px;
   align-items: start;
 }
-.nx-hero-root .nx-hero-copy {
+:global(.nx-hero-root .nx-hero-copy) {
   position: relative;
   z-index: 2;
   min-width: 0;
 }
-.nx-hero-root .nx-hero h1 {
+:global(.nx-hero-root .nx-hero h1) {
   margin: 0;
   font-family: var(--nx-font-head);
   font-weight: 700;
@@ -518,39 +523,39 @@
   color: rgb(255, 255, 255);
   text-wrap: balance;
 }
-.nx-hero-root .nx-hero h1 .nx-grad {
+:global(.nx-hero-root .nx-hero h1 .nx-grad) {
   color: var(--nx-hero-gold);
 }
-.nx-hero-root .nx-hero-sub {
+:global(.nx-hero-root .nx-hero-sub) {
   margin: 14px 0 0;
   color: rgba(255, 255, 255, 0.8);
   font-size: 15.5px;
   line-height: 1.45;
 }
-.nx-hero-root .nx-hero-cta {
+:global(.nx-hero-root .nx-hero-cta) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   margin-top: 26px;
 }
-.nx-hero-root .nx-hero .nx-btn {
+:global(.nx-hero-root .nx-hero .nx-btn) {
   padding: 0 20px;
 }
-.nx-hero-root .nx-hero .nx-btn-glass {
+:global(.nx-hero-root .nx-hero .nx-btn-glass) {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.2);
   backdrop-filter: none;
 }
-.nx-hero-root .nx-hero .nx-btn-glass:hover {
+:global(.nx-hero-root .nx-hero .nx-btn-glass:hover) {
   background: rgba(255, 255, 255, 0.13);
 }
-.nx-hero-root .nx-hero .nx-hero-link-ico {
+:global(.nx-hero-root .nx-hero .nx-hero-link-ico) {
   display: none;
 }
 
 /* Visitor pill, payment badges and country bus. */
-.nx-hero-root .nx-hero-band {
+:global(.nx-hero-root .nx-hero-band) {
   --nx-bus-a: 0.19s;
   --nx-bus-b: 2.52s;
   display: flex;
@@ -561,17 +566,17 @@
   padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
-.nx-hero-root .nx-band-pay {
+:global(.nx-hero-root .nx-band-pay) {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   gap: 5px;
   min-width: 0;
 }
-.nx-hero-root .nx-visitor + .nx-band-pay {
+:global(.nx-hero-root .nx-visitor + .nx-band-pay) {
   margin-left: auto;
 }
-.nx-hero-root .nx-visitor {
+:global(.nx-hero-root .nx-visitor) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -597,29 +602,29 @@
     background 0.2s ease,
     border-color 0.2s ease;
 }
-.nx-hero-root .nx-visitor:hover {
+:global(.nx-hero-root .nx-visitor:hover) {
   background: rgba(242, 184, 75, 0.17);
   border-color: rgba(246, 204, 125, 0.64);
 }
-.nx-hero-root .nx-visitor > span:last-child {
+:global(.nx-hero-root .nx-visitor > span:last-child) {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.nx-hero-root .nx-visitor b {
+:global(.nx-hero-root .nx-visitor b) {
   font-weight: 700;
 }
-.nx-hero-root .nx-visitor-cur {
+:global(.nx-hero-root .nx-visitor-cur) {
   color: rgba(255, 255, 255, 0.7);
 }
-.nx-hero-root .nx-hero .nx-fl {
+:global(.nx-hero-root .nx-hero .nx-fl) {
   display: block;
   flex: 0 0 auto;
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
 }
-.nx-hero-root .nx-visitor .nx-fl {
+:global(.nx-hero-root .nx-visitor .nx-fl) {
   width: 22px;
   height: 15px;
   border-radius: 3px;
@@ -627,7 +632,7 @@
 }
 
 /* Real payment routes rendered as the reference's round badges. */
-.nx-hero-root .nx-band-logo {
+:global(.nx-hero-root .nx-band-logo) {
   position: relative;
   display: block;
   flex: 0 0 auto;
@@ -638,12 +643,12 @@
   box-shadow: rgba(255, 255, 255, 0.2) 0 0 0 1px;
   overflow: hidden;
 }
-.nx-hero-root .nx-band-logo.is-badge {
+:global(.nx-hero-root .nx-band-logo.is-badge) {
   overflow: hidden;
   border-radius: 50%;
   box-shadow: rgba(255, 255, 255, 0.2) 0 0 0 1px;
 }
-.nx-hero-root .nx-pay-mark {
+:global(.nx-hero-root .nx-pay-mark) {
   position: absolute;
   inset: 0;
   display: grid;
@@ -655,41 +660,41 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.nx-hero-root .nx-pay-mark.pay-airtel {
+:global(.nx-hero-root .nx-pay-mark.pay-airtel) {
   color: #e40000;
   font-size: 7px;
   letter-spacing: -0.035em;
 }
-.nx-hero-root .nx-pay-mark.pay-mpesa {
+:global(.nx-hero-root .nx-pay-mark.pay-mpesa) {
   color: #17994a;
   font-size: 5.4px;
   letter-spacing: -0.03em;
 }
-.nx-hero-root .nx-pay-mark.pay-mixx {
+:global(.nx-hero-root .nx-pay-mark.pay-mixx) {
   color: #1a56db;
   font-size: 7.5px;
   letter-spacing: -0.035em;
 }
-.nx-hero-root .nx-pay-mark.pay-bank {
+:global(.nx-hero-root .nx-pay-mark.pay-bank) {
   color: #cf9114;
   font-size: 7px;
 }
-.nx-hero-root .nx-pay-mark.pay-crypto {
+:global(.nx-hero-root .nx-pay-mark.pay-crypto) {
   color: #ec8f00;
   font-size: 17px;
 }
-.nx-hero-root .nx-pay-mark .bank-mark {
+:global(.nx-hero-root .nx-pay-mark .bank-mark) {
   display: block;
   width: 15px;
   height: 15px;
 }
 
-.nx-hero-root .nx-band-bus {
+:global(.nx-hero-root .nx-band-bus) {
   position: relative;
   flex: 0 0 100%;
   height: 54px;
 }
-.nx-hero-root .nx-bus-elbow {
+:global(.nx-hero-root .nx-bus-elbow) {
   position: absolute;
   left: 18px;
   top: -14px;
@@ -700,7 +705,7 @@
   border-bottom: 1px solid rgba(246, 204, 125, 0.34);
   border-bottom-left-radius: 7px;
 }
-.nx-hero-root .nx-bus-wire {
+:global(.nx-hero-root .nx-bus-wire) {
   position: absolute;
   left: 32px;
   right: 0;
@@ -708,7 +713,7 @@
   height: 1px;
   background: rgba(246, 204, 125, 0.34);
 }
-.nx-hero-root .nx-bus-wire::after {
+:global(.nx-hero-root .nx-bus-wire::after) {
   content: "";
   position: absolute;
   right: -3px;
@@ -718,7 +723,7 @@
   border-radius: 50%;
   background: rgba(246, 204, 125, 0.55);
 }
-.nx-hero-root .nx-bus-track {
+:global(.nx-hero-root .nx-bus-track) {
   position: absolute;
   left: 18px;
   right: 0;
@@ -726,7 +731,7 @@
   height: 3px;
   overflow: hidden;
 }
-.nx-hero-root .nx-bus-move {
+:global(.nx-hero-root .nx-bus-move) {
   position: absolute;
   left: 0;
   top: 0;
@@ -734,7 +739,7 @@
   height: 100%;
   animation: 4.4s linear 0s infinite normal none running nx-bus-run;
 }
-.nx-hero-root .nx-bus-sig {
+:global(.nx-hero-root .nx-bus-sig) {
   position: absolute;
   left: -56px;
   top: 0;
@@ -748,7 +753,7 @@
     rgb(255, 248, 230)
   );
 }
-.nx-hero-root .nx-bus-pads {
+:global(.nx-hero-root .nx-bus-pads) {
   position: absolute;
   inset: 0 26px 0 52px;
   display: flex;
@@ -757,14 +762,14 @@
   padding: 0;
   list-style: none;
 }
-.nx-hero-root .nx-bus-pad {
+:global(.nx-hero-root .nx-bus-pad) {
   position: relative;
   flex: 0 0 auto;
   width: 0;
   height: 100%;
   margin: 0;
 }
-.nx-hero-root .nx-bus-pad::before {
+:global(.nx-hero-root .nx-bus-pad::before) {
   content: "";
   position: absolute;
   left: -2.5px;
@@ -776,7 +781,7 @@
   background: rgb(13, 31, 79);
   box-shadow: rgba(246, 204, 125, 0.45) 0 0 0 1px;
 }
-.nx-hero-root .nx-bus-box {
+:global(.nx-hero-root .nx-bus-box) {
   position: absolute;
   left: -16px;
   top: 0;
@@ -798,15 +803,15 @@
     background 0.2s ease,
     border-color 0.2s ease;
 }
-.nx-hero-root .nx-bus-box:hover {
+:global(.nx-hero-root .nx-bus-box:hover) {
   background: rgba(6, 16, 42, 0.85);
   border-color: rgba(246, 204, 125, 0.5);
 }
-.nx-hero-root .nx-bus-pad.is-down .nx-bus-box {
+:global(.nx-hero-root .nx-bus-pad.is-down .nx-bus-box) {
   top: auto;
   bottom: 0;
 }
-.nx-hero-root .nx-bus-box::after {
+:global(.nx-hero-root .nx-bus-box::after) {
   content: "";
   position: absolute;
   left: 50%;
@@ -816,17 +821,17 @@
   margin-left: -0.5px;
   background: rgba(246, 204, 125, 0.34);
 }
-.nx-hero-root .nx-bus-pad.is-down .nx-bus-box::after {
+:global(.nx-hero-root .nx-bus-pad.is-down .nx-bus-box::after) {
   top: auto;
   bottom: 100%;
 }
-.nx-hero-root .nx-bus-box .nx-fl {
+:global(.nx-hero-root .nx-bus-box .nx-fl) {
   width: 24px;
   height: 16px;
   border-radius: 2px;
   box-shadow: rgba(255, 255, 255, 0.24) 0 0 0 1px;
 }
-.nx-hero-root .nx-bus-ring {
+:global(.nx-hero-root .nx-bus-ring) {
   position: absolute;
   inset: -1px;
   box-sizing: border-box;
@@ -837,7 +842,7 @@
   pointer-events: none;
   animation: 4.4s linear 0s infinite normal none running nx-bus-lit;
 }
-.nx-hero-root .nx-bus-via {
+:global(.nx-hero-root .nx-bus-via) {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -851,24 +856,24 @@
   pointer-events: none;
   animation: 4.4s linear 0s infinite normal none running nx-bus-via;
 }
-.nx-hero-root .nx-bus-ring,
-.nx-hero-root .nx-bus-via {
+:global(.nx-hero-root .nx-bus-ring),
+:global(.nx-hero-root .nx-bus-via) {
   animation-delay: calc(var(--nx-bus-a) + var(--f, 0) * var(--nx-bus-b));
 }
-.nx-hero-root .nx-band-bus.is-idle .nx-bus-move,
-.nx-hero-root .nx-band-bus.is-idle .nx-bus-ring,
-.nx-hero-root .nx-band-bus.is-idle .nx-bus-via {
+:global(.nx-hero-root .nx-band-bus.is-idle .nx-bus-move),
+:global(.nx-hero-root .nx-band-bus.is-idle .nx-bus-ring),
+:global(.nx-hero-root .nx-band-bus.is-idle .nx-bus-via) {
   animation-play-state: paused;
 }
 
 /* Card fan and circuit board. */
-.nx-hero-root .nx-fan {
+:global(.nx-hero-root .nx-fan) {
   position: relative;
   z-index: 1;
   min-width: 0;
   height: 418px;
 }
-.nx-hero-root .nx-fan-rig {
+:global(.nx-hero-root .nx-fan-rig) {
   position: absolute;
   left: 50%;
   top: calc((1 - var(--nx-fan-k)) * 209px);
@@ -877,7 +882,7 @@
   transform: scale(var(--nx-fan-k));
   transform-origin: 0 0;
 }
-.nx-hero-root .nx-fan-slot {
+:global(.nx-hero-root .nx-fan-slot) {
   --nx-fx: 0px;
   --nx-fy: 0px;
   --nx-fr: 0deg;
@@ -894,45 +899,45 @@
   transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
   touch-action: pan-y pinch-zoom;
 }
-.nx-hero-root .nx-fan-slot[data-slot="1"] {
+:global(.nx-hero-root .nx-fan-slot[data-slot="1"]) {
   --nx-fx: 160px;
   --nx-fy: 22px;
   --nx-fr: 7deg;
   --nx-fs: 0.9;
   z-index: 2;
 }
-.nx-hero-root .nx-fan-slot[data-slot="2"] {
+:global(.nx-hero-root .nx-fan-slot[data-slot="2"]) {
   --nx-fx: -160px;
   --nx-fy: 22px;
   --nx-fr: -7deg;
   --nx-fs: 0.9;
   z-index: 1;
 }
-.nx-hero-root .nx-fan-slot.is-coming {
+:global(.nx-hero-root .nx-fan-slot.is-coming) {
   z-index: 4;
 }
-.nx-hero-root .nx-fan-slot.is-wrapping {
+:global(.nx-hero-root .nx-fan-slot.is-wrapping) {
   z-index: 0;
 }
-.nx-hero-root .nx-fan.is-circuit .nx-fan-slot {
+:global(.nx-hero-root .nx-fan.is-circuit .nx-fan-slot) {
   transition: none;
 }
-.nx-hero-root .nx-fan-lift {
+:global(.nx-hero-root .nx-fan-lift) {
   position: relative;
   width: 100%;
   height: 100%;
   transform: translateY(var(--nx-fl));
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.nx-hero-root .nx-fan-slot[data-slot="0"]:focus-within {
+:global(.nx-hero-root .nx-fan-slot[data-slot="0"]:focus-within) {
   --nx-fl: -6px;
 }
 @media (hover: hover) {
-  .nx-hero-root .nx-fan-slot[data-slot="0"]:hover {
+  :global(.nx-hero-root .nx-fan-slot[data-slot="0"]:hover) {
     --nx-fl: -6px;
   }
 }
-.nx-hero-root .nx-fan-lift::after {
+:global(.nx-hero-root .nx-fan-lift::after) {
   content: "";
   position: absolute;
   inset: -1px;
@@ -943,13 +948,13 @@
   pointer-events: none;
   transition: opacity 0.4s;
 }
-.nx-hero-root .nx-fan-slot.is-waking {
+:global(.nx-hero-root .nx-fan-slot.is-waking) {
   --nx-fl: -8px;
 }
-.nx-hero-root .nx-fan-slot.is-waking .nx-fan-lift::after {
+:global(.nx-hero-root .nx-fan-slot.is-waking .nx-fan-lift::after) {
   opacity: 0;
 }
-.nx-hero-root .nx-fan-floor {
+:global(.nx-hero-root .nx-fan-floor) {
   position: absolute;
   left: -300px;
   top: 328px;
@@ -959,7 +964,7 @@
   background: radial-gradient(closest-side, rgba(2, 9, 26, 0.5), rgba(2, 9, 26, 0));
   pointer-events: none;
 }
-.nx-hero-root .nx-fan-dots {
+:global(.nx-hero-root .nx-fan-dots) {
   position: absolute;
   left: 50%;
   top: calc(394px * var(--nx-fan-k) + (1 - var(--nx-fan-k)) * 209px);
@@ -968,7 +973,7 @@
   gap: 2px;
   transform: translateX(-50%);
 }
-.nx-hero-root .nx-fan-dots button {
+:global(.nx-hero-root .nx-fan-dots button) {
   position: relative;
   display: grid;
   place-items: center;
@@ -980,7 +985,7 @@
   background: none;
   cursor: pointer;
 }
-.nx-hero-root .nx-fan-dots button::before {
+:global(.nx-hero-root .nx-fan-dots button::before) {
   content: "";
   position: absolute;
   top: 8px;
@@ -991,10 +996,10 @@
   background: rgba(255, 255, 255, 0.34);
   transition: opacity 0.3s;
 }
-.nx-hero-root .nx-fan-dots button:hover::before {
+:global(.nx-hero-root .nx-fan-dots button:hover::before) {
   background: rgba(255, 255, 255, 0.6);
 }
-.nx-hero-root .nx-fan-dots i {
+:global(.nx-hero-root .nx-fan-dots i) {
   display: block;
   width: 22px;
   height: 8px;
@@ -1006,14 +1011,14 @@
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     opacity 0.35s;
 }
-.nx-hero-root .nx-fan-dots button[aria-current="true"]::before {
+:global(.nx-hero-root .nx-fan-dots button[aria-current="true"]::before) {
   opacity: 0;
 }
-.nx-hero-root .nx-fan-dots button[aria-current="true"] i {
+:global(.nx-hero-root .nx-fan-dots button[aria-current="true"] i) {
   opacity: 1;
   transform: none;
 }
-.nx-hero-root .nx-board {
+:global(.nx-hero-root .nx-board) {
   position: absolute;
   left: -600px;
   top: -264px;
@@ -1023,76 +1028,76 @@
   pointer-events: none;
   contain: strict;
 }
-.nx-hero-root .nx-board svg {
+:global(.nx-hero-root .nx-board svg) {
   display: block;
   width: 100%;
   height: 100%;
 }
-.nx-hero-root .nx-board-pcb {
+:global(.nx-hero-root .nx-board-pcb) {
   stroke: rgba(150, 195, 255, 0.086);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-pcb-pad {
+:global(.nx-hero-root .nx-board-pcb-pad) {
   fill: rgba(150, 195, 255, 0.12);
 }
-.nx-hero-root .nx-board-pcb-via {
+:global(.nx-hero-root .nx-board-pcb-via) {
   stroke: rgba(150, 195, 255, 0.2);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-run {
+:global(.nx-hero-root .nx-board-run) {
   stroke: rgba(150, 195, 255, 0.3);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-run.is-soft {
+:global(.nx-hero-root .nx-board-run.is-soft) {
   stroke: rgba(150, 195, 255, 0.17);
 }
-.nx-hero-root .nx-board-run-pad {
+:global(.nx-hero-root .nx-board-run-pad) {
   fill: rgba(150, 195, 255, 0.42);
 }
-.nx-hero-root .nx-board-run-via {
+:global(.nx-hero-root .nx-board-run-via) {
   stroke: rgba(150, 195, 255, 0.42);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-body {
+:global(.nx-hero-root .nx-board-body) {
   fill: rgba(2, 10, 28, 0.2);
   stroke: rgba(150, 195, 255, 0.24);
   stroke-width: 1.4;
 }
-.nx-hero-root .nx-board-body-cut {
+:global(.nx-hero-root .nx-board-body-cut) {
   stroke: rgba(150, 195, 255, 0.24);
   stroke-width: 1.4;
 }
-.nx-hero-root .nx-board-screen {
+:global(.nx-hero-root .nx-board-screen) {
   stroke: rgba(150, 195, 255, 0.12);
   stroke-width: 1;
 }
-.nx-hero-root .nx-board-part {
+:global(.nx-hero-root .nx-board-part) {
   fill: rgba(150, 195, 255, 0.035);
   stroke: rgba(150, 195, 255, 0.2);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-die {
+:global(.nx-hero-root .nx-board-die) {
   stroke: rgba(150, 195, 255, 0.2);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-line {
+:global(.nx-hero-root .nx-board-line) {
   stroke: rgba(150, 195, 255, 0.14);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-lens {
+:global(.nx-hero-root .nx-board-lens) {
   stroke: rgba(150, 195, 255, 0.26);
   stroke-width: 1.2;
 }
-.nx-hero-root .nx-board-lens-core {
+:global(.nx-hero-root .nx-board-lens-core) {
   fill: rgba(150, 195, 255, 0.2);
 }
-.nx-hero-root .nx-board-pad {
+:global(.nx-hero-root .nx-board-pad) {
   fill: rgba(150, 195, 255, 0.16);
 }
-.nx-hero-root .nx-board-dot {
+:global(.nx-hero-root .nx-board-dot) {
   fill: rgba(150, 195, 255, 0.3);
 }
-.nx-hero-root .nx-board-signal {
+:global(.nx-hero-root .nx-board-signal) {
   position: absolute;
   left: 293px;
   top: 229px;
@@ -1108,14 +1113,14 @@
   pointer-events: none;
   animation: 7s cubic-bezier(0.45, 0, 0.3, 1) 1.5s infinite normal none running nx-board-signal;
 }
-.nx-hero-root .nx-board-signal.is-idle {
+:global(.nx-hero-root .nx-board-signal.is-idle) {
   animation-play-state: paused;
 }
-.nx-hero-root .nx-fan.is-circuit .nx-board-signal {
+:global(.nx-hero-root .nx-fan.is-circuit .nx-board-signal) {
   animation: auto ease 0s 1 normal none running none;
 }
-.nx-hero-root .nx-board-spark,
-.nx-hero-root .nx-fan-spark {
+:global(.nx-hero-root .nx-board-spark),
+:global(.nx-hero-root .nx-fan-spark) {
   position: absolute;
   border-radius: 50%;
   opacity: 0;
@@ -1127,14 +1132,14 @@
     rgba(143, 243, 255, 0)
   );
 }
-.nx-hero-root .nx-board-spark {
+:global(.nx-hero-root .nx-board-spark) {
   left: 286.5px;
   top: 220px;
   z-index: 0;
   width: 24px;
   height: 24px;
 }
-.nx-hero-root .nx-fan-trace {
+:global(.nx-hero-root .nx-fan-trace) {
   display: none;
   position: absolute;
   left: -10px;
@@ -1144,14 +1149,14 @@
   overflow: visible;
   pointer-events: none;
 }
-.nx-hero-root .nx-fan-trace path {
+:global(.nx-hero-root .nx-fan-trace path) {
   fill: none;
   stroke: rgba(150, 195, 255, 0.3);
   stroke-width: 1.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.nx-hero-root .nx-fan-pulse {
+:global(.nx-hero-root .nx-fan-pulse) {
   display: none;
   position: absolute;
   left: -2.5px;
@@ -1166,7 +1171,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.nx-hero-root .nx-fan-spark {
+:global(.nx-hero-root .nx-fan-spark) {
   display: none;
   left: 79px;
   top: 223px;
@@ -1176,105 +1181,105 @@
 
 /* Responsive geometry. */
 @media (max-width: 1191px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-fan-k: 0.9;
   }
 }
 @media (max-width: 1128px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-fan-k: 0.8;
   }
 }
 @media (max-width: 1065px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-fan-k: 0.7;
   }
 }
 @media (max-width: 1002px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-fan-k: 0.62;
   }
 }
 @media (max-width: 960px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-fan-k: 1;
     display: flex;
     flex-direction: column;
     padding: 12px 0 18px;
   }
-  .nx-hero-root .nx-hero-grid {
+  :global(.nx-hero-root .nx-hero-grid) {
     display: flex;
     flex-direction: column;
     flex: 1 0 auto;
     align-items: stretch;
     gap: 0;
   }
-  .nx-hero-root .nx-hero-copy {
+  :global(.nx-hero-root .nx-hero-copy) {
     display: flex;
     flex-direction: column;
     flex: 1 0 auto;
   }
-  .nx-hero-root .nx-hero h1 {
+  :global(.nx-hero-root .nx-hero h1) {
     font-size: clamp(28px, 5vw, 40px);
     line-height: 1.11;
   }
-  .nx-hero-root .nx-hero-sub {
+  :global(.nx-hero-root .nx-hero-sub) {
     margin-top: 8px;
     font-size: 14px;
   }
-  .nx-hero-root .nx-hero-cta {
+  :global(.nx-hero-root .nx-hero-cta) {
     margin-top: 14px;
     gap: 10px;
   }
-  .nx-hero-root .nx-hero-band {
+  :global(.nx-hero-root .nx-hero-band) {
     --nx-bus-a: 0.17s;
     --nx-bus-b: 2.58s;
   }
-  .nx-hero-root .nx-fan {
+  :global(.nx-hero-root .nx-fan) {
     order: -1;
     height: calc(256px * var(--nx-fan-k));
   }
-  .nx-hero-root .nx-fan-rig {
+  :global(.nx-hero-root .nx-fan-rig) {
     top: 0;
   }
-  .nx-hero-root .nx-fan-slot {
+  :global(.nx-hero-root .nx-fan-slot) {
     left: -75px;
     width: 150px;
     height: 220px;
   }
-  .nx-hero-root .nx-fan-slot[data-slot="1"] {
+  :global(.nx-hero-root .nx-fan-slot[data-slot="1"]) {
     --nx-fx: 88px;
     --nx-fy: 12px;
     --nx-fr: 8deg;
     --nx-fs: 0.86;
   }
-  .nx-hero-root .nx-fan-slot[data-slot="2"] {
+  :global(.nx-hero-root .nx-fan-slot[data-slot="2"]) {
     --nx-fx: -88px;
     --nx-fy: 12px;
     --nx-fr: -8deg;
     --nx-fs: 0.86;
   }
-  .nx-hero-root .nx-fan-slot.is-waking {
+  :global(.nx-hero-root .nx-fan-slot.is-waking) {
     --nx-fl: -6px;
   }
-  .nx-hero-root .nx-fan-lift::after {
+  :global(.nx-hero-root .nx-fan-lift::after) {
     border-radius: 17px;
   }
-  .nx-hero-root .nx-fan-floor {
+  :global(.nx-hero-root .nx-fan-floor) {
     left: -150px;
     top: 204px;
     width: 300px;
     height: 36px;
   }
-  .nx-hero-root .nx-fan.is-circuit .nx-fan-trace,
-  .nx-hero-root .nx-fan.is-circuit .nx-fan-pulse,
-  .nx-hero-root .nx-fan.is-circuit .nx-fan-spark {
+  :global(.nx-hero-root .nx-fan.is-circuit .nx-fan-trace),
+:global(.nx-hero-root .nx-fan.is-circuit .nx-fan-pulse),
+:global(.nx-hero-root .nx-fan.is-circuit .nx-fan-spark) {
     display: block;
   }
-  .nx-hero-root .nx-fan-dots {
+  :global(.nx-hero-root .nx-fan-dots) {
     display: none;
   }
-  .nx-hero-root .nx-board {
+  :global(.nx-hero-root .nx-board) {
     left: -348px;
     top: -128px;
     width: 1044px;
@@ -1282,33 +1287,33 @@
     -webkit-mask-image: linear-gradient(rgb(0, 0, 0) 316px, transparent 374px);
     mask-image: linear-gradient(rgb(0, 0, 0) 316px, transparent 374px);
   }
-  .nx-hero-root .nx-board-out,
-  .nx-hero-root .nx-board-signal,
-  .nx-hero-root .nx-board-spark {
+  :global(.nx-hero-root .nx-board-out),
+:global(.nx-hero-root .nx-board-signal),
+:global(.nx-hero-root .nx-board-spark) {
     display: none;
   }
 }
 @media (min-width: 721px) and (max-width: 960px) {
-  .nx-hero-root .nx-hero-band {
+  :global(.nx-hero-root .nx-hero-band) {
     --nx-bus-a: 0.13s;
     --nx-bus-b: 2.72s;
   }
 }
 @media (max-width: 560px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     min-height: 669px;
   }
-  .nx-hero-root .nx-hero h1 {
+  :global(.nx-hero-root .nx-hero h1) {
     font-size: 28px;
   }
-  .nx-hero-root .nx-hero-cta {
+  :global(.nx-hero-root .nx-hero-cta) {
     flex-direction: column;
     align-items: stretch;
   }
-  .nx-hero-root .nx-hero .nx-btn-gold {
+  :global(.nx-hero-root .nx-hero .nx-btn-gold) {
     width: 100%;
   }
-  .nx-hero-root .nx-hero .nx-btn-glass {
+  :global(.nx-hero-root .nx-hero .nx-btn-glass) {
     align-self: center;
     width: auto;
     min-height: 0;
@@ -1320,105 +1325,105 @@
     color: var(--nx-hero-gold);
     line-height: 20px;
   }
-  .nx-hero-root .nx-hero .nx-btn-glass:hover {
+  :global(.nx-hero-root .nx-hero .nx-btn-glass:hover) {
     transform: none;
     background: none;
     color: var(--nx-hero-gold);
   }
-  .nx-hero-root .nx-hero .nx-hero-link-ico {
+  :global(.nx-hero-root .nx-hero .nx-hero-link-ico) {
     display: block;
   }
-  .nx-hero-root .nx-hero-band {
+  :global(.nx-hero-root .nx-hero-band) {
     --nx-bus-a: 0.24s;
     --nx-bus-b: 2.34s;
     margin-top: auto;
     gap: 12px 8px;
   }
-  .nx-hero-root .nx-band-pay {
+  :global(.nx-hero-root .nx-band-pay) {
     order: -1;
     flex: 0 0 100%;
     justify-content: center;
     gap: 8px;
   }
-  .nx-hero-root .nx-band-logo {
+  :global(.nx-hero-root .nx-band-logo) {
     width: 28px;
     height: 28px;
   }
-  .nx-hero-root .nx-visitor {
+  :global(.nx-hero-root .nx-visitor) {
     height: 28px;
   }
-  .nx-hero-root .nx-band-bus {
+  :global(.nx-hero-root .nx-band-bus) {
     height: 44px;
   }
-  .nx-hero-root .nx-bus-elbow {
+  :global(.nx-hero-root .nx-bus-elbow) {
     top: -12px;
     height: 35px;
   }
-  .nx-hero-root .nx-bus-wire {
+  :global(.nx-hero-root .nx-bus-wire) {
     top: 22px;
     right: 8px;
   }
-  .nx-hero-root .nx-bus-track {
+  :global(.nx-hero-root .nx-bus-track) {
     top: 21px;
     right: 8px;
   }
-  .nx-hero-root .nx-bus-pads {
+  :global(.nx-hero-root .nx-bus-pads) {
     left: 47px;
     right: 23px;
   }
-  .nx-hero-root .nx-bus-box {
+  :global(.nx-hero-root .nx-bus-box) {
     left: -13px;
     width: 26px;
     height: 18px;
   }
-  .nx-hero-root .nx-bus-box .nx-fl {
+  :global(.nx-hero-root .nx-bus-box .nx-fl) {
     width: 16px;
     height: 11px;
   }
 }
 @media (min-width: 431px) and (max-width: 560px) {
-  .nx-hero-root .nx-hero-band {
+  :global(.nx-hero-root .nx-hero-band) {
     --nx-bus-a: 0.19s;
     --nx-bus-b: 2.5s;
   }
 }
 @media (max-width: 389px) {
-  .nx-hero-root .nx-hero-band {
+  :global(.nx-hero-root .nx-hero-band) {
     --nx-bus-a: 0.26s;
     --nx-bus-b: 2.25s;
   }
-  .nx-hero-root .nx-band-logo {
+  :global(.nx-hero-root .nx-band-logo) {
     width: 26px;
     height: 26px;
   }
-  .nx-hero-root .nx-bus-pads {
+  :global(.nx-hero-root .nx-bus-pads) {
     left: 42px;
     right: 16px;
   }
 }
 @media (max-width: 359px) {
-  .nx-hero-root .nx-hero {
+  :global(.nx-hero-root .nx-hero) {
     --nx-fan-k: 0.9;
   }
   /* Eleven real markets instead of the reference's nine placeholders need
      slightly tighter pads so they never touch at 320-359px. */
-  .nx-hero-root .nx-bus-pads {
+  :global(.nx-hero-root .nx-bus-pads) {
     left: 40px;
     right: 14px;
   }
-  .nx-hero-root .nx-bus-box {
+  :global(.nx-hero-root .nx-bus-box) {
     left: -11px;
     width: 22px;
     height: 17px;
   }
-  .nx-hero-root .nx-bus-box .nx-fl {
+  :global(.nx-hero-root .nx-bus-box .nx-fl) {
     width: 14px;
     height: 10px;
   }
 }
 
 /* Card surface and hero fan overrides. */
-.nx-hero-root .nx-card {
+:global(.nx-hero-root .nx-card) {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1435,20 +1440,20 @@
     box-shadow 0.32s var(--nx-ease),
     border-color 0.32s;
 }
-.nx-hero-root .nx-card:hover {
+:global(.nx-hero-root .nx-card:hover) {
   transform: translateY(-6px);
   box-shadow: var(--nx-shadow-lg);
   border-color: color-mix(in srgb, var(--nx-teal) 35%, var(--nx-line));
   color: var(--nx-ink);
   text-decoration: none;
 }
-.nx-hero-root .nx-card {
+:global(.nx-hero-root .nx-card) {
   border-color: color-mix(in srgb, var(--ink) 14%, transparent);
   box-shadow:
     rgba(9, 30, 50, 0.05) 0 1px 2px,
     rgba(9, 30, 50, 0.08) 0 10px 26px;
 }
-.nx-hero-root .nx-card-media {
+:global(.nx-hero-root .nx-card-media) {
   position: relative;
   aspect-ratio: 3 / 2;
   display: grid;
@@ -1460,7 +1465,7 @@
   border-bottom: 1px solid var(--nx-line-soft);
   color: var(--nx-teal);
 }
-.nx-hero-root .nx-card-media img {
+:global(.nx-hero-root .nx-card-media img) {
   position: relative;
   max-width: 84%;
   max-height: 78%;
@@ -1472,7 +1477,7 @@
   border: 1px solid color-mix(in srgb, var(--nx-ink) 9%, transparent);
   box-shadow: rgba(7, 26, 32, 0.1) 0 6px 18px;
 }
-.nx-hero-root .nx-card .nx-card-media::after {
+:global(.nx-hero-root .nx-card .nx-card-media::after) {
   content: "";
   position: absolute;
   top: -30%;
@@ -1490,8 +1495,8 @@
   transform: translateX(-150%) rotate(16deg);
   transition: opacity 0.2s;
 }
-.nx-hero-root .nx-card:hover .nx-card-media::after,
-.nx-hero-root .nx-card:focus-visible .nx-card-media::after {
+:global(.nx-hero-root .nx-card:hover .nx-card-media::after),
+:global(.nx-hero-root .nx-card:focus-visible .nx-card-media::after) {
   opacity: 1;
   transform: translateX(380%) rotate(16deg);
   transition:
@@ -1499,18 +1504,18 @@
     opacity linear 70ms;
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .nx-hero-root .nx-card .nx-card-media::after {
+  :global(.nx-hero-root .nx-card .nx-card-media::after) {
     display: none;
   }
 }
-.nx-hero-root .nx-card-body {
+:global(.nx-hero-root .nx-card-body) {
   display: flex;
   flex-direction: column;
   padding: 14px 16px 16px;
   flex: 1 1 0%;
   container-type: inline-size;
 }
-.nx-hero-root .nx-card-type {
+:global(.nx-hero-root .nx-card-type) {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1523,17 +1528,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.nx-hero-root .nx-card-type svg {
+:global(.nx-hero-root .nx-card-type svg) {
   flex: 0 0 auto;
   color: var(--nx-teal);
 }
-.nx-hero-root .nx-card-type[data-acc="indigo"] svg {
+:global(.nx-hero-root .nx-card-type[data-acc="indigo"] svg) {
   color: var(--nx-indigo);
 }
-.nx-hero-root .nx-card-type[data-acc="amber"] svg {
+:global(.nx-hero-root .nx-card-type[data-acc="amber"] svg) {
   color: var(--nx-amber);
 }
-.nx-hero-root .nx-card-name {
+:global(.nx-hero-root .nx-card-name) {
   margin: 8px 0 14px;
   font-family: var(--nx-font-head);
   font-size: 15px;
@@ -1547,7 +1552,7 @@
   overflow: hidden;
   min-height: calc(4.08em);
 }
-.nx-hero-root .nx-card .service-card-foot {
+:global(.nx-hero-root .nx-card .service-card-foot) {
   display: flex;
   align-items: center;
   min-width: 0;
@@ -1557,13 +1562,13 @@
   flex-wrap: wrap;
   gap: 8px 6px;
 }
-.nx-hero-root .nx-card .service-speed {
+:global(.nx-hero-root .nx-card .service-speed) {
   flex-basis: 100%;
 }
-.nx-hero-root .nx-card .service-lead {
+:global(.nx-hero-root .nx-card .service-lead) {
   display: none;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-card.nx-fan-card {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-card.nx-fan-card) {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
@@ -1579,7 +1584,7 @@
   transform: none;
   transition: none;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media) {
   position: relative;
   display: grid;
   place-items: center;
@@ -1604,16 +1609,16 @@
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media[data-acc="amber"] {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media[data-acc="amber"]) {
   --nx-card-glow: #f6cc7d;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media[data-acc="indigo"] {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media[data-acc="indigo"]) {
   --nx-card-glow: #8fa8ff;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media[data-acc="teal"] {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media[data-acc="teal"]) {
   --nx-card-glow: #5fe3d0;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media::before {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media::before) {
   content: "";
   position: absolute;
   inset: 0;
@@ -1625,7 +1630,7 @@
   mask-image: radial-gradient(82% 82% at 50% 50%, #000 22%, transparent 100%);
   -webkit-mask-image: radial-gradient(82% 82% at 50% 50%, #000 22%, transparent 100%);
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media img {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media img) {
   position: relative;
   z-index: 1;
   display: block;
@@ -1640,10 +1645,10 @@
   outline: 0;
   filter: drop-shadow(0 12px 18px rgba(2, 8, 22, 0.5));
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media::after {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media::after) {
   z-index: 2;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media .nx-card-fallback {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media .nx-card-fallback) {
   font-family: var(--nx-font-head);
   font-size: 17px;
   font-weight: 800;
@@ -1653,14 +1658,14 @@
   text-align: center;
   padding: 0 12px;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-body {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-body) {
   min-height: 0;
   padding: 13px 7px 5px;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-type svg {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-type svg) {
   color: var(--nx-teal);
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-name {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-name) {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -1670,111 +1675,111 @@
   line-height: 1.32;
   min-height: 0;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-card-foot {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-card-foot) {
   flex-wrap: nowrap;
   gap: 0;
   padding-top: 11px;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-speed {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-speed) {
   flex-basis: auto;
 }
-.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-lead {
+:global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-lead) {
   display: block;
   min-width: 14px;
 }
 @media (max-width: 960px) {
-  .nx-hero-root .nx-hero .nx-fan .nx-card.nx-fan-card {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-card.nx-fan-card) {
     padding: 7px;
     border-radius: 16px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media) {
     height: 98px;
     border-radius: 10px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media img {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-media img) {
     max-width: 88%;
     max-height: 76%;
     border-radius: 8px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-body {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-body) {
     padding: 8px 6px 3px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-type {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-type) {
     gap: 5px;
     font-size: 10.5px;
     line-height: 15px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-name {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .nx-card-name) {
     -webkit-line-clamp: 2;
     margin-top: 4px;
     font-size: 12.5px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-card-foot {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-card-foot) {
     flex-direction: column;
     align-items: flex-start;
     gap: 5px;
     padding-top: 7px;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-lead {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-lead) {
     display: none;
   }
-  .nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-speed-label {
+  :global(.nx-hero-root .nx-hero .nx-fan .nx-fan-card .service-speed-label) {
     font-size: 10.5px;
     line-height: 13px;
   }
 }
 @media (max-width: 560px) {
-  .nx-hero-root .nx-btn {
+  :global(.nx-hero-root .nx-btn) {
     width: 100%;
   }
-  .nx-hero-root .nx-card-media {
+  :global(.nx-hero-root .nx-card-media) {
     padding: 12px;
   }
-  .nx-hero-root .nx-card-body {
+  :global(.nx-hero-root .nx-card-body) {
     padding: 10px 11px 12px;
   }
-  .nx-hero-root .nx-card-type {
+  :global(.nx-hero-root .nx-card-type) {
     gap: 5px;
     font-size: 11px;
     line-height: 15px;
   }
-  .nx-hero-root .nx-card-name {
+  :global(.nx-hero-root .nx-card-name) {
     margin: 6px 0 12px;
     font-size: 13.5px;
     line-height: 1.34;
     letter-spacing: 0;
     min-height: calc(4.02em);
   }
-  .nx-hero-root .nx-card .service-card-foot {
+  :global(.nx-hero-root .nx-card .service-card-foot) {
     padding-top: 10px;
   }
 }
 
 /* Motion preferences. */
 @media (prefers-reduced-motion: reduce) {
-  .nx-hero-root * {
+  :global(.nx-hero-root *) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .nx-hero-root .nx-btn-gold::after {
+  :global(.nx-hero-root .nx-btn-gold::after) {
     animation: auto ease 0s 1 normal none running none !important;
   }
-  .nx-hero-root .nx-btn,
-  .nx-hero-root .nx-card,
-  .nx-hero-root .nx-fan-slot,
-  .nx-hero-root .nx-fan-lift,
-  .nx-hero-root .nx-fan-lift::after,
-  .nx-hero-root .nx-fan-dots i,
-  .nx-hero-root .nx-fan-dots button::before {
+  :global(.nx-hero-root .nx-btn),
+:global(.nx-hero-root .nx-card),
+:global(.nx-hero-root .nx-fan-slot),
+:global(.nx-hero-root .nx-fan-lift),
+:global(.nx-hero-root .nx-fan-lift::after),
+:global(.nx-hero-root .nx-fan-dots i),
+:global(.nx-hero-root .nx-fan-dots button::before) {
     transition: none !important;
   }
-  .nx-hero-root .nx-board-signal,
-  .nx-hero-root .nx-bus-track {
+  :global(.nx-hero-root .nx-board-signal),
+:global(.nx-hero-root .nx-bus-track) {
     display: none;
   }
-  .nx-hero-root .nx-bus-ring,
-  .nx-hero-root .nx-bus-via {
+  :global(.nx-hero-root .nx-bus-ring),
+:global(.nx-hero-root .nx-bus-via) {
     animation: auto ease 0s 1 normal none running none;
   }
 }
@@ -1869,7 +1874,7 @@
 }
 
 /* Outline drawn around the card that wakes up. */
-.nx-hero-root .nx-fan-outline {
+:global(.nx-hero-root .nx-fan-outline) {
   position: absolute;
   left: -4px;
   top: -4px;
@@ -1878,22 +1883,23 @@
   opacity: 0;
   pointer-events: none;
 }
-.nx-hero-root .nx-fan-outline[data-layout="narrow"] {
+:global(.nx-hero-root .nx-fan-outline[data-layout="narrow"]) {
   left: -3px;
   top: -3px;
 }
-.nx-hero-root .nx-fan-outline path {
+:global(.nx-hero-root .nx-fan-outline path) {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 1.2;
   stroke-dashoffset: 1.01;
 }
-.nx-hero-root .nx-fan-outline .is-halo {
+:global(.nx-hero-root .nx-fan-outline .is-halo) {
   stroke: rgba(143, 243, 255, 0.24);
   stroke-width: 4.5;
 }
-.nx-hero-root .nx-fan-outline .is-line {
+:global(.nx-hero-root .nx-fan-outline .is-line) {
   stroke: #cdf9ff;
   stroke-width: 1.6;
 }
+

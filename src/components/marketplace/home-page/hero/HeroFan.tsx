@@ -2,9 +2,9 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { categoryLabel, isVerifiedService, type Service } from "@/lib/marketplace";
 import { formatMarketPrice, type Market } from "@/lib/markets";
-import { useMarket } from "./market-provider";
-import { brandImageSrc } from "./product-art";
-import { HeroBoard } from "./hero-board";
+import { useMarket } from "@/components/marketplace/other-features/market-provider";
+import { brandImageSrc } from "@/components/marketplace/other-features/product-art";
+import { HeroBoard } from "./HeroBoard";
 
 function Arrow({ size, className }: { size: number; className: string }) {
   return (

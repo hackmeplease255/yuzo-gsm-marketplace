@@ -2,11 +2,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Search, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ServiceCard } from "@/components/marketplace/service-card";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { ServiceCard } from "@/components/marketplace/other-features/service-card";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 import { servicesQuery } from "@/lib/queries";
 import { categories, head } from "@/lib/marketplace";
-import { useMarket } from "@/components/marketplace/market-provider";
+import { useMarket } from "@/components/marketplace/other-features/market-provider";
 export const Route = createFileRoute("/services")({
   validateSearch: (
     s: Record<string, unknown>,

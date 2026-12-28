@@ -4,11 +4,11 @@ import { useState } from "react";
 import { Download, Printer, ReceiptText } from "lucide-react";
 import { accountQuery } from "@/lib/queries";
 import { head, money, statusLabel, type Order } from "@/lib/marketplace";
-import { useSession } from "@/components/marketplace/session";
-import { AccountLayout } from "@/components/marketplace/account-layout";
+import { useSession } from "@/components/marketplace/login/session";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 
 export const Route = createFileRoute("/_authenticated/invoices")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),

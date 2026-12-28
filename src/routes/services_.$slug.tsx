@@ -5,14 +5,14 @@ import { useState } from "react";
 import { Clock3, ShieldCheck, ChevronRight, ArrowRight, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { ProductArt } from "@/components/marketplace/product-art";
-import { ServiceCard } from "@/components/marketplace/service-card";
-import { useSession } from "@/components/marketplace/session";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { ProductArt } from "@/components/marketplace/other-features/product-art";
+import { ServiceCard } from "@/components/marketplace/other-features/service-card";
+import { useSession } from "@/components/marketplace/login/session";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 import { servicesQuery } from "@/lib/queries";
 import { categoryLabel, head } from "@/lib/marketplace";
 import { formatMarketPrice } from "@/lib/markets";
-import { useMarket } from "@/components/marketplace/market-provider";
+import { useMarket } from "@/components/marketplace/other-features/market-provider";
 import { placeOrder } from "@/lib/marketplace.functions";
 export const Route = createFileRoute("/services_/$slug")({
   loader: async ({ context, params }) => {

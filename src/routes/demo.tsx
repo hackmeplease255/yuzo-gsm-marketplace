@@ -3,10 +3,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { servicesQuery } from "@/lib/queries";
 import { head, type Order, type Transaction } from "@/lib/marketplace";
-import { DashboardView } from "@/components/marketplace/dashboard-view";
-import { OrdersView } from "@/components/marketplace/orders-view";
-import { WalletView, TransactionList } from "@/components/marketplace/wallet-view";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { DashboardView } from "@/components/marketplace/dashboard/dashboard-view";
+import { OrdersView } from "@/components/marketplace/orders/orders-view";
+import { WalletView, TransactionList } from "@/components/marketplace/payments/wallet-view";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 export const Route = createFileRoute("/demo")({
   validateSearch: (s: Record<string, unknown>): { view?: string } =>
     typeof s["view"] === "string" ? { view: s["view"] } : {},

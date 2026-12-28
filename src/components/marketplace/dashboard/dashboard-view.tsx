@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { money, type Order, type Service, type Transaction } from "@/lib/marketplace";
-import { OrderRow, OrderTracking } from "./orders-view";
+import { OrderRow, OrderTracking } from "@/components/marketplace/orders/orders-view";
 import { AnimatedNumber } from "./animated-number";
 
 export function DashboardView({

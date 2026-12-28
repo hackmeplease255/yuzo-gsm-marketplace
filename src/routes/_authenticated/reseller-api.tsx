@@ -3,10 +3,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Code2, KeyRound, ShieldCheck } from "lucide-react";
 import { accountQuery } from "@/lib/queries";
 import { head, whatsapp } from "@/lib/marketplace";
-import { useSession } from "@/components/marketplace/session";
-import { AccountLayout } from "@/components/marketplace/account-layout";
+import { useSession } from "@/components/marketplace/login/session";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
 import { Button } from "@/components/ui/button";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 
 export const Route = createFileRoute("/_authenticated/reseller-api")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),

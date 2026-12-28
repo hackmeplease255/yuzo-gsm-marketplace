@@ -12,10 +12,11 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { SessionProvider } from "@/components/marketplace/session";
-import { MarketProvider } from "@/components/marketplace/market-provider";
-import { Header, Footer, MobileTabBar } from "@/components/marketplace/layout";
-import { Preloader } from "@/components/marketplace/preloader";
+import { SessionProvider } from "@/components/marketplace/login/session";
+import { MarketProvider } from "@/components/marketplace/other-features/market-provider";
+import { Header, MobileTabBar } from "@/components/marketplace/home-page/header";
+import { Footer } from "@/components/marketplace/home-page/footer";
+import { Preloader } from "@/components/marketplace/other-features/preloader";
 import { MaintenanceScreen } from "@/components/admin/maintenance-screen";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";

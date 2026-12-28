@@ -5,9 +5,9 @@ import { Search, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { accountQuery } from "@/lib/queries";
 import { head } from "@/lib/marketplace";
-import { AccountLayout } from "@/components/marketplace/account-layout";
-import { TransactionList } from "@/components/marketplace/wallet-view";
-import { PageError, PageNotFound } from "@/components/marketplace/route-state";
+import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
+import { TransactionList } from "@/components/marketplace/payments/wallet-view";
+import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 export const Route = createFileRoute("/_authenticated/transactions")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),
   head: () =>
