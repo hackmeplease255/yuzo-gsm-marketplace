@@ -15,9 +15,9 @@ import appCss from "../styles.css?url";
 import { SessionProvider } from "@/components/marketplace/login/session";
 import { MarketProvider } from "@/components/marketplace/other-features/market-provider";
 import { QuickOrderProvider } from "@/components/marketplace/home-page/quick-order";
+import { PageLoadingProvider } from "@/components/marketplace/home-page/loading";
 import { Header, MobileTabBar } from "@/components/marketplace/home-page/header";
 import { Footer } from "@/components/marketplace/home-page/footer";
-import { Preloader } from "@/components/marketplace/other-features/preloader";
 import { MaintenanceScreen } from "@/components/admin/maintenance-screen";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -201,12 +201,13 @@ function RootComponent() {
       <SessionProvider>
         <MarketProvider>
           <QuickOrderProvider>
-            <Preloader />
-            <Header />
-            <Outlet />
-            <Footer />
-            <MobileTabBar />
-            <Toaster richColors position="bottom-left" />
+            <PageLoadingProvider>
+              <Header />
+              <Outlet />
+              <Footer />
+              <MobileTabBar />
+              <Toaster richColors position="bottom-left" />
+            </PageLoadingProvider>
           </QuickOrderProvider>
         </MarketProvider>
       </SessionProvider>

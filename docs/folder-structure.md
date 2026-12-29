@@ -29,7 +29,7 @@ yuzo-gsm-marketplace-main/
 │   ├── components/
 │   │   ├── admin/                # console UI + admin.css
 │   │   ├── marketplace/
-│   │   │   ├── home-page/        # header, hero, footer, quick-order, ...
+│   │   │   ├── home-page/        # header, hero, footer, quick-order, loading, ...
 │   │   │   ├── dashboard/        # dashboard view, animated number
 │   │   │   ├── orders/           # orders view, tracking modal
 │   │   │   ├── payments/         # wallet view, payment logos

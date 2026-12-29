@@ -1,4 +1,4 @@
-@import "tailwindcss" source(none);
+﻿@import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 @import "./admin.css";
@@ -476,7 +476,7 @@ svg {
   font-size: 8px;
 }
 .availability:before {
-  content: "ΓùÅ ";
+  content: "Î“Ã¹Ã… ";
   font-size: 6px;
 }
 .price-row {
@@ -2709,173 +2709,6 @@ svg {
   }
 }
 
-/* Page loading screen */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  background: color-mix(in oklab, #fff 90%, transparent);
-  backdrop-filter: blur(18px) saturate(115%);
-  -webkit-backdrop-filter: blur(18px) saturate(115%);
-}
-.dark .preloader {
-  background: color-mix(in oklab, var(--navy) 90%, transparent);
-}
-.preloader-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  text-align: center;
-}
-.preloader-globe {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 138px;
-  height: 138px;
-  border-radius: 50%;
-  background: #fff;
-  color: #1b8f9c;
-  box-shadow:
-    0 14px 44px rgba(12, 38, 84, 0.14),
-    inset 0 0 0 1px #e3edf5;
-}
-.dark .preloader-globe {
-  background: #0f2444;
-  box-shadow:
-    0 14px 44px rgba(0, 0, 0, 0.45),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
-.preloader-globe::before {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0 52%,
-    #26a5b2 74%,
-    #67d6e2 92%,
-    transparent 100%
-  );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  animation: preloader-spin 1.15s linear infinite;
-}
-.preloader-map {
-  width: 94px;
-  height: 108px;
-  display: block;
-  color: #1b8f9c;
-}
-.preloader-title {
-  font-family: var(--font-display);
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--navy-deep);
-  letter-spacing: -0.01em;
-}
-.dark .preloader-title {
-  color: var(--on-dark);
-}
-.preloader-dots-text {
-  display: inline-block;
-  width: 18px;
-  text-align: left;
-  animation: preloader-fade 1.2s steps(4, end) infinite;
-}
-.preloader-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: #fff;
-  border: 1px solid #e3edf5;
-  box-shadow: 0 6px 20px rgba(12, 38, 84, 0.08);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--navy-deep);
-}
-.preloader-pill svg {
-  width: 14px;
-  height: 14px;
-  fill: #1b8f9c;
-}
-.dark .preloader-pill {
-  background: #10294d;
-  border-color: rgba(255, 255, 255, 0.1);
-  color: var(--on-dark);
-}
-.preloader-globe.still::before {
-  animation: none;
-  background: conic-gradient(from 200deg, transparent 0 30%, #26a5b2 70%, #67d6e2 100%);
-}
-@keyframes preloader-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@keyframes preloader-fade {
-  0%,
-  25% {
-    opacity: 0.25;
-  }
-  50%,
-  100% {
-    opacity: 1;
-  }
-}
-@media (max-width: 420px) {
-  .preloader-globe {
-    width: 118px;
-    height: 118px;
-  }
-  .preloader-map {
-    width: 80px;
-    height: 92px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .preloader-globe::before,
-  .preloader-dots-text {
-    animation: none;
-  }
-}
-.preloader-card {
-  animation: preloader-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes preloader-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .preloader-card {
-    animation: none;
-  }
-}
-/* Full-page loading cover: opaque at start, slow fade to transparent over the home page. */
-.preloader {
-  background: #fff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.dark .preloader {
-  background: var(--navy-deep);
-}
-.preloader-card {
-  will-change: opacity, transform;
-}
 
 /* Reference alignment: dashboard hero, orders table, tracking sheet, referrals, logos. */
 .product-art.has-logo {
