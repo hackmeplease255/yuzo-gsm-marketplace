@@ -136,6 +136,18 @@ export function Header() {
           <nav className="desktop-nav" aria-label="Services">
             {categories.map((category, index) => {
               const Icon = categoryIcon(index);
+              if (category.id === "imei") {
+                return (
+                  <Link
+                    key={category.id}
+                    to="/imei"
+                    className={`nav-category nav-category-${category.id}`}
+                  >
+                    <Icon />
+                    {category.name}
+                  </Link>
+                );
+              }
               return (
                 <Link
                   key={category.id}
@@ -322,6 +334,21 @@ export function Header() {
                 <h4>SERVICES</h4>
                 {categories.map((category, index) => {
                   const Icon = categoryIcon(index);
+                  if (category.id === "imei") {
+                    return (
+                      <Link
+                        to="/imei"
+                        key={category.id}
+                        onClick={() => setDrawer(false)}
+                      >
+                        <span className="drawer-service-icon">
+                          <Icon />
+                        </span>
+                        <span>{category.name}</span>
+                        <ArrowRight />
+                      </Link>
+                    );
+                  }
                   return (
                     <Link
                       to="/services"

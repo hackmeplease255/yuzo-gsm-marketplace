@@ -26,7 +26,12 @@ export function Categories({ services }: { services: Service[] }) {
         <div className="category-grid">
           {categories.map((category) => (
             <motion.div key={category.id} {...(reduced ? {} : { whileHover: { y: -4 } })}>
-              <Link to="/services" search={{ category: category.id }} className="category-item">
+              <Link
+                {...(category.id === "imei"
+                  ? { to: "/imei" as const }
+                  : { to: "/services" as const, search: { category: category.id } })}
+                className="category-item"
+              >
                 <div className="category-media" aria-hidden="true">
                   <div className="category-fan">
                     {services

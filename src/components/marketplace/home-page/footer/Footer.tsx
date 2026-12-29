@@ -80,12 +80,20 @@ export function Footer() {
     name: string;
     Icon: LucideIcon;
   }[] = [
-    ...categories.map((category, index) => ({
-      to: "/services",
-      search: { category: category.id },
-      name: category.name,
-      Icon: categoryIcon(index),
-    })),
+    ...categories.map((category, index) =>
+      category.id === "imei"
+        ? {
+            to: "/imei",
+            name: category.name,
+            Icon: categoryIcon(index),
+          }
+        : {
+            to: "/services",
+            search: { category: category.id },
+            name: category.name,
+            Icon: categoryIcon(index),
+          },
+    ),
     { to: "/services", name: "GSM tools", Icon: Cpu },
     { to: "/support", name: "Pricing & support", Icon: Tag },
     { to: "/icloud-checker", name: "iCloud checker", Icon: Cloud },

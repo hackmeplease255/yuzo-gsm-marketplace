@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as IcloudCheckerRouteImport } from './routes/icloud-checker'
+import { Route as ImeiRouteImport } from './routes/imei'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
@@ -69,6 +70,11 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
 const IcloudCheckerRoute = IcloudCheckerRouteImport.update({
   id: '/icloud-checker',
   path: '/icloud-checker',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImeiRoute = ImeiRouteImport.update({
+  id: '/imei',
+  path: '/imei',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -181,6 +187,7 @@ export interface FileRoutesByFullPath {
   '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/icloud-checker': typeof IcloudCheckerRoute
+  '/imei': typeof ImeiRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -208,6 +215,7 @@ export interface FileRoutesByTo {
   '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/icloud-checker': typeof IcloudCheckerRoute
+  '/imei': typeof ImeiRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -238,6 +246,7 @@ export interface FileRoutesById {
   '/demo': typeof DemoRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/icloud-checker': typeof IcloudCheckerRoute
+  '/imei': typeof ImeiRoute
   '/register': typeof RegisterRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/forgot-password'
     | '/icloud-checker'
+    | '/imei'
     | '/register'
     | '/reset-password'
     | '/services'
@@ -295,6 +305,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/forgot-password'
     | '/icloud-checker'
+    | '/imei'
     | '/register'
     | '/reset-password'
     | '/services'
@@ -324,6 +335,7 @@ export interface FileRouteTypes {
     | '/demo'
     | '/forgot-password'
     | '/icloud-checker'
+    | '/imei'
     | '/register'
     | '/reset-password'
     | '/services'
@@ -354,6 +366,7 @@ export interface RootRouteChildren {
   DemoRoute: typeof DemoRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   IcloudCheckerRoute: typeof IcloudCheckerRoute
+  ImeiRoute: typeof ImeiRoute
   RegisterRoute: typeof RegisterRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
@@ -413,6 +426,13 @@ declare module '@tanstack/react-router' {
       path: '/icloud-checker'
       fullPath: '/icloud-checker'
       preLoaderRoute: typeof IcloudCheckerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imei': {
+      id: '/imei'
+      path: '/imei'
+      fullPath: '/imei'
+      preLoaderRoute: typeof ImeiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -607,6 +627,7 @@ const rootRouteChildren: RootRouteChildren = {
   DemoRoute: DemoRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   IcloudCheckerRoute: IcloudCheckerRoute,
+  ImeiRoute: ImeiRoute,
   RegisterRoute: RegisterRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
