@@ -1,4 +1,4 @@
-// Motion for the TECHFIXUNLOCKER HUB top section, carried over from the
+// Motion for the TECHFIX UNLOCKER HUB top section, carried over from the
 // reference site's script: the signal that runs up the circuit, the card that
 // wakes and comes to the front, the gold outline drawn around it, and pausing
 // while hovered, focused, hidden or off screen.

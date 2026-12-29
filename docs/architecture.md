@@ -2,7 +2,7 @@
 
 ## Overview
 
-TECHFIXUNLOCKER HUB is a TanStack Start SSR app. The browser and the server
+TECHFIX UNLOCKER HUB is a TanStack Start SSR app. The browser and the server
 share one React tree. Data flows through TanStack Query options and server
 functions. Database access goes through Supabase (Postgres + Auth). Wallet and
 order writes use row-locked PostgreSQL RPC functions.

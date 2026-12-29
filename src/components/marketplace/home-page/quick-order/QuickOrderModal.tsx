@@ -485,7 +485,7 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
                     <p className={cx("hint")}>
                       <Info size={14} aria-hidden="true" />
                       <span>
-                        Sign in with your TECHFIXUNLOCKER HUB account to place this order.{" "}
+                        Sign in with your TECHFIX UNLOCKER HUB account to place this order.{" "}
                         <Link
                           to="/forgot-password"
                           className={cx("inlineLink")}

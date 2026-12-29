@@ -31,7 +31,7 @@ export function MobileTabBar() {
 
   return (
     <nav className="mobile-tabbar" aria-label="Quick navigation">
-      <Link to="/" className="tabbar-brand" aria-label="TECHFIXUNLOCKER HUB home">
+      <Link to="/" className="tabbar-brand" aria-label="TECHFIX UNLOCKER HUB home">
         <Logo compact />
       </Link>
       <label className="tabbar-market" title={`${market.name} · prices in ${market.currency}`}>

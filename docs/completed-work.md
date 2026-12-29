@@ -1,7 +1,10 @@
 # Completed work
 
 ## Branding and layout
-- Replaced identity with TECHFIXUNLOCKER HUB across UI, logo, favicon, metadata.
+- Replaced identity with TECHFIX UNLOCKER HUB across UI, logo, favicon, metadata.
+- Applied the owner-supplied app icon and stacked lockup (padlock/bolt tile,
+  yellow UNLOCKER and HUB pills, Device Repair & Software Solutions tagline)
+  across the header, loading overlay, auth screen, mobile tab bar and favicon.
 - Merged V2 animated presentation and reference styling.
 - Blue pill navigation, richer mobile drawer, compact login/register popup.
 

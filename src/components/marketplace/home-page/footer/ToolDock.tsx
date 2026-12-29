@@ -22,7 +22,7 @@ export function ToolDock() {
             Your GSM tools
           </strong>
           <span className="text-xs leading-[1.35] text-footer-foreground/72">
-            Licenses and activations available on TECHFIXUNLOCKER HUB.
+            Licenses and activations available on TECHFIX UNLOCKER HUB.
           </span>
         </div>
 

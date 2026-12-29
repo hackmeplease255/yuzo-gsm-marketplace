@@ -5,7 +5,7 @@ export const Route = createFileRoute("/register")({
   head: () =>
     head(
       "Create an account",
-      "Join TECHFIXUNLOCKER HUB for professional GSM licenses, tools and unlocking services.",
+      "Join TECHFIX UNLOCKER HUB for professional GSM licenses, tools and unlocking services.",
     ),
   component: () => <AuthForm mode="register" />,
 });

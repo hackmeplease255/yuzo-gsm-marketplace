@@ -278,7 +278,7 @@ export function AdminShell({
             </svg>
           </span>
           <span className="adm-brand-text">
-            <strong>TECHFIXUNLOCKER</strong>
+            <strong>TECHFIX UNLOCKER</strong>
             <span>Administrator Console</span>
           </span>
           <button

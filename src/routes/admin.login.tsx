@@ -47,7 +47,7 @@ function friendlyAdminAuthError(caught: unknown): string {
 export const Route = createFileRoute("/admin/login")({
   head: () => ({
     meta: [
-      { title: "Administrator Sign In | TECHFIXUNLOCKER HUB" },
+      { title: "Administrator Sign In | TECHFIX UNLOCKER HUB" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -179,7 +179,7 @@ function AdminLoginPage() {
               </svg>
             </span>
             <div>
-              <strong>TECHFIXUNLOCKER</strong>
+              <strong>TECHFIX UNLOCKER</strong>
               <span>HUB · Administrator Console</span>
             </div>
           </div>

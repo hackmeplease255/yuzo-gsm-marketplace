@@ -2,7 +2,7 @@ import type { Tables } from "@/integrations/supabase/types";
 export type Service = Tables<"services">;
 export type Order = Tables<"orders">;
 export type Transaction = Tables<"wallet_transactions">;
-export const brand = "TECHFIXUNLOCKER HUB";
+export const brand = "TECHFIX UNLOCKER HUB";
 export const whatsapp = "255772940535";
 export const categories = [
   {

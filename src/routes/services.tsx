@@ -19,7 +19,7 @@ export const Route = createFileRoute("/services")({
   head: () =>
     head(
       "Explore GSM Services",
-      "Browse IMEI unlocking, GSM tool rental, licenses, credits and firmware on TECHFIXUNLOCKER HUB.",
+      "Browse IMEI unlocking, GSM tool rental, licenses, credits and firmware on TECHFIX UNLOCKER HUB.",
     ),
   component: Services,
   errorComponent: PageError,

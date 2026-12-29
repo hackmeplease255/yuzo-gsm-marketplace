@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/referral")({
   head: () =>
     head(
       "Invite your friends",
-      "Share your personal TECHFIXUNLOCKER HUB referral link and track invitations.",
+      "Share your personal TECHFIX UNLOCKER HUB referral link and track invitations.",
     ),
   component: Referral,
   errorComponent: PageError,
@@ -72,7 +72,7 @@ function Referral() {
           </Button>
           <Button asChild className="whatsapp-button">
             <a
-              href={`https://wa.me/?text=${encodeURIComponent(`Join me on TECHFIXUNLOCKER HUB: ${link}`)}`}
+              href={`https://wa.me/?text=${encodeURIComponent(`Join me on TECHFIX UNLOCKER HUB: ${link}`)}`}
               target="_blank"
               rel="noreferrer"
             >

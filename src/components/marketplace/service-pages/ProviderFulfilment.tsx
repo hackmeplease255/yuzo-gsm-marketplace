@@ -39,7 +39,7 @@ export function ProviderFulfilment({
         <li>
           <Wrench size={15} aria-hidden="true" />
           <span>
-            <strong>Fulfilment</strong> Reviewed and delivered by the TECHFIXUNLOCKER HUB team.
+            <strong>Fulfilment</strong> Reviewed and delivered by the TECHFIX UNLOCKER HUB team.
           </span>
         </li>
         <li>

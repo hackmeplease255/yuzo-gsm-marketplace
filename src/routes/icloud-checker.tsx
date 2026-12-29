@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { head, whatsapp } from "@/lib/marketplace";
 
 export const Route = createFileRoute("/icloud-checker")({
-  head: () => head("iCloud checker", "Check iCloud Find My status with TECHFIXUNLOCKER HUB."),
+  head: () => head("iCloud checker", "Check iCloud Find My status with TECHFIX UNLOCKER HUB."),
   component: ICloudChecker,
 });
 

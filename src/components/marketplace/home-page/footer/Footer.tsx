@@ -199,7 +199,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {year} TECHFIXUNLOCKER HUB. All rights reserved.</span>
+          <span>&copy; {year} TECHFIX UNLOCKER HUB. All rights reserved.</span>
           <span className="max-w-[62ch] md:text-right">
             Secure payments, tracked orders and professional support.
           </span>

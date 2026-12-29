@@ -253,7 +253,7 @@ export function DashboardView({
         <div className="promo-item">
           <Gift />
           <div>
-            <h4>Invite your friends to TECHFIXUNLOCKER HUB</h4>
+            <h4>Invite your friends to TECHFIX UNLOCKER HUB</h4>
             <p>
               Share your personal referral link. Sign-ups through your link are tracked on your
               referral page, and reward eligibility is confirmed by our team.
@@ -269,7 +269,7 @@ export function DashboardView({
           <div>
             <h4>Reseller API</h4>
             <p>
-              Interested in reselling TECHFIXUNLOCKER HUB services? Talk to our team about
+              Interested in reselling TECHFIX UNLOCKER HUB services? Talk to our team about
               activating a reseller account.
             </p>
             <Link className="text-link" to="/support">

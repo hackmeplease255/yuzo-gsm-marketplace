@@ -27,7 +27,7 @@ export function renderMaintenanceHtml(state: MaintenanceState): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#081120">
-<title>System under maintenance | TECHFIXUNLOCKER HUB</title>
+<title>System under maintenance | TECHFIX UNLOCKER HUB</title>
 <style>
   *,*::before,*::after{box-sizing:border-box}
   html,body{height:100%}
@@ -196,7 +196,7 @@ export function renderMaintenanceHtml(state: MaintenanceState): string {
 <main class="shell">
   <p class="brand">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 20v-7a10 10 0 0 1 19-4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6 20h33l-5 23H11z" fill="currentColor"/><path d="m27 23-9 11h7l-4 8 14-14h-8z" fill="#0b1730"/></svg>
-    TECHFIXUNLOCKER <b>HUB</b>
+    TECHFIX UNLOCKER <b>HUB</b>
   </p>
   <section class="card" role="main" aria-labelledby="maintenance-title">
     <span class="badge"><i aria-hidden="true"></i> Maintenance in progress</span>
@@ -220,7 +220,7 @@ export function renderMaintenanceHtml(state: MaintenanceState): string {
       </a>
     </div>
     <div class="foot">
-      <span>TECHFIXUNLOCKER HUB</span>
+      <span>TECHFIX UNLOCKER HUB</span>
       <a href="/admin/login">Administrator sign in</a>
     </div>
   </section>

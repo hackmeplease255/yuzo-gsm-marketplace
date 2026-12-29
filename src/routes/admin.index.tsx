@@ -81,7 +81,7 @@ function BootScreen({
           </svg>
         </span>
         <p className="adm-boot-brand">
-          TECHFIXUNLOCKER <b>HUB</b>
+          TECHFIX UNLOCKER <b>HUB</b>
         </p>
         <div className={`adm-boot-icon adm-boot-${tone}`}>
           {tone === "loading" ? (

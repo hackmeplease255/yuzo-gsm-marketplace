@@ -1,25 +1,36 @@
+const BRAND_ICON = "/brand/techfix-icon.png";
+
+/**
+ * Owner-supplied TECHFIX UNLOCKER HUB identity: blue padlock/bolt app icon plus
+ * the stacked wordmark, yellow UNLOCKER/HUB pills and the Device Repair &
+ * Software Solutions tagline.
+ */
 export function Logo({ compact = false, mono = false }: { compact?: boolean; mono?: boolean }) {
   return (
-    <span className={`techfix-logo ${mono ? "monochrome" : ""}`} aria-label="TECHFIXUNLOCKER HUB">
-      <svg className="techfix-mark" viewBox="0 0 48 48" aria-hidden="true">
-        <path
-          d="M14 20v-7a10 10 0 0 1 19-4"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path d="M6 20h33l-5 23H11z" fill="currentColor" />
-        <path d="m27 23-9 11h7l-4 8 14-14h-8z" className="logo-flash" />
-        <path d="M40 16h7M39 10l5-4M41 23l5 4" stroke="currentColor" strokeWidth="2.5" />
-      </svg>
+    <span
+      className={`techfix-logo tfx-logo${compact ? " tfx-logo--compact" : ""}${mono ? " tfx-logo--mono" : ""}`}
+      role="img"
+      aria-label="TECHFIX UNLOCKER HUB — Device Repair & Software Solutions"
+    >
+      <img
+        className="tfx-logo__mark"
+        src={BRAND_ICON}
+        alt=""
+        width={64}
+        height={64}
+        draggable={false}
+        aria-hidden="true"
+      />
       {!compact && (
-        <span className="wordmark">
-          <span className="wordmark-top">
-            <span className="wordmark-tech">TECHFIX</span>
-            <span className="wordmark-unlock">UNLOCKER</span>
+        <span className="tfx-logo__wordmark" aria-hidden="true">
+          <span className="tfx-logo__row tfx-logo__row--top">
+            <span className="tfx-logo__tech">TECHFIX</span>
+            <span className="tfx-logo__pill tfx-logo__pill--unlocker">UNLOCKER</span>
           </span>
-          <span className="wordmark-bottom">HUB</span>
+          <span className="tfx-logo__row tfx-logo__row--bottom">
+            <span className="tfx-logo__pill tfx-logo__pill--hub">HUB</span>
+            <span className="tfx-logo__tagline">DEVICE REPAIR &amp; SOFTWARE SOLUTIONS</span>
+          </span>
         </span>
       )}
     </span>

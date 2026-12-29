@@ -4169,7 +4169,7 @@ select.plain-select {
   }
 }
 
-/* ---------- Brand lockup: TECHFIXUNLOCKER HUB ---------- */
+/* ---------- Brand lockup: TECHFIX UNLOCKER HUB ---------- */
 .techfix-logo {
   gap: 10px;
 }
@@ -6389,5 +6389,258 @@ body {
 @media (max-width: 700px) {
   .ai-float {
     bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ==========================================================================
+   Owner brand lockup — TECHFIX UNLOCKER HUB
+   Blue padlock/bolt app icon + TECHFIX [UNLOCKER] wordmark, with the
+   [HUB] pill and "Device Repair & Software Solutions" tagline below.
+   ========================================================================== */
+
+.techfix-logo.tfx-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tfx-logo__mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 13px;
+  object-fit: contain;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px oklch(0.22 0.09 262 / 0.35));
+}
+
+.tfx-logo__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  line-height: 1;
+}
+
+.tfx-logo__row {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.tfx-logo__row--top {
+  gap: 4px;
+}
+
+.tfx-logo__row--bottom {
+  gap: 5px;
+}
+
+.tfx-logo__tech {
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  line-height: 1;
+  color: #fff;
+}
+
+.tfx-logo__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: #0d2147;
+  background: linear-gradient(180deg, #ffd95e 0%, #ffc233 48%, #f2a70a 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(174 104 0 / 0.28),
+    0 2px 6px rgb(8 22 50 / 0.28);
+}
+
+.tfx-logo__pill--unlocker {
+  padding: 3px 9px 3.5px;
+  border-radius: 999px;
+  font-size: 18.5px;
+  letter-spacing: -0.35px;
+}
+
+.tfx-logo__pill--hub {
+  padding: 3px 8px 3.5px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  letter-spacing: 0.1px;
+}
+
+.tfx-logo__tagline {
+  font-family: var(--font-sans, "Inter", sans-serif);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.15px;
+  line-height: 1;
+  color: rgb(229 238 255 / 0.93);
+}
+
+.tfx-logo--compact {
+  gap: 0;
+}
+
+.tfx-logo--compact .tfx-logo__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.tfx-logo--mono .tfx-logo__mark {
+  filter: grayscale(1);
+}
+
+/* Header: the reference lockup scaled to sit comfortably among the nav pills. */
+.navbar .nav-inner > a > .techfix-logo.tfx-logo {
+  gap: 9px;
+}
+
+.navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  filter: drop-shadow(0 5px 12px rgb(2 12 34 / 0.42));
+}
+
+.navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__wordmark {
+  gap: 3px;
+}
+
+.navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__tech {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+}
+
+.navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__pill--unlocker {
+  padding: 2.5px 8px 3px;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+
+.navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__pill--hub {
+  padding: 2.5px 7px 3px;
+  font-size: 10px;
+}
+
+.navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__tagline {
+  font-size: 7.5px;
+}
+
+/* Mobile tab bar uses the compact app icon. */
+.mobile-tabbar .tabbar-brand .techfix-logo.tfx-logo {
+  gap: 0;
+}
+
+.mobile-tabbar .tabbar-brand .tfx-logo__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  filter: drop-shadow(0 3px 8px rgb(2 12 34 / 0.5));
+}
+
+/* Auth brand panel: slightly larger display lockup on the deep blue field. */
+.auth-brand .techfix-logo.tfx-logo {
+  gap: 13px;
+}
+
+.auth-brand .tfx-logo__mark {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  filter: drop-shadow(0 10px 22px rgb(2 12 34 / 0.45));
+}
+
+.auth-brand .tfx-logo__wordmark {
+  gap: 5px;
+}
+
+.auth-brand .tfx-logo__tech {
+  font-size: 26px;
+  letter-spacing: -0.7px;
+}
+
+.auth-brand .tfx-logo__pill--unlocker {
+  padding: 3.5px 11px 4px;
+  font-size: 22px;
+  letter-spacing: -0.4px;
+}
+
+.auth-brand .tfx-logo__pill--hub {
+  padding: 3.5px 9px 4px;
+  font-size: 13.5px;
+}
+
+.auth-brand .tfx-logo__tagline {
+  font-size: 9.5px;
+}
+
+@media (max-width: 900px) {
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo {
+    gap: 7px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__wordmark {
+    gap: 0;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__tech {
+    font-size: 14.5px;
+    letter-spacing: -0.4px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__pill--unlocker {
+    padding: 2px 6px 2.5px;
+    font-size: 12px;
+    letter-spacing: -0.25px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__row--bottom {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo {
+    gap: 6px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__mark {
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__tech {
+    font-size: 13px;
+  }
+
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__pill--unlocker {
+    padding: 2px 5px 2.5px;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 339px) {
+  .navbar .nav-inner > a > .techfix-logo.tfx-logo .tfx-logo__wordmark {
+    display: none;
   }
 }

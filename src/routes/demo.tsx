@@ -14,7 +14,7 @@ export const Route = createFileRoute("/demo")({
   head: () =>
     head(
       "Explore the account demo",
-      "Preview the TECHFIXUNLOCKER HUB dashboard, live rental countdowns, order tracking and wallet without real transactions.",
+      "Preview the TECHFIX UNLOCKER HUB dashboard, live rental countdowns, order tracking and wallet without real transactions.",
     ),
   component: Demo,
   errorComponent: PageError,

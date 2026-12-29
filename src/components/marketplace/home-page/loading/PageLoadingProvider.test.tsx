@@ -43,7 +43,7 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 vi.mock("@/components/marketplace/other-features/logo", () => ({
-  Logo: () => <span>TECHFIXUNLOCKER HUB</span>,
+  Logo: () => <span>TECHFIX UNLOCKER HUB</span>,
 }));
 
 function advance(ms: number) {
@@ -73,15 +73,15 @@ afterEach(() => {
 describe("PageLoadingProvider", () => {
   it("shows the glass overlay for the initial load and hides it after the minimum", () => {
     mount();
-    expect(screen.getByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeInTheDocument();
     expect(screen.getByText("Your page is on the way.")).toBeInTheDocument();
     expect(screen.getByText("Homepage")).toBeInTheDocument();
 
     advance(INITIAL_MIN_VISIBLE_MS - 1);
-    expect(screen.getByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeInTheDocument();
 
     advance(1 + OVERLAY_EXIT_MS);
-    expect(screen.queryByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeNull();
+    expect(screen.queryByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeNull();
   });
 
   it("does not flash the overlay for a quick route navigation", () => {
@@ -93,7 +93,7 @@ describe("PageLoadingProvider", () => {
     act(() => routerMock.emit("onResolved"));
     advance(ROUTE_SHOW_DELAY_MS + 600);
 
-    expect(screen.queryByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeNull();
+    expect(screen.queryByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeNull();
   });
 
   it("shows the overlay for a slow route navigation and releases it on completion", () => {
@@ -102,14 +102,14 @@ describe("PageLoadingProvider", () => {
 
     act(() => routerMock.emit("onBeforeLoad", { pathChanged: true }));
     advance(ROUTE_SHOW_DELAY_MS + 10);
-    expect(screen.getByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeInTheDocument();
 
     act(() => routerMock.emit("onResolved"));
     advance(ROUTE_MIN_VISIBLE_MS - 60);
-    expect(screen.getByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeInTheDocument();
 
     advance(100 + OVERLAY_EXIT_MS);
-    expect(screen.queryByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeNull();
+    expect(screen.queryByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeNull();
   });
 
   it("ignores search-only updates that do not change the path", () => {
@@ -119,7 +119,7 @@ describe("PageLoadingProvider", () => {
     act(() => routerMock.emit("onBeforeLoad", { pathChanged: false }));
     advance(ROUTE_SHOW_DELAY_MS + 100);
 
-    expect(screen.queryByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeNull();
+    expect(screen.queryByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeNull();
   });
 
   it("shows the offline message with a retry action and recovers on the online event", () => {
@@ -161,13 +161,13 @@ describe("PageLoadingProvider", () => {
       </PageLoadingProvider>,
     );
     advance(INITIAL_MIN_VISIBLE_MS + OVERLAY_EXIT_MS);
-    expect(screen.queryByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeNull();
+    expect(screen.queryByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Begin" }));
-    expect(screen.getByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "End" }));
     advance(OVERLAY_EXIT_MS);
-    expect(screen.queryByRole("status", { name: "Loading TECHFIXUNLOCKER HUB" })).toBeNull();
+    expect(screen.queryByRole("status", { name: "Loading TECHFIX UNLOCKER HUB" })).toBeNull();
   });
 });

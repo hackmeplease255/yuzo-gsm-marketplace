@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_authenticated/transactions")({
   head: () =>
     head(
       "My transactions",
-      "Review your TECHFIXUNLOCKER HUB wallet deposits, payments and refunds.",
+      "Review your TECHFIX UNLOCKER HUB wallet deposits, payments and refunds.",
     ),
   component: Transactions,
   errorComponent: PageError,

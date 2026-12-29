@@ -230,7 +230,7 @@ export function AssistantWidget({ whatsappUrl }: { whatsappUrl: string }) {
         id="assistantPanel"
         className="a2f-panel a2f-chat"
         role="dialog"
-        aria-label="TECHFIXUNLOCKER HUB AI assistant"
+        aria-label="TECHFIX UNLOCKER HUB AI assistant"
         inert={!open}
       >
         <span className="a2f-halo" />
@@ -248,7 +248,7 @@ export function AssistantWidget({ whatsappUrl }: { whatsappUrl: string }) {
             <Bip variant="orb" />
           </span>
           <div className="a2f-head-text">
-            <strong>TECHFIXUNLOCKER HUB Assistant</strong>
+            <strong>TECHFIX UNLOCKER HUB Assistant</strong>
             <span>{busy ? "Thinking…" : "AI support"}</span>
           </div>
           <button

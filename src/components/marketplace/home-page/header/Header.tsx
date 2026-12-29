@@ -130,7 +130,7 @@ export function Header() {
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="container nav-inner">
-          <Link to="/" aria-label="TECHFIXUNLOCKER HUB home">
+          <Link to="/" aria-label="TECHFIX UNLOCKER HUB home">
             <Logo />
           </Link>
           <nav className="desktop-nav" aria-label="Services">

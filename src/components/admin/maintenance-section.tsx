@@ -108,7 +108,7 @@ export function MaintenanceSection({ data, refresh }: AdminSectionProps) {
           <div className="adm-card-head">
             <div>
               <h3>SYSTEM MAINTENANCE MODE</h3>
-              <p>Global switch for every customer-facing area of TECHFIXUNLOCKER HUB.</p>
+              <p>Global switch for every customer-facing area of TECHFIX UNLOCKER HUB.</p>
             </div>
             <span className={`adm-card-icon ${enabled ? "adm-tone-amber" : "adm-tone-green"}`}>
               <Power aria-hidden="true" />

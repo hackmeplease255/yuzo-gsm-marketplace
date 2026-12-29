@@ -15,7 +15,7 @@ export const Route = createFileRoute("/services_/$slug")({
   head: ({ loaderData }) =>
     head(
       loaderData?.name ?? "Service details",
-      loaderData?.description ?? "Professional GSM services from TECHFIXUNLOCKER HUB.",
+      loaderData?.description ?? "Professional GSM services from TECHFIX UNLOCKER HUB.",
     ),
   component: ServiceDetail,
   errorComponent: PageError,

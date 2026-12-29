@@ -15,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () =>
     head(
       "Your dashboard",
-      "Track your GSM orders, wallet balance and account activity with TECHFIXUNLOCKER HUB.",
+      "Track your GSM orders, wallet balance and account activity with TECHFIX UNLOCKER HUB.",
     ),
   component: Dashboard,
   errorComponent: PageError,

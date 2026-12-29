@@ -56,7 +56,7 @@ type Mode = "request" | "reset" | "invalid";
 export const Route = createFileRoute("/admin/reset-password")({
   head: () => ({
     meta: [
-      { title: "Reset Administrator Password | TECHFIXUNLOCKER HUB" },
+      { title: "Reset Administrator Password | TECHFIX UNLOCKER HUB" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -188,7 +188,7 @@ function AdminResetPasswordPage() {
             </svg>
           </span>
           <div>
-            <strong>TECHFIXUNLOCKER</strong>
+            <strong>TECHFIX UNLOCKER</strong>
             <span>HUB · Administrator Console</span>
           </div>
         </div>

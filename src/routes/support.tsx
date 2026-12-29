@@ -20,7 +20,7 @@ export const Route = createFileRoute("/support")({
   head: () =>
     head(
       "Support & FAQ",
-      "Get expert GSM service support from TECHFIXUNLOCKER HUB through WhatsApp or a support ticket.",
+      "Get expert GSM service support from TECHFIX UNLOCKER HUB through WhatsApp or a support ticket.",
     ),
   component: Support,
 });

@@ -10,7 +10,7 @@ import { PageError, PageNotFound } from "@/components/marketplace/other-features
 
 export const Route = createFileRoute("/_authenticated/reseller-api")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),
-  head: () => head("Reseller API", "Manage reseller API access for TECHFIXUNLOCKER HUB."),
+  head: () => head("Reseller API", "Manage reseller API access for TECHFIX UNLOCKER HUB."),
   component: ResellerApi,
   errorComponent: PageError,
   notFoundComponent: PageNotFound,
@@ -25,7 +25,7 @@ function ResellerApi() {
       <div className="account-title">
         <div>
           <h1>Reseller API</h1>
-          <p>Connect your own store or automation to TECHFIXUNLOCKER HUB.</p>
+          <p>Connect your own store or automation to TECHFIX UNLOCKER HUB.</p>
         </div>
         <Code2 className="text-primary" />
       </div>
@@ -68,7 +68,7 @@ function ResellerApi() {
           <Button asChild className="gold-button">
             <a
               href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
-                "Hello, I want to request reseller API access for TECHFIXUNLOCKER HUB.",
+                "Hello, I want to request reseller API access for TECHFIX UNLOCKER HUB.",
               )}`}
               target="_blank"
               rel="noreferrer"

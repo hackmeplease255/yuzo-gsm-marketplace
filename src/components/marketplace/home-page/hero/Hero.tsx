@@ -32,7 +32,7 @@ export function Hero({ services }: { services: Service[] }) {
               GSM server to order <span className="nx-grad">your services online</span>
             </h1>
             <p className="nx-hero-sub">
-              TECHFIXUNLOCKER HUB — Your trusted GSM service marketplace. Access professional
+              TECHFIX UNLOCKER HUB — Your trusted GSM service marketplace. Access professional
               unlocking services, credits, tool rentals, and more.
             </p>
             <div className="nx-hero-cta">

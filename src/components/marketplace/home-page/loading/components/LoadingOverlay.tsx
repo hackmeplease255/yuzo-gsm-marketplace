@@ -14,7 +14,7 @@ export function LoadingOverlay({ snapshot, leaving, onRetry }: LoadingOverlayPro
       role="status"
       aria-live="polite"
       aria-atomic="false"
-      aria-label="Loading TECHFIXUNLOCKER HUB"
+      aria-label="Loading TECHFIX UNLOCKER HUB"
     >
       <div className="tf-loading__backdrop" aria-hidden="true" />
 

@@ -500,7 +500,7 @@ export const toolProfiles: Record<string, ToolProfile> = {
       "Dial *#06# on the device to find its IMEI.",
       "Check the exact model, carrier and eligibility before ordering.",
       "Use this service only for devices you own or are authorized to service.",
-      "Order progress and updates appear in your TECHFIXUNLOCKER HUB account.",
+      "Order progress and updates appear in your TECHFIX UNLOCKER HUB account.",
       "Our support team contacts you if more details are needed.",
     ],
     brands: ["Multi-brand IMEI / SN service (eligibility checked)"],

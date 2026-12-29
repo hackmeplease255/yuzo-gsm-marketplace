@@ -1,4 +1,4 @@
-# docs/ — TECHFIXUNLOCKER HUB Developer Handbook
+# docs/ — TECHFIX UNLOCKER HUB Developer Handbook
 
 Organized documentation. Start with `../AI_CONTEXT.md`, then open the file
 that matches your task.

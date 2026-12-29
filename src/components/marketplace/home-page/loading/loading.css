@@ -1,4 +1,4 @@
-/* TECHFIXUNLOCKER HUB — translucent glass loading layer.
+/* TECHFIX UNLOCKER HUB — translucent glass loading layer.
    All selectors are namespaced with .tf-loading* so this file stays isolated. */
 
 /* Lock the page and keep its scrollbar gutter from shifting the layout while
@@ -105,69 +105,58 @@ html:has(.tf-loading) body {
   pointer-events: none;
 }
 
-.tf-loading__brand .techfix-logo {
+.tf-loading__brand .techfix-logo.tfx-logo {
   gap: 14px;
 }
 
-.tf-loading__brand .techfix-mark {
-  width: 62px;
-  height: 62px;
-  padding: 11px;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 25% 18%, oklch(1 0 0 / 0.34), transparent 46%),
-    linear-gradient(152deg, oklch(0.63 0.2 256), oklch(0.45 0.2 265));
-  border: 1px solid rgb(255 255 255 / 0.32);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.45) inset,
-    0 14px 28px oklch(0.25 0.1 262 / 0.26);
+.tf-loading__brand .tfx-logo__mark {
+  width: 68px;
+  height: 68px;
+  border-radius: 19px;
+  filter: drop-shadow(0 14px 28px rgb(22 60 130 / 0.28));
 }
 
-.tf-loading__brand .wordmark {
-  gap: 4px;
-}
-
-.tf-loading__brand .wordmark-top {
-  display: flex;
-  align-items: baseline;
+.tf-loading__brand .tfx-logo__wordmark {
   gap: 5px;
+}
+
+.tf-loading__brand .tfx-logo__row--top {
+  gap: 6px;
+}
+
+.tf-loading__brand .tfx-logo__row--bottom {
+  gap: 7px;
+}
+
+.tf-loading__brand .tfx-logo__tech {
   font-family: var(--font-display, "Plus Jakarta Sans", sans-serif);
   font-size: 31px;
   font-weight: 800;
-  font-style: normal;
-  letter-spacing: -0.8px;
+  letter-spacing: -0.9px;
   line-height: 1;
   color: var(--tf-ink);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.55);
 }
 
-.tf-loading__brand .wordmark-top > .wordmark-tech {
-  color: var(--tf-ink);
-  -webkit-text-fill-color: var(--tf-ink);
+.tf-loading__brand .tfx-logo__pill--unlocker {
+  padding: 4px 13px 5px;
+  font-size: 26px;
+  letter-spacing: -0.5px;
 }
 
-.tf-loading__brand .wordmark-top > .wordmark-unlock {
-  background: linear-gradient(180deg, #d79a1b, #9c6307);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.38));
+.tf-loading__brand .tfx-logo__pill--hub {
+  padding: 4px 11px 5px;
+  font-size: 14px;
+  letter-spacing: 0.1px;
 }
 
-.tf-loading__brand .wordmark-bottom {
-  margin-top: 0;
-  padding-left: 15px;
+.tf-loading__brand .tfx-logo__tagline {
   font-family: var(--font-sans, "Inter", sans-serif);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 3.8px;
+  font-weight: 650;
+  letter-spacing: 0.35px;
   line-height: 1;
   color: var(--tf-ink-soft);
-}
-
-.tf-loading__brand .wordmark-bottom::before {
-  width: 10px;
-  background: linear-gradient(90deg, transparent, #b87912);
 }
 
 /* ---------- Heading + status ---------- */
@@ -397,13 +386,12 @@ html:has(.tf-loading) body {
   box-shadow: 0 0 0 2.5px rgb(15 36 68 / 0.85);
 }
 
-.dark .tf-loading__brand .wordmark-top > .wordmark-tech,
-.dark .tf-loading__brand .wordmark-top {
+.dark .tf-loading__brand .tfx-logo__tech {
   color: var(--tf-ink);
-  -webkit-text-fill-color: var(--tf-ink);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.12);
 }
 
-.dark .tf-loading__brand .wordmark-bottom {
+.dark .tf-loading__brand .tfx-logo__tagline {
   color: var(--tf-ink-soft);
 }
 
@@ -437,25 +425,47 @@ html:has(.tf-loading) body {
     padding: 8px 12px;
   }
 
-  .tf-loading__brand .techfix-logo {
-    gap: 11px;
+  .tf-loading__brand .techfix-logo.tfx-logo {
+    gap: 10px;
   }
 
-  .tf-loading__brand .techfix-mark {
+  .tf-loading__brand .tfx-logo__mark {
     width: 52px;
     height: 52px;
-    padding: 9px;
     border-radius: 15px;
   }
 
-  .tf-loading__brand .wordmark-top {
-    font-size: 25px;
+  .tf-loading__brand .tfx-logo__wordmark {
+    gap: 4px;
   }
 
-  .tf-loading__brand .wordmark-bottom {
-    padding-left: 11px;
-    font-size: 8px;
-    letter-spacing: 3.2px;
+  .tf-loading__brand .tfx-logo__row--top {
+    gap: 4px;
+  }
+
+  .tf-loading__brand .tfx-logo__row--bottom {
+    gap: 5px;
+  }
+
+  .tf-loading__brand .tfx-logo__tech {
+    font-size: 23px;
+    letter-spacing: -0.65px;
+  }
+
+  .tf-loading__brand .tfx-logo__pill--unlocker {
+    padding: 3px 10px 4px;
+    font-size: 19.5px;
+    letter-spacing: -0.4px;
+  }
+
+  .tf-loading__brand .tfx-logo__pill--hub {
+    padding: 3px 8px 3.5px;
+    font-size: 11px;
+  }
+
+  .tf-loading__brand .tfx-logo__tagline {
+    font-size: 7.8px;
+    letter-spacing: 0.1px;
   }
 
   .tf-loading__title {
@@ -470,6 +480,39 @@ html:has(.tf-loading) body {
     max-width: min(320px, 88vw);
     padding: 9px 15px;
     font-size: 12.5px;
+  }
+}
+
+@media (max-width: 380px) {
+  .tf-loading__brand .techfix-logo.tfx-logo {
+    gap: 8px;
+  }
+
+  .tf-loading__brand .tfx-logo__mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+
+  .tf-loading__brand .tfx-logo__tech {
+    font-size: 19px;
+    letter-spacing: -0.55px;
+  }
+
+  .tf-loading__brand .tfx-logo__pill--unlocker {
+    padding: 2.5px 8px 3px;
+    font-size: 16.5px;
+    letter-spacing: -0.35px;
+  }
+
+  .tf-loading__brand .tfx-logo__pill--hub {
+    padding: 2.5px 7px 3px;
+    font-size: 9.5px;
+  }
+
+  .tf-loading__brand .tfx-logo__tagline {
+    font-size: 6.8px;
+    letter-spacing: 0;
   }
 }
 

@@ -5,7 +5,7 @@ export const Route = createFileRoute("/forgot-password")({
   head: () =>
     head(
       "Forgot password",
-      "Request a secure password recovery link for your TECHFIXUNLOCKER HUB account.",
+      "Request a secure password recovery link for your TECHFIX UNLOCKER HUB account.",
     ),
   component: () => <AuthForm mode="forgot" />,
 });

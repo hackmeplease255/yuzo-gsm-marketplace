@@ -2,7 +2,7 @@
  * Central market configuration for the storefront.
  *
  * Only markets that the platform actually serves are listed here, together with
- * the payment routes TECHFIXUNLOCKER HUB supports in each one. Prices are stored
+ * the payment routes TECHFIX UNLOCKER HUB supports in each one. Prices are stored
  * in TZS in the database; `rate` converts a TZS amount into the local currency
  * for display only (the order itself is always charged in TZS).
  *

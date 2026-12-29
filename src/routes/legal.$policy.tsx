@@ -7,7 +7,7 @@ const policies: Record<
   terms: {
     title: "Terms of Service",
     intro:
-      "These draft terms apply to TECHFIXUNLOCKER HUB GSM services and are subject to review before commercial launch.",
+      "These draft terms apply to TECHFIX UNLOCKER HUB GSM services and are subject to review before commercial launch.",
     sections: [
       {
         title: "Authorized use",
@@ -30,7 +30,7 @@ const policies: Record<
   privacy: {
     title: "Privacy Policy",
     intro:
-      "This draft privacy notice describes the account information used by TECHFIXUNLOCKER HUB and requires owner review before launch.",
+      "This draft privacy notice describes the account information used by TECHFIX UNLOCKER HUB and requires owner review before launch.",
     sections: [
       {
         title: "Information we use",
@@ -53,7 +53,7 @@ const policies: Record<
   refund: {
     title: "Refund Policy",
     intro:
-      "This draft policy covers refunds to your TECHFIXUNLOCKER HUB wallet. The owner must approve it before commercial launch.",
+      "This draft policy covers refunds to your TECHFIX UNLOCKER HUB wallet. The owner must approve it before commercial launch.",
     sections: [
       {
         title: "Rejected orders",
@@ -103,7 +103,7 @@ export const Route = createFileRoute("/legal/$policy")({
   head: ({ params }) =>
     head(
       policies[params.policy]?.title ?? "Legal information",
-      `Read ${policies[params.policy]?.title ?? "legal information"} for TECHFIXUNLOCKER HUB GSM services.`,
+      `Read ${policies[params.policy]?.title ?? "legal information"} for TECHFIX UNLOCKER HUB GSM services.`,
     ),
   component: Legal,
 });
@@ -114,7 +114,7 @@ function Legal() {
   return (
     <div className="container">
       <article className="legal-copy">
-        <p className="section-eyebrow">TECHFIXUNLOCKER HUB</p>
+        <p className="section-eyebrow">TECHFIX UNLOCKER HUB</p>
         <h1>{p.title}</h1>
         <div className="notice">
           Draft for owner review before accepting real customer payments.

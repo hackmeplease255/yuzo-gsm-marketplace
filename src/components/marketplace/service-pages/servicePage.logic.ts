@@ -58,13 +58,13 @@ function fallbackProfile(service: Service): ToolProfile {
       : "No device IMEI is required for this service.",
     "Check the exact model and eligibility before ordering.",
     "Use this service only for devices you own or are authorized to service.",
-    "Order updates appear in your TECHFIXUNLOCKER HUB account.",
+    "Order updates appear in your TECHFIX UNLOCKER HUB account.",
   ];
   return {
     key: service.brand,
     name: service.brand,
     summary: `${service.description} Delivery: ${service.delivery_time}.`,
-    overview: `${service.brand} service listed on TECHFIXUNLOCKER HUB. ${service.description} Compatibility depends on the device model and the details reviewed by our team before fulfilment.`,
+    overview: `${service.brand} service listed on TECHFIX UNLOCKER HUB. ${service.description} Compatibility depends on the device model and the details reviewed by our team before fulfilment.`,
     features: follows,
     brands: [service.brand],
     resources: [],
@@ -356,7 +356,7 @@ export function productHighlights(service: Service): ServiceHighlight[] {
         : "Device model and order details",
     },
     { label: "Delivery", value: service.delivery_time },
-    { label: "Reviewed by", value: "TECHFIXUNLOCKER HUB team" },
+    { label: "Reviewed by", value: "TECHFIX UNLOCKER HUB team" },
     { label: "If rejected", value: "Refunded to your wallet" },
   ];
 }

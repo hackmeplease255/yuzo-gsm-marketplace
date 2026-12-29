@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/profile")({
   head: () =>
     head(
       "My profile",
-      "Manage your TECHFIXUNLOCKER HUB profile, preferences and account security.",
+      "Manage your TECHFIX UNLOCKER HUB profile, preferences and account security.",
     ),
   component: Profile,
   errorComponent: PageError,

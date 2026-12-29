@@ -368,7 +368,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
                     </button>
 
                     <p className={cx("payNote")}>
-                      Sign in with your TECHFIXUNLOCKER HUB account to place this order. No account
+                      Sign in with your TECHFIX UNLOCKER HUB account to place this order. No account
                       yet?{" "}
                       <button
                         type="button"

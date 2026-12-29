@@ -12,7 +12,7 @@ import { PageError, PageNotFound } from "@/components/marketplace/other-features
 
 export const Route = createFileRoute("/_authenticated/invoices")({
   loader: ({ context }) => context.queryClient.ensureQueryData(accountQuery),
-  head: () => head("My invoices", "View and print invoices for your TECHFIXUNLOCKER HUB orders."),
+  head: () => head("My invoices", "View and print invoices for your TECHFIX UNLOCKER HUB orders."),
   component: Invoices,
   errorComponent: PageError,
   notFoundComponent: PageNotFound,
@@ -147,7 +147,7 @@ function Invoices() {
                   <strong>{money(selected.amount)}</strong>
                 </div>
                 <p className="invoice-muted">
-                  Payment settled from your TECHFIXUNLOCKER HUB wallet in TZS. Keep this invoice for
+                  Payment settled from your TECHFIX UNLOCKER HUB wallet in TZS. Keep this invoice for
                   your records.
                 </p>
               </div>

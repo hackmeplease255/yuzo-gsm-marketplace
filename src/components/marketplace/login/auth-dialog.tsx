@@ -22,7 +22,7 @@ export function AuthDialog({
           {mode === "register" ? "Create your account" : "Customer login"}
         </DialogTitle>
         <DialogDescription className="screen-reader-only">
-          Access your TECHFIXUNLOCKER HUB wallet, orders and GSM services.
+          Access your TECHFIX UNLOCKER HUB wallet, orders and GSM services.
         </DialogDescription>
         {mode && (
           <AuthForm

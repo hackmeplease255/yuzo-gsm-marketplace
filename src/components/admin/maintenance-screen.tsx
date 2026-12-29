@@ -28,7 +28,7 @@ export function MaintenanceScreen({ state }: { state: MaintenanceState }) {
             <path d="M6 20h33l-5 23H11z" fill="currentColor" />
             <path d="m27 23-9 11h7l-4 8 14-14h-8z" fill="#0b1730" />
           </svg>
-          TECHFIXUNLOCKER <b>HUB</b>
+          TECHFIX UNLOCKER <b>HUB</b>
         </p>
         <section className="maint-card" aria-labelledby="maintenance-title">
           <span className="maint-badge">
@@ -60,7 +60,7 @@ export function MaintenanceScreen({ state }: { state: MaintenanceState }) {
             </a>
           </div>
           <div className="maint-foot">
-            <span>TECHFIXUNLOCKER HUB</span>
+            <span>TECHFIX UNLOCKER HUB</span>
             <a href="/admin/login">Administrator sign in</a>
           </div>
         </section>
