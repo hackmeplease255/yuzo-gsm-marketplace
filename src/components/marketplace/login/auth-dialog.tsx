@@ -1,6 +1,11 @@
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { AuthForm } from "./auth-form";
+import { useEffect, useState } from "react";
+import { AuthExperience } from "./auth-experience";
 
+/**
+ * Modal host used by the header and service pages. The content stays mounted
+ * while Radix plays the closing animation, so the last requested mode is kept
+ * around until the dialog is fully closed.
+ */
 export function AuthDialog({
   mode,
   onModeChange,
@@ -10,30 +15,20 @@ export function AuthDialog({
   onModeChange: (mode: "login" | "register") => void;
   onClose: () => void;
 }) {
+  const [renderedMode, setRenderedMode] = useState<"login" | "register">(mode ?? "login");
+
+  useEffect(() => {
+    if (mode) setRenderedMode(mode);
+  }, [mode]);
+
   return (
-    <Dialog
+    <AuthExperience
+      mode={renderedMode}
+      presentation="modal"
       open={mode !== null}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <DialogContent className="auth-dialog">
-        <DialogTitle className="screen-reader-only">
-          {mode === "register" ? "Create your account" : "Customer login"}
-        </DialogTitle>
-        <DialogDescription className="screen-reader-only">
-          Access your TECHFIX UNLOCKER HUB wallet, orders and GSM services.
-        </DialogDescription>
-        {mode && (
-          <AuthForm
-            mode={mode}
-            presentation="modal"
-            onModeChange={onModeChange}
-            onClose={onClose}
-            onSuccess={onClose}
-          />
-        )}
-      </DialogContent>
-    </Dialog>
+      onModeChange={onModeChange}
+      onSuccess={onClose}
+      onClose={onClose}
+    />
   );
 }

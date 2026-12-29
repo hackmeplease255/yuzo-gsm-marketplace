@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AuthForm } from "@/components/marketplace/login/auth-form";
+import { AuthExperience } from "@/components/marketplace/login/auth-experience";
 import { head } from "@/lib/marketplace";
 export const Route = createFileRoute("/register")({
   head: () =>
@@ -7,5 +7,5 @@ export const Route = createFileRoute("/register")({
       "Create an account",
       "Join TECHFIX UNLOCKER HUB for professional GSM licenses, tools and unlocking services.",
     ),
-  component: () => <AuthForm mode="register" />,
+  component: () => <AuthExperience mode="register" presentation="page" />,
 });

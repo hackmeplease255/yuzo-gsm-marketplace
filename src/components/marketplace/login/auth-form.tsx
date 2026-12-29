@@ -17,6 +17,7 @@ import { useSession } from "./session";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/marketplace/other-features/logo";
 import { MfaChallenge } from "./mfa-challenge";
+import { AuthExperience } from "./auth-experience";
 
 type AuthMode = "login" | "register" | "forgot" | "reset";
 
@@ -116,7 +117,29 @@ function friendlyAuthError(caught: unknown, fallback = "Something went wrong. Pl
     : fallback;
 }
 
-export function AuthForm({
+/**
+ * Public entry point kept for existing route and component imports. The
+ * redesigned login and registration flows live in AuthExperience; the legacy
+ * layout remains for the forgot-password and reset-password screens, which
+ * still depend on its recovery-link validation.
+ */
+export function AuthForm(props: AuthFormProps) {
+  if (props.mode === "login" || props.mode === "register") {
+    return (
+      <AuthExperience
+        mode={props.mode}
+        presentation={props.presentation ?? "page"}
+        open
+        onModeChange={props.onModeChange}
+        onSuccess={props.onSuccess}
+        onClose={props.onClose}
+      />
+    );
+  }
+  return <PasswordRecoveryForm {...props} />;
+}
+
+function PasswordRecoveryForm({
   mode,
   presentation = "page",
   onModeChange,
