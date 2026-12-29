@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { SessionProvider } from "@/components/marketplace/login/session";
 import { MarketProvider } from "@/components/marketplace/other-features/market-provider";
+import { QuickOrderProvider } from "@/components/marketplace/home-page/quick-order";
 import { Header, MobileTabBar } from "@/components/marketplace/home-page/header";
 import { Footer } from "@/components/marketplace/home-page/footer";
 import { Preloader } from "@/components/marketplace/other-features/preloader";
@@ -199,12 +200,14 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SessionProvider>
         <MarketProvider>
-          <Preloader />
-          <Header />
-          <Outlet />
-          <Footer />
-          <MobileTabBar />
-          <Toaster richColors position="bottom-left" />
+          <QuickOrderProvider>
+            <Preloader />
+            <Header />
+            <Outlet />
+            <Footer />
+            <MobileTabBar />
+            <Toaster richColors position="bottom-left" />
+          </QuickOrderProvider>
         </MarketProvider>
       </SessionProvider>
     </QueryClientProvider>

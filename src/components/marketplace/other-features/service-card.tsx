@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { BadgeCheck } from "lucide-react";
@@ -5,6 +6,7 @@ import { money, categoryLabel, isFreshService, isVerifiedService, type Service }
 import { formatMarketPrice, type Market } from "@/lib/markets";
 import { ProductArt } from "./product-art";
 import { DeliveryTag } from "./delivery-tag";
+import { shouldOpenQuickOrder, useQuickOrder } from "@/components/marketplace/home-page/quick-order";
 
 type ServiceCardProps = {
   service: Service;
@@ -33,6 +35,12 @@ export function ServiceCard({
   const showNew = isFreshService(service);
   const price = market ? formatMarketPrice(service.price, market) : money(service.price, currency);
   const categoryName = categoryLabel(service.category);
+  const { openQuickOrder } = useQuickOrder();
+  const handleCardClick = (event: MouseEvent<HTMLElement>) => {
+    if (!shouldOpenQuickOrder(event)) return;
+    event.preventDefault();
+    openQuickOrder(service);
+  };
 
   if (variant === "compact") {
     return (
@@ -40,6 +48,7 @@ export function ServiceCard({
         to="/services/$slug"
         params={{ slug: service.slug }}
         className={`pick-row service-compact${service.available ? "" : " is-unavailable"}`}
+        onClick={handleCardClick}
         aria-label={`${service.name}${service.available ? "" : " (unavailable)"}`}
       >
         <ProductArt brand={service.brand} small />
@@ -65,6 +74,7 @@ export function ServiceCard({
 
   return (
     <motion.article
+      onClick={handleCardClick}
       className={`service-card${service.available ? "" : " is-unavailable"}`}
       initial={reduced ? false : { opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -80,6 +90,7 @@ export function ServiceCard({
         to="/services/$slug"
         params={{ slug: service.slug }}
         className="art-link"
+        onClick={handleCardClick}
         aria-label={`${service.name}${service.available ? "" : " (unavailable)"}`}
       >
         <div className="service-media">
@@ -93,7 +104,12 @@ export function ServiceCard({
       </Link>
       <div className="service-body">
         <p className="service-category">{categoryName}</p>
-        <Link to="/services/$slug" params={{ slug: service.slug }} className="service-title-link">
+        <Link
+          to="/services/$slug"
+          params={{ slug: service.slug }}
+          className="service-title-link"
+          onClick={handleCardClick}
+        >
           <h3>
             <span>{service.name}</span>
             {verified && <BadgeCheck className="verified-mark" aria-label="Verified service" />}

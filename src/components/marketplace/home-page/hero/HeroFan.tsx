@@ -1,5 +1,6 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
+import { shouldOpenQuickOrder, useQuickOrder } from "@/components/marketplace/home-page/quick-order";
 import { categoryLabel, isVerifiedService, type Service } from "@/lib/marketplace";
 import { formatMarketPrice, type Market } from "@/lib/markets";
 import { useMarket } from "@/components/marketplace/other-features/market-provider";
@@ -143,6 +144,12 @@ function FanCard({ service, slot, market }: { service: Service; slot: number; ma
   const { num, cur } = splitPrice(service.price, market);
   const art = brandImageSrc(service.brand);
   const [artFailed, setArtFailed] = useState(false);
+  const { openQuickOrder } = useQuickOrder();
+  const handleCardClick = (event: MouseEvent<HTMLElement>) => {
+    if (!shouldOpenQuickOrder(event)) return;
+    event.preventDefault();
+    openQuickOrder(service);
+  };
   useEffect(() => setArtFailed(false), [art]);
 
   return (
@@ -152,6 +159,7 @@ function FanCard({ service, slot, market }: { service: Service; slot: number; ma
           to="/services/$slug"
           params={{ slug: service.slug }}
           className="nx-card nx-fan-card"
+          onClick={handleCardClick}
           aria-label={service.name}
           data-speed={bars}
           tabIndex={slot === 0 ? 0 : -1}

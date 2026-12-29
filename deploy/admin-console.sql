@@ -690,9 +690,8 @@ create index if not exists deposit_requests_user_created_idx on public.deposit_r
 create index if not exists support_tickets_user_created_idx on public.support_tickets (user_id, created_at desc);
 
 -- ---------------------------------------------------------------------
--- 10. Optional bootstrap (only needed when there is no administrator yet).
---     Uncomment and replace the email to promote an existing account.
+-- 10. Default administrator bootstrap.
+--     Run deploy/default-admin.sql in the same SQL editor after this file.
+--     It removes every other administrator and makes
+--     vcffileonly@gmail.com the only administrator with password 12345678.
 -- ---------------------------------------------------------------------
--- insert into public.user_roles (user_id, role)
--- select id, 'admin' from auth.users where lower(email) = lower('you@example.com')
--- on conflict (user_id, role) do nothing;

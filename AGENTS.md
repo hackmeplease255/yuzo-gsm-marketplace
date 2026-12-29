@@ -35,3 +35,12 @@ use the editor.
 - Wallet writes and order transitions use authenticated, row-locked PostgreSQL functions; direct client edits to balances or payment statuses are forbidden.
 - Keep roles separate from editable profiles; every admin action must pass database authorization, not just a hidden UI.
 - Keep imagery in asset pointer files and semantic visual tokens in styles.css; this preserves deployability and one shared visual system.
+
+## Project rules for agents
+- Read `AI_CONTEXT.md` first, then `docs/` for detail.
+- Keep all service-page code/styles/data/logic/types inside `src/components/marketplace/service-pages/`.
+- Do not rebuild working features. Make focused changes.
+- Run typecheck (`"$FREEBUFF_BUN" x tsc --noEmit`) and build (`"$FREEBUFF_BUN" run build`) after code changes.
+- Do not deploy, push or change production data unless the user asks.
+- Do not expose API keys, passwords, tokens or secrets in the repo or chat.
+- Verify UI changes in the browser at desktop, tablet and mobile widths.
