@@ -1,6 +1,4 @@
-import { type CSSProperties, useState } from "react";
-import { Pause, Play } from "lucide-react";
-import { cn } from "@/lib/utils";
+import type { CSSProperties } from "react";
 
 // Logo crops match the reference dock: each logo is placed inside a 42px bead.
 const tools = [
@@ -16,32 +14,19 @@ const dockItems = [...tools, ...tools];
 const DOCK_PERIOD = 64.88;
 
 export function ToolDock() {
-  const [paused, setPaused] = useState(false);
-  const ToggleIcon = paused ? Play : Pause;
-
   return (
     <section className="tool-dock" aria-labelledby="toolDockTitle">
       <div className="footer-wrap tool-dock-inner">
         <div className="grid gap-[3px]">
-          <div className="flex items-center gap-2">
-            <strong id="toolDockTitle" className="text-[15px]">
-              Your GSM tools
-            </strong>
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? "Play tools carousel" : "Pause tools carousel"}
-              className="tool-dock-toggle grid size-5 place-items-center rounded-full bg-footer-foreground/10 text-footer-muted transition-colors hover:bg-footer-foreground/20 hover:text-footer-foreground"
-            >
-              <ToggleIcon className="size-2.5" fill="currentColor" />
-            </button>
-          </div>
+          <strong id="toolDockTitle" className="text-[15px]">
+            Your GSM tools
+          </strong>
           <span className="text-xs leading-[1.35] text-footer-foreground/72">
             Licenses and activations available on TECHFIXUNLOCKER HUB.
           </span>
         </div>
 
-        <div className={cn("tool-dock-rail", paused && "is-paused")}>
+        <div className="tool-dock-rail">
           <div
             className="tool-dock-viewport"
             tabIndex={0}

@@ -128,9 +128,7 @@
 :global(.tool-dock-rail:hover .tool-dock-track),
 :global(.tool-dock-rail:hover .tool-dock-track *),
 :global(.tool-dock-viewport:focus .tool-dock-track),
-:global(.tool-dock-viewport:focus .tool-dock-track *),
-:global(.tool-dock-rail.is-paused .tool-dock-track),
-:global(.tool-dock-rail.is-paused .tool-dock-track *) {
+:global(.tool-dock-viewport:focus .tool-dock-track *) {
   animation-play-state: paused;
 }
 
@@ -452,8 +450,7 @@
     opacity: 1;
   }
   :global(.tool-dock-group[aria-hidden="true"]),
-:global(.tool-dock-lens),
-:global(.tool-dock-toggle) {
+:global(.tool-dock-lens) {
     display: none;
   }
   :global(.corner-fab),
