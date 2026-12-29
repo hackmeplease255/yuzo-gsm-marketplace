@@ -17,7 +17,9 @@ import { Route as DemoRouteImport } from './routes/demo'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as IcloudCheckerRouteImport } from './routes/icloud-checker'
 import { Route as ImeiRouteImport } from './routes/imei'
+import { Route as LicensesRouteImport } from './routes/licenses'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RentalRouteImport } from './routes/rental'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -77,9 +79,19 @@ const ImeiRoute = ImeiRouteImport.update({
   path: '/imei',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LicensesRoute = LicensesRouteImport.update({
+  id: '/licenses',
+  path: '/licenses',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RentalRoute = RentalRouteImport.update({
+  id: '/rental',
+  path: '/rental',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -188,7 +200,9 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/icloud-checker': typeof IcloudCheckerRoute
   '/imei': typeof ImeiRoute
+  '/licenses': typeof LicensesRoute
   '/register': typeof RegisterRoute
+  '/rental': typeof RentalRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -216,7 +230,9 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/icloud-checker': typeof IcloudCheckerRoute
   '/imei': typeof ImeiRoute
+  '/licenses': typeof LicensesRoute
   '/register': typeof RegisterRoute
+  '/rental': typeof RentalRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -247,7 +263,9 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/icloud-checker': typeof IcloudCheckerRoute
   '/imei': typeof ImeiRoute
+  '/licenses': typeof LicensesRoute
   '/register': typeof RegisterRoute
+  '/rental': typeof RentalRoute
   '/reset-password': typeof ResetPasswordRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -278,7 +296,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/icloud-checker'
     | '/imei'
+    | '/licenses'
     | '/register'
+    | '/rental'
     | '/reset-password'
     | '/services'
     | '/sitemap.xml'
@@ -306,7 +326,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/icloud-checker'
     | '/imei'
+    | '/licenses'
     | '/register'
+    | '/rental'
     | '/reset-password'
     | '/services'
     | '/sitemap.xml'
@@ -336,7 +358,9 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/icloud-checker'
     | '/imei'
+    | '/licenses'
     | '/register'
+    | '/rental'
     | '/reset-password'
     | '/services'
     | '/sitemap.xml'
@@ -367,7 +391,9 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   IcloudCheckerRoute: typeof IcloudCheckerRoute
   ImeiRoute: typeof ImeiRoute
+  LicensesRoute: typeof LicensesRoute
   RegisterRoute: typeof RegisterRoute
+  RentalRoute: typeof RentalRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -435,11 +461,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImeiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/licenses': {
+      id: '/licenses'
+      path: '/licenses'
+      fullPath: '/licenses'
+      preLoaderRoute: typeof LicensesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rental': {
+      id: '/rental'
+      path: '/rental'
+      fullPath: '/rental'
+      preLoaderRoute: typeof RentalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -628,7 +668,9 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   IcloudCheckerRoute: IcloudCheckerRoute,
   ImeiRoute: ImeiRoute,
+  LicensesRoute: LicensesRoute,
   RegisterRoute: RegisterRoute,
+  RentalRoute: RentalRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

@@ -136,27 +136,51 @@ export function Header() {
           <nav className="desktop-nav" aria-label="Services">
             {categories.map((category, index) => {
               const Icon = categoryIcon(index);
-              if (category.id === "imei") {
+              if ((category as any).id === "imei") {
                 return (
                   <Link
-                    key={category.id}
+                    key={(category as any).id}
                     to="/imei"
-                    className={`nav-category nav-category-${category.id}`}
+                    className={`nav-category nav-category-${(category as any).id}`}
                   >
                     <Icon />
-                    {category.name}
+                    {(category as any).name}
+                  </Link>
+                );
+              }
+              if ((category as any).id === "licenses") {
+                return (
+                  <Link
+                    key={(category as any).id}
+                    to="/licenses"
+                    className={`nav-category nav-category-${(category as any).id}`}
+                  >
+                    <Icon />
+                    {(category as any).name}
+                  </Link>
+                );
+              }
+              if ((category as any).id === "rental") {
+                return (
+                  <Link
+                    key={(category as any).id}
+                    to="/rental"
+                    className={`nav-category nav-category-${(category as any).id}`}
+                  >
+                    <Icon />
+                    {(category as any).name}
                   </Link>
                 );
               }
               return (
                 <Link
-                  key={category.id}
+                  key={(category as any).id}
                   to="/services"
-                  search={{ category: category.id }}
-                  className={`nav-category nav-category-${category.id}`}
+                  search={{ category: (category as any).id }}
+                  className={`nav-category nav-category-${(category as any).id}`}
                 >
                   <Icon />
-                  {category.name}
+                  {(category as any).name}
                 </Link>
               );
             })}
@@ -334,17 +358,47 @@ export function Header() {
                 <h4>SERVICES</h4>
                 {categories.map((category, index) => {
                   const Icon = categoryIcon(index);
-                  if (category.id === "imei") {
+                  if ((category as any).id === "imei") {
                     return (
                       <Link
                         to="/imei"
-                        key={category.id}
+                        key={(category as any).id}
                         onClick={() => setDrawer(false)}
                       >
                         <span className="drawer-service-icon">
                           <Icon />
                         </span>
-                        <span>{category.name}</span>
+                        <span>{(category as any).name}</span>
+                        <ArrowRight />
+                      </Link>
+                    );
+                  }
+                  if ((category as any).id === "licenses") {
+                    return (
+                      <Link
+                        to="/licenses"
+                        key={(category as any).id}
+                        onClick={() => setDrawer(false)}
+                      >
+                        <span className="drawer-service-icon">
+                          <Icon />
+                        </span>
+                        <span>{(category as any).name}</span>
+                        <ArrowRight />
+                      </Link>
+                    );
+                  }
+                  if ((category as any).id === "rental") {
+                    return (
+                      <Link
+                        to="/rental"
+                        key={(category as any).id}
+                        onClick={() => setDrawer(false)}
+                      >
+                        <span className="drawer-service-icon">
+                          <Icon />
+                        </span>
+                        <span>{(category as any).name}</span>
                         <ArrowRight />
                       </Link>
                     );
@@ -352,14 +406,14 @@ export function Header() {
                   return (
                     <Link
                       to="/services"
-                      search={{ category: category.id }}
-                      key={category.id}
+                      search={{ category: (category as any).id }}
+                      key={(category as any).id}
                       onClick={() => setDrawer(false)}
                     >
                       <span className="drawer-service-icon">
                         <Icon />
                       </span>
-                      <span>{category.name}</span>
+                      <span>{(category as any).name}</span>
                       <ArrowRight />
                     </Link>
                   );

@@ -29,7 +29,11 @@ export function Categories({ services }: { services: Service[] }) {
               <Link
                 {...(category.id === "imei"
                   ? { to: "/imei" as const }
-                  : { to: "/services" as const, search: { category: category.id } })}
+                  : category.id === "licenses"
+                    ? { to: "/licenses" as const }
+                    : category.id === "rental"
+                      ? { to: "/rental" as const }
+                      : { to: "/services" as const, search: { category: (category as any).id } })}
                 className="category-item"
               >
                 <div className="category-media" aria-hidden="true">

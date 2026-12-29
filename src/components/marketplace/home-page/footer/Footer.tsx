@@ -87,12 +87,24 @@ export function Footer() {
             name: category.name,
             Icon: categoryIcon(index),
           }
-        : {
-            to: "/services",
-            search: { category: category.id },
-            name: category.name,
-            Icon: categoryIcon(index),
-          },
+        : category.id === "licenses"
+          ? {
+              to: "/licenses",
+              name: category.name,
+              Icon: categoryIcon(index),
+            }
+          : category.id === "rental"
+            ? {
+                to: "/rental",
+                name: category.name,
+                Icon: categoryIcon(index),
+              }
+            : {
+                to: "/services",
+                search: { category: (category as any).id },
+                name: (category as any).name,
+                Icon: categoryIcon(index),
+              },
     ),
     { to: "/services", name: "GSM tools", Icon: Cpu },
     { to: "/support", name: "Pricing & support", Icon: Tag },
