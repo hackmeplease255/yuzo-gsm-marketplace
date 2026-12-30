@@ -6,7 +6,7 @@ import { RevealSection } from "../RevealSection";
 /** Closing support call-to-action below the latest services grid. */
 export function SupportCta() {
   return (
-    <RevealSection className="container pb-10">
+    <RevealSection className="container pb-4">
       <div className="notice flex flex-wrap items-center justify-between gap-4">
         <span className="flex items-center gap-3">
           <CheckCircle2 size={20} />

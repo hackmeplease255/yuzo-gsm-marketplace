@@ -1,5 +1,6 @@
 export { PageLoadingProvider, usePageLoading } from "./PageLoadingProvider";
 export { LoadingOverlay } from "./components/LoadingOverlay";
+export { BootLoadingLayer } from "./components/BootLoadingLayer";
 export { BrandLoaderLogo } from "./components/BrandLoaderLogo";
 export { SignalBars } from "./components/SignalBars";
 export { useNetworkMonitor } from "./hooks/use-network-monitor";

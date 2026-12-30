@@ -17,6 +17,7 @@ import {
   INITIAL_MAX_MS,
   INITIAL_MIN_VISIBLE_MS,
   INITIAL_REDUCED_VISIBLE_MS,
+  LOADING_HANDOFF_EVENT,
   MANUAL_MAX_MS,
   OVERLAY_EXIT_MS,
   REDUCED_EXIT_MS,
@@ -66,6 +67,10 @@ export function PageLoadingProvider({ children }: { children: ReactNode }) {
 
   const [phase, setPhase] = useState<OverlayPhase>("visible");
   const phaseRef = useRef<OverlayPhase>("visible");
+  // The server renders the lightweight BootLoadingLayer instead of this
+  // overlay. Render the provider's overlay only after mount so hydration
+  // markup matches and the boot layer can hand over without a duplicate.
+  const [overlayReady, setOverlayReady] = useState(false);
   const reasonsRef = useRef<Set<LoadingReason>>(new Set<LoadingReason>(["initial"]));
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const startedAtRef = useRef(startedAt);
@@ -137,6 +142,12 @@ export function PageLoadingProvider({ children }: { children: ReactNode }) {
   // Start tracking network evidence as soon as the provider mounts.
   const active = phase !== "hidden";
   const { snapshot, retry } = useNetworkMonitor({ active, startedAt });
+
+  // Take over from the server-rendered boot layer once React is running.
+  useEffect(() => {
+    setOverlayReady(true);
+    window.dispatchEvent(new Event(LOADING_HANDOFF_EVENT));
+  }, []);
 
   // Lock page scrolling while the overlay is mounted (including exit fade).
   const scrollLocked = phase !== "hidden";
@@ -316,7 +327,7 @@ export function PageLoadingProvider({ children }: { children: ReactNode }) {
   return (
     <PageLoadingContext.Provider value={contextValue}>
       {children}
-      {phase !== "hidden" && (
+      {phase !== "hidden" && overlayReady && (
         <LoadingOverlay snapshot={snapshot} leaving={phase === "leaving"} onRetry={retry} />
       )}
     </PageLoadingContext.Provider>

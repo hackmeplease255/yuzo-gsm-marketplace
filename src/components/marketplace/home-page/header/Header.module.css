@@ -1555,9 +1555,6 @@
     width: 33px !important;
     height: 33px !important;
   }
-  :global(.nav-theme) {
-    display: none !important;
-  }
 }
 @media (max-width: 339px) {
   :global(.nav-inner .wordmark) {
@@ -1885,11 +1882,7 @@
     display: none !important;
   }
 }
-@media (min-width: 360px) and (max-width: 700px) {
-  :global(.navbar .nav-theme) {
-    display: none !important;
-  }
-}
+
 @media (min-width: 1024px) and (max-width: 1120px) {
   :global(.navbar .nav-language) {
     display: none;

@@ -12,11 +12,12 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import loadingCss from "../components/marketplace/home-page/loading/loading.css?url";
 import { SessionProvider } from "@/components/marketplace/login/session";
 import { MarketProvider } from "@/components/marketplace/other-features/market-provider";
 import { QuickOrderProvider } from "@/components/marketplace/home-page/quick-order";
-import { PageLoadingProvider } from "@/components/marketplace/home-page/loading";
-import { Header, MobileTabBar } from "@/components/marketplace/home-page/header";
+import { BootLoadingLayer, PageLoadingProvider } from "@/components/marketplace/home-page/loading";
+import { Header } from "@/components/marketplace/home-page/header";
 import { Footer } from "@/components/marketplace/home-page/footer";
 import { MaintenanceScreen } from "@/components/admin/maintenance-screen";
 import { Toaster } from "@/components/ui/sonner";
@@ -115,6 +116,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      {
+        rel: "stylesheet",
+        href: loadingCss,
+      },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       {
         rel: "stylesheet",
@@ -197,6 +202,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* First DOM node in the body: the branded loader paints before the page. */}
+      <BootLoadingLayer />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <SessionProvider>
         <MarketProvider>
@@ -205,7 +212,6 @@ function RootComponent() {
               <Header />
               <Outlet />
               <Footer />
-              <MobileTabBar />
               <Toaster richColors position="bottom-left" />
             </PageLoadingProvider>
           </QuickOrderProvider>

@@ -3,7 +3,7 @@ import { BrandLoaderLogo } from "./BrandLoaderLogo";
 import { SignalBars } from "./SignalBars";
 
 /** Translucent glass loading layer; only the backdrop is translucent, content stays opaque. */
-export function LoadingOverlay({ snapshot, leaving, onRetry }: LoadingOverlayProps) {
+export function LoadingOverlay({ snapshot, leaving, onRetry, boot }: LoadingOverlayProps) {
   const warning = snapshot.quality === "offline" || snapshot.quality === "poor";
 
   return (
@@ -11,6 +11,7 @@ export function LoadingOverlay({ snapshot, leaving, onRetry }: LoadingOverlayPro
       className={`tf-loading${leaving ? " is-leaving" : ""}`}
       data-quality={snapshot.quality}
       data-signal={snapshot.signal}
+      data-tf-boot={boot ? "true" : undefined}
       role="status"
       aria-live="polite"
       aria-atomic="false"

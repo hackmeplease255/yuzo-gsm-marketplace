@@ -56,3 +56,9 @@ export const MONITOR_TICK_MS = 500;
 
 /** Exit transition disabled when the user prefers reduced motion. */
 export const REDUCED_EXIT_MS = 40;
+
+/** Event the loaded React provider dispatches when it takes over the boot layer. */
+export const LOADING_HANDOFF_EVENT = "tfx:loading-handoff";
+
+/** Failsafe so the server-rendered boot layer never stays in the DOM forever. */
+export const BOOT_FALLBACK_MS = 15_000;

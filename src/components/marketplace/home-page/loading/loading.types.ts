@@ -70,4 +70,6 @@ export type LoadingOverlayProps = {
   snapshot: NetworkSnapshot;
   leaving: boolean;
   onRetry: () => void;
+  /** Marks the server-rendered boot layer that React hands over from. */
+  boot?: boolean;
 };

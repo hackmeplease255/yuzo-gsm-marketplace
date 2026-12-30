@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ChevronDown,
   Gift,
-  Globe,
   LogOut,
   Menu,
   MessageCircle,
@@ -41,13 +40,24 @@ export function Header() {
   const [drawer, setDrawer] = useState(false);
   const [account, setAccount] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register" | null>(null);
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    const saved = window.localStorage.getItem("tfx-theme");
+    if (saved === "dark") return true;
+    if (saved === "light") return false;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
   const [scrolled, setScrolled] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    try {
+      window.localStorage.setItem("tfx-theme", dark ? "dark" : "light");
+    } catch {
+      // Ignore storage failures; the toggle still works for this session.
+    }
   }, [dark]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 18);
@@ -485,10 +495,7 @@ export function Header() {
                 </Link>
               </div>
               <div className="drawer-preferences">
-                <span>
-                  <Globe />
-                  {market.currency}
-                </span>
+                <MarketSelector compact />
                 <LanguageSelect className="drawer-language" />
                 <Button
                   variant="outline"

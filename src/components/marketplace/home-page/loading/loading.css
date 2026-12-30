@@ -31,7 +31,7 @@ html:has(.tf-loading) body {
   position: fixed;
   inset: 0;
   width: 100vw;
-  z-index: 200;
+  z-index: 2147483000;
   display: grid;
   place-items: center;
   padding: 28px;

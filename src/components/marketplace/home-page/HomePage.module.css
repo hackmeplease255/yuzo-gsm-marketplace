@@ -2,15 +2,18 @@
    Selectors stay global so the existing class hooks in markup and motion code
    keep working; this module only controls where the section styles load. */
 
-
 .catalogue {
   background-image: radial-gradient(var(--border) 0.6px, transparent 0.6px);
   background-size: 18px 18px;
 }
+
 :global(.home-catalogue) {
   position: relative;
   isolation: isolate;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 55%, #f7faff 100%);
+  overflow-x: clip;
 }
+
 :global(.home-catalogue::before) {
   content: "";
   position: absolute;
@@ -19,19 +22,11 @@
   pointer-events: none;
   background-image: url("/circuit.svg");
   background-size: 300px 300px;
-  opacity: 0.14;
+  opacity: 0.32;
   mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
 }
+
 :global(.home-catalogue > *) {
   position: relative;
   z-index: 1;
-}
-:global(.home-catalogue::before) { opacity: 0.3; }
-:global(.home-catalogue::before) { opacity: 0.42; }
-:global(.home-catalogue) {
-  background: linear-gradient(180deg, #f8fbff 0%, #eef5ff 55%, #f7faff 100%);
-  overflow-x: clip;
-}
-:global(.home-catalogue::before) {
-  opacity: 0.32;
 }

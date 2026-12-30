@@ -30,3 +30,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets and sensitive files
+.env
+.env.*
+!.env.example
+deploy/activate.sh
