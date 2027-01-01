@@ -302,6 +302,20 @@ html.dark body.customer-session .tfx-customer-header {
   opacity: 0.8;
 }
 
+/* Same capsule inside the public home navbar (dark blue bar). */
+.navbar .tfx-customer-account {
+  --tfx-bar: #0d4eb6;
+  width: 250px;
+}
+.navbar .tfx-customer-account .tfx-customer-name {
+  max-width: none;
+}
+@media (max-width: 1180px) {
+  .navbar .tfx-customer-account {
+    width: 225px;
+  }
+}
+
 /* Account dropdown (reference TopBar) */
 .tfx-account-connector {
   position: absolute;

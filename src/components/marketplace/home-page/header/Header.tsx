@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
   ChevronDown,
+  ChevronUp,
   Gift,
   LogOut,
   Menu,
@@ -29,7 +30,7 @@ import { useMarket } from "@/components/marketplace/other-features/market-provid
 import { MarketSelector } from "@/components/marketplace/other-features/country-selector";
 import { LanguageSelect } from "@/components/marketplace/other-features/language-select";
 import { categoryIcon } from "@/components/marketplace/home-page/category-icons";
-import { CustomerHeader } from "@/components/marketplace/customer-navigation";
+import { AccountDropdown, CustomerHeader } from "@/components/marketplace/customer-navigation";
 import { useTheme } from "@/components/marketplace/theme";
 import styles from "./Header.module.css";
 
@@ -60,6 +61,15 @@ export function Header() {
   const { dark, toggleTheme } = useTheme();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const showCustomerHeader = !!user && isCustomerPage(pathname);
+  const accountDisplayName =
+    data?.profile?.display_name || data?.profile?.username || "Customer";
+  const headerAccount = {
+    displayName: accountDisplayName,
+    initial: accountDisplayName.trim().charAt(0).toUpperCase() || "?",
+    avatarUrl: data?.profile?.avatar_url ?? null,
+    balance: Number(data?.wallet?.available ?? 0),
+    isAdmin: data?.isAdmin === true,
+  };
   const [scrolled, setScrolled] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -234,61 +244,45 @@ export function Header() {
               </Button>
             )}
             {user ? (
-              <div className="account-menu" ref={accountRef}>
-                <Button
-                  className="outline-dark nav-login"
-                  onClick={() => setAccount(!account)}
+              <div className="account-menu tfx-customer-account" ref={accountRef}>
+                <button
+                  type="button"
+                  className={`tfx-customer-account-trigger${account ? " is-open" : ""}`}
                   aria-expanded={account}
                   aria-haspopup="menu"
+                  aria-label="Account menu"
+                  onClick={() => setAccount(!account)}
                 >
-                  <UserRound />
-                  <span className="account-name">
-                    {data?.profile?.display_name ?? "My account"}
+                  <span className="tfx-customer-avatar" aria-hidden="true">
+                    {headerAccount.avatarUrl ? (
+                      <img src={headerAccount.avatarUrl} alt="" />
+                    ) : (
+                      <span>{headerAccount.initial}</span>
+                    )}
                   </span>
-                  <span className="nav-balance">{money(data?.wallet?.available ?? 0)}</span>
-                  <ChevronDown />
-                </Button>
+                  <span className="tfx-customer-name">{headerAccount.displayName}</span>
+                  <span className="tfx-customer-notch" aria-hidden="true">
+                    <span className="tfx-customer-notch-top" />
+                    <span className="tfx-customer-notch-bottom" />
+                    <span className="tfx-customer-notch-line" />
+                  </span>
+                  <span className="tfx-customer-wallet">
+                    <i className="tfx-customer-wallet-dot" aria-hidden="true" />
+                    <span>{money(headerAccount.balance)}</span>
+                    {account ? (
+                      <ChevronUp strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <ChevronDown strokeWidth={2} aria-hidden="true" />
+                    )}
+                  </span>
+                </button>
                 <AnimatePresence>
                   {account && (
-                    <motion.div
-                      className="account-dropdown"
-                      role="menu"
-                      initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -6, scale: 0.98 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {accountLinks.map(({ to, name, Icon }) => (
-                        <Link
-                          to={to}
-                          key={to}
-                          role="menuitem"
-                          className={to === "/wallet" ? "account-wallet" : ""}
-                          onClick={() => setAccount(false)}
-                        >
-                          <Icon />
-                          {name}
-                          {to === "/wallet" && <span>TZS</span>}
-                        </Link>
-                      ))}
-                      {data?.isAdmin && (
-                        <Link to="/admin" role="menuitem" onClick={() => setAccount(false)}>
-                          <ShieldCheck />
-                          Administration
-                        </Link>
-                      )}
-                      <Button
-                        variant="ghost"
-                        role="menuitem"
-                        onClick={() => {
-                          setAccount(false);
-                          void signOut();
-                        }}
-                      >
-                        <LogOut />
-                        Sign out
-                      </Button>
-                    </motion.div>
+                    <AccountDropdown
+                      account={headerAccount}
+                      onClose={() => setAccount(false)}
+                      onSignOut={() => void signOut()}
+                    />
                   )}
                 </AnimatePresence>
               </div>
