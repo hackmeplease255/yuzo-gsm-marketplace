@@ -1,36 +1,38 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import {
+  ArrowLeftRight,
+  Code2,
   Gift,
   LayoutDashboard,
   LogOut,
   ReceiptText,
-  ShieldCheck,
   ShoppingBag,
   UserRound,
   Wallet,
+  type LucideIcon,
 } from "lucide-react";
-import { money } from "@/lib/marketplace";
 import type { CustomerHeaderAccount, CustomerMenuItem } from "../types";
 
-const PRIMARY_ITEMS: CustomerMenuItem[] = [
+const MENU_ITEMS: CustomerMenuItem[] = [
   { to: "/dashboard", label: "Dashboard" },
   { to: "/profile", label: "My profile" },
-];
-
-const ACCOUNT_ITEMS: CustomerMenuItem[] = [
-  { to: "/invoices", label: "My invoices" },
   { to: "/orders", label: "My orders" },
+  { to: "/invoices", label: "My invoices" },
+  { to: "/transactions", label: "My transactions" },
+  { to: "/reseller-api", label: "Reseller API" },
   { to: "/referral", label: "Referral" },
 ];
 
-const ICONS = {
+const ICONS: Record<CustomerMenuItem["to"], LucideIcon> = {
   "/dashboard": LayoutDashboard,
   "/profile": UserRound,
-  "/invoices": ReceiptText,
   "/orders": ShoppingBag,
+  "/invoices": ReceiptText,
+  "/transactions": ArrowLeftRight,
+  "/reseller-api": Code2,
   "/referral": Gift,
-} as const;
+};
 
 export type AccountDropdownProps = {
   account: CustomerHeaderAccount;
@@ -38,7 +40,7 @@ export type AccountDropdownProps = {
   onSignOut: () => void;
 };
 
-/** White customer account menu, matching the UnlockRapide reference. */
+/** White customer account menu with navy Add balance card. */
 export function AccountDropdown({ account, onClose, onSignOut }: AccountDropdownProps) {
   const reduced = useReducedMotion();
   const navigate = useNavigate();
@@ -47,9 +49,7 @@ export function AccountDropdown({ account, onClose, onSignOut }: AccountDropdown
     const Icon = ICONS[item.to];
     return (
       <Link key={item.to} to={item.to} role="menuitem" onClick={onClose}>
-        <span className="tfx-account-item-icon" aria-hidden="true">
-          <Icon />
-        </span>
+        <Icon className="tfx-account-icon" aria-hidden="true" />
         <span>{item.label}</span>
       </Link>
     );
@@ -65,22 +65,13 @@ export function AccountDropdown({ account, onClose, onSignOut }: AccountDropdown
       exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="tfx-account-links">{PRIMARY_ITEMS.map(renderItem)}</div>
-      <div className="tfx-account-divider" aria-hidden="true" />
-      <div className="tfx-account-links tfx-account-links--rail">
-        {ACCOUNT_ITEMS.map(renderItem)}
-      </div>
-      <div className="tfx-account-divider" aria-hidden="true" />
+      {MENU_ITEMS.slice(0, 2).map(renderItem)}
       <Link to="/wallet" role="menuitem" className="tfx-account-topup" onClick={onClose}>
-        <span className="tfx-account-topup-icon" aria-hidden="true">
-          <Wallet />
-        </span>
-        <span className="tfx-account-topup-copy">
-          <strong>Add balance</strong>
-          <small>{account.balance < 10000 ? "Low balance" : "Top up your wallet"}</small>
-        </span>
+        <Wallet className="tfx-account-topup-icon" aria-hidden="true" />
+        <span className="tfx-account-topup-label">Add balance</span>
         <span className="tfx-account-topup-currency">TZS</span>
       </Link>
+      {MENU_ITEMS.slice(2).map(renderItem)}
       <div className="tfx-account-divider" aria-hidden="true" />
       <button
         type="button"
@@ -92,22 +83,9 @@ export function AccountDropdown({ account, onClose, onSignOut }: AccountDropdown
           void navigate({ to: "/" });
         }}
       >
-        <span className="tfx-account-item-icon" aria-hidden="true">
-          <LogOut />
-        </span>
-        <span>Logout</span>
+        <LogOut className="tfx-account-icon" aria-hidden="true" />
+        <span>Sign out</span>
       </button>
-      {account.isAdmin && (
-        <>
-          <div className="tfx-account-divider" aria-hidden="true" />
-          <Link to="/admin" role="menuitem" onClick={onClose}>
-            <span className="tfx-account-item-icon" aria-hidden="true">
-              <ShieldCheck />
-            </span>
-            <span>Administration</span>
-          </Link>
-        </>
-      )}
     </motion.div>
   );
 }

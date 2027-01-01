@@ -1,5 +1,12 @@
 export type CustomerMenuItem = {
-  to: "/dashboard" | "/profile" | "/invoices" | "/orders" | "/referral";
+  to:
+    | "/dashboard"
+    | "/profile"
+    | "/invoices"
+    | "/orders"
+    | "/transactions"
+    | "/reseller-api"
+    | "/referral";
   label: string;
 };
 
