@@ -8,17 +8,20 @@ import {
   LogOut,
   ReceiptText,
   ShoppingBag,
-  UserRound,
+  User,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
 import type { CustomerHeaderAccount, CustomerMenuItem } from "../types";
 
-const MENU_ITEMS: CustomerMenuItem[] = [
+const PRIMARY_ITEMS: CustomerMenuItem[] = [
   { to: "/dashboard", label: "Dashboard" },
   { to: "/profile", label: "My profile" },
-  { to: "/orders", label: "My orders" },
+];
+
+const ACCOUNT_ITEMS: CustomerMenuItem[] = [
   { to: "/invoices", label: "My invoices" },
+  { to: "/orders", label: "My orders" },
   { to: "/transactions", label: "My transactions" },
   { to: "/reseller-api", label: "Reseller API" },
   { to: "/referral", label: "Referral" },
@@ -26,13 +29,23 @@ const MENU_ITEMS: CustomerMenuItem[] = [
 
 const ICONS: Record<CustomerMenuItem["to"], LucideIcon> = {
   "/dashboard": LayoutDashboard,
-  "/profile": UserRound,
-  "/orders": ShoppingBag,
+  "/profile": User,
   "/invoices": ReceiptText,
+  "/orders": ShoppingBag,
   "/transactions": ArrowLeftRight,
   "/reseller-api": Code2,
   "/referral": Gift,
 };
+
+function Connector({ className }: { className: string }) {
+  return (
+    <span aria-hidden="true" className={`tfx-account-connector ${className}`}>
+      <span className="tfx-account-connector-dot" />
+      <span className="tfx-account-connector-line" />
+      <span className="tfx-account-connector-ring" />
+    </span>
+  );
+}
 
 export type AccountDropdownProps = {
   account: CustomerHeaderAccount;
@@ -40,7 +53,7 @@ export type AccountDropdownProps = {
   onSignOut: () => void;
 };
 
-/** White customer account menu with navy Add balance card. */
+/** Customer account menu, matching the reference TopBar implementation. */
 export function AccountDropdown({ account, onClose, onSignOut }: AccountDropdownProps) {
   const reduced = useReducedMotion();
   const navigate = useNavigate();
@@ -48,44 +61,62 @@ export function AccountDropdown({ account, onClose, onSignOut }: AccountDropdown
   function renderItem(item: CustomerMenuItem) {
     const Icon = ICONS[item.to];
     return (
-      <Link key={item.to} to={item.to} role="menuitem" onClick={onClose}>
-        <Icon className="tfx-account-icon" aria-hidden="true" />
-        <span>{item.label}</span>
+      <Link key={item.to} to={item.to} role="menuitem" className="tfx-menu-row" onClick={onClose}>
+        <span className="tfx-menu-row-icon" aria-hidden="true">
+          <Icon strokeWidth={1.6} />
+        </span>
+        {item.label}
       </Link>
     );
   }
 
   return (
-    <motion.div
-      className="tfx-account-dropdown"
-      role="menu"
-      aria-label="Account menu"
-      initial={reduced ? false : { opacity: 0, y: -8, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
-      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {MENU_ITEMS.slice(0, 2).map(renderItem)}
-      <Link to="/wallet" role="menuitem" className="tfx-account-topup" onClick={onClose}>
-        <Wallet className="tfx-account-topup-icon" aria-hidden="true" />
-        <span className="tfx-account-topup-label">Add balance</span>
-        <span className="tfx-account-topup-currency">TZS</span>
-      </Link>
-      {MENU_ITEMS.slice(2).map(renderItem)}
-      <div className="tfx-account-divider" aria-hidden="true" />
-      <button
-        type="button"
-        role="menuitem"
-        className="tfx-account-logout"
-        onClick={() => {
-          onClose();
-          onSignOut();
-          void navigate({ to: "/" });
-        }}
+    <>
+      <Connector className="tfx-account-connector--left" />
+      <Connector className="tfx-account-connector--right" />
+      <motion.div
+        className="tfx-account-dropdown"
+        role="menu"
+        aria-label="Account menu"
+        initial={reduced ? false : { opacity: 0, y: -8, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       >
-        <LogOut className="tfx-account-icon" aria-hidden="true" />
-        <span>Sign out</span>
-      </button>
-    </motion.div>
+        {PRIMARY_ITEMS.map(renderItem)}
+        <div className="tfx-account-divider tfx-account-divider--thick" aria-hidden="true" />
+        <div className="tfx-account-group">
+          <span className="tfx-account-group-rail" aria-hidden="true" />
+          {ACCOUNT_ITEMS.map(renderItem)}
+        </div>
+        <div className="tfx-account-divider" aria-hidden="true" />
+        <Link to="/wallet" role="menuitem" className="tfx-account-topup" onClick={onClose}>
+          <span className="tfx-account-topup-icon" aria-hidden="true">
+            <Wallet strokeWidth={2} />
+          </span>
+          <span className="tfx-account-topup-copy">
+            <span className="tfx-account-topup-title">Add balance</span>
+            <span className="tfx-account-topup-sub">
+              {account.balance < 10000 ? "Low balance" : "Top up your wallet"}
+            </span>
+          </span>
+          <span className="tfx-account-topup-currency">TZS</span>
+        </Link>
+        <div className="tfx-account-divider tfx-account-divider--thin" aria-hidden="true" />
+        <button
+          type="button"
+          role="menuitem"
+          className="tfx-account-logout"
+          onClick={() => {
+            onClose();
+            onSignOut();
+            void navigate({ to: "/" });
+          }}
+        >
+          <LogOut strokeWidth={2} aria-hidden="true" />
+          Logout
+        </button>
+      </motion.div>
+    </>
   );
 }

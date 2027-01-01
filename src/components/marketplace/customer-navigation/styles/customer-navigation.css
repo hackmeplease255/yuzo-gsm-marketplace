@@ -1,4 +1,4 @@
-/* Authenticated customer header and account dropdown (UnlockRapide reference). */
+/* Authenticated customer header and account dropdown (reference TopBar). */
 
 .tfx-customer-header {
   position: sticky;
@@ -148,22 +148,41 @@ html.dark body.customer-session .tfx-customer-header {
   height: 18px;
 }
 
-/* Customer + wallet capsule */
+/* Reference tokens (from the uploaded dropdown-menu-replica styles.css) */
+.tfx-customer-account,
+.tfx-account-dropdown {
+  --tfx-menu-ink: oklch(0.2795 0.0368 260.03);
+  --tfx-menu-line: oklch(0.838 0.064 257.28);
+  --tfx-menu-divider: oklch(0.8934 0.0326 258.37);
+  --tfx-danger: oklch(0.5271 0.1812 21.01);
+  --tfx-dot: oklch(0.5771 0.2152 27.33);
+  --tfx-balance-bg: oklch(0.9689 0.0152 22.39);
+  --tfx-navy: oklch(0.3435 0.1132 258.48);
+  --tfx-azure: oklch(0.5284 0.1758 257.5);
+  --tfx-gold: oklch(0.8189 0.145 81.34);
+  --tfx-gold-light: oklch(0.8925 0.1209 89.65);
+  --tfx-low: oklch(0.7961 0.0965 15.42);
+  --tfx-gold-ink: oklch(0.2961 0.0559 83.87);
+  --tfx-bar: oklch(0.4628 0.1749 260.05);
+}
+
+/* Joined customer + wallet capsule (reference TopBar) */
 .tfx-customer-account {
   position: relative;
   flex: none;
-  min-width: 0;
+  width: 333px;
+  max-width: calc(100vw - 24px);
 }
 .tfx-customer-account-trigger {
-  display: inline-flex;
+  position: relative;
+  display: flex;
   align-items: center;
-  gap: 9px;
-  height: 44px;
-  max-width: 100%;
-  padding: 0 12px 0 14px;
-  border: 1px solid rgba(255, 255, 255, 0.38);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
+  width: 100%;
+  height: 54px;
+  padding: 0 5px 0 4px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
   color: #fff;
   transition:
     background 0.18s ease,
@@ -175,157 +194,325 @@ html.dark body.customer-session .tfx-customer-header {
 }
 .tfx-customer-account-trigger:hover,
 .tfx-customer-account-trigger.is-open {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.14);
 }
-.tfx-customer-user-icon {
+.tfx-customer-avatar {
+  display: inline-grid;
+  place-items: center;
   flex: none;
-  width: 20px;
-  height: 20px;
-  stroke-width: 1.8;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #3e82ee, #1a4ea8);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+.tfx-customer-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .tfx-customer-name {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-width: 0;
-  max-width: 180px;
+  margin-left: 8px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
+  color: #fff;
+  text-align: left;
+}
+.tfx-customer-notch {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 100%;
+  margin: 0 2px 0 4px;
+}
+.tfx-customer-notch-top,
+.tfx-customer-notch-bottom {
+  position: absolute;
+  left: 0;
+  width: 14px;
+  height: 9px;
+  overflow: hidden;
+}
+.tfx-customer-notch-top {
+  top: -1px;
+}
+.tfx-customer-notch-bottom {
+  bottom: -1px;
+}
+.tfx-customer-notch-top::after,
+.tfx-customer-notch-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background: var(--tfx-bar);
+}
+.tfx-customer-notch-top::after {
+  top: -6px;
+}
+.tfx-customer-notch-bottom::after {
+  bottom: -6px;
+}
+.tfx-customer-notch-line {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 0 3px, transparent 3px 5px);
 }
 .tfx-customer-wallet {
   display: inline-flex;
   align-items: center;
   flex: none;
-  height: 30px;
-  padding: 0 12px;
+  gap: 7px;
+  height: 40px;
+  padding: 0 8px 0 15px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffe07a 0%, #f5be2e 100%);
-  color: #2b2103;
-  font-size: 12.5px;
-  font-weight: 800;
+  background: var(--tfx-balance-bg);
+  color: var(--tfx-danger);
+  font-size: 16px;
+  font-weight: 700;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
-.tfx-customer-chevron {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  stroke-width: 2.2;
-  opacity: 0.9;
-  transition: transform 0.18s ease;
+.tfx-customer-wallet > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tfx-dot);
 }
-.tfx-customer-chevron.is-open {
-  transform: rotate(180deg);
+.tfx-customer-wallet svg {
+  width: 20px;
+  height: 20px;
+  margin-left: -1px;
+  opacity: 0.8;
 }
 
-/* Account dropdown */
+/* Account dropdown (reference TopBar) */
+.tfx-account-connector {
+  position: absolute;
+  top: 100%;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -7px;
+  pointer-events: none;
+}
+.tfx-account-connector--left {
+  left: 39px;
+}
+.tfx-account-connector--right {
+  right: 41px;
+}
+.tfx-account-connector-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+.tfx-account-connector-line {
+  width: 2px;
+  height: 14px;
+  background: #fff;
+}
+.tfx-account-connector-ring {
+  width: 13px;
+  height: 13px;
+  margin-top: -1px;
+  border: 2px solid var(--tfx-azure);
+  border-radius: 50%;
+  background: #fff;
+}
+
 .tfx-account-dropdown {
   position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  z-index: 70;
-  width: 300px;
-  max-width: calc(100vw - 24px);
-  padding: 10px;
-  border: 1px solid rgba(15, 35, 70, 0.08);
-  border-radius: 20px;
+  top: 100%;
+  left: 0;
+  z-index: 55;
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px 10px;
+  border: 0;
+  border-radius: 18px;
   background: #fff;
-  color: #1c2b3a;
-  box-shadow: 0 18px 40px -8px rgba(4, 14, 34, 0.35);
-  transform-origin: top right;
+  color: var(--tfx-menu-ink);
+  box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.35);
+  transform-origin: top center;
 }
-.tfx-account-dropdown a,
-.tfx-account-dropdown button {
+.tfx-menu-row {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
-  min-height: 46px;
-  padding: 0 12px;
+  height: 55px;
+  padding: 0 8px;
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: #1c2b3a;
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--tfx-menu-ink);
+  font-size: 17px;
+  font-weight: 500;
   text-align: left;
-  transition:
-    background 0.16s ease,
-    color 0.16s ease;
+  transition: background 0.16s ease;
 }
-.tfx-account-dropdown a:hover,
-.tfx-account-dropdown button:hover,
-.tfx-account-dropdown a:focus-visible,
-.tfx-account-dropdown button:focus-visible {
-  background: #f1f7ff;
-  color: #1652c5;
+.tfx-menu-row:hover,
+.tfx-menu-row:focus-visible {
+  background: color-mix(in oklab, var(--tfx-menu-divider) 30%, transparent);
   outline: none;
 }
-.tfx-account-icon {
+.tfx-menu-row-icon {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  place-items: center;
   flex: none;
-  width: 20px;
-  height: 20px;
-  color: #2563eb;
-  stroke-width: 1.8;
+  width: 37px;
+  height: 37px;
+  border: 1px solid var(--tfx-menu-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--tfx-menu-ink);
 }
+.tfx-menu-row-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
 .tfx-account-divider {
   height: 1px;
-  margin: 8px 10px;
-  background: #e6eef9;
+  margin: 8px 11px 5px;
+  background: var(--tfx-menu-divider);
+}
+.tfx-account-divider--thick {
+  height: 2px;
+  margin: 7px 11px;
+  border-radius: 2px;
+}
+.tfx-account-divider--thin {
+  height: 1px;
+  margin: 8px 1px 0;
+}
+.tfx-account-group {
+  position: relative;
+}
+.tfx-account-group-rail {
+  position: absolute;
+  top: 27px;
+  bottom: 27px;
+  left: 26px;
+  width: 1px;
+  background: var(--tfx-menu-line);
 }
 
 .tfx-account-dropdown .tfx-account-topup {
-  margin: 4px 0;
-  min-height: 56px;
-  padding: 0 14px;
-  gap: 12px;
-  border-radius: 14px;
-  background: linear-gradient(100deg, #102d5f 0%, #164a99 100%);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  height: 60px;
+  margin: 0;
+  padding: 0 14px 0 9px;
+  border-radius: 16px;
+  background: linear-gradient(to right, var(--tfx-navy), var(--tfx-azure));
   color: #fff;
-  box-shadow: 0 8px 16px -6px rgba(12, 54, 114, 0.55);
+  box-shadow: 0 8px 14px -4px rgba(12, 54, 114, 0.55);
+  text-align: left;
 }
 .tfx-account-dropdown .tfx-account-topup:hover,
 .tfx-account-dropdown .tfx-account-topup:focus-visible {
-  background: linear-gradient(100deg, #0d2753 0%, #14448d 100%);
+  background: linear-gradient(to right, var(--tfx-navy), var(--tfx-azure));
   color: #fff;
+  filter: brightness(1.06);
+  outline: none;
 }
 .tfx-account-topup-icon {
+  display: grid;
+  place-items: center;
   flex: none;
-  width: 22px;
-  height: 22px;
-  color: #f6c343;
-  stroke-width: 1.9;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, var(--tfx-gold-light), var(--tfx-gold));
+  color: var(--tfx-gold-ink);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 }
-.tfx-account-topup-label {
+.tfx-account-topup-icon svg {
+  width: 19px;
+  height: 19px;
+}
+.tfx-account-topup-copy {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
-  font-size: 16px;
-  font-weight: 700;
+  line-height: 1.1;
+}
+.tfx-account-topup-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
   color: #fff;
+}
+.tfx-account-topup-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tfx-low);
 }
 .tfx-account-topup-currency {
   flex: none;
-  padding: 5px 11px;
+  padding: 4px 11px;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffe07a 0%, #f5be2e 100%);
-  color: #2b2103;
-  font-size: 12px;
+  background: linear-gradient(to bottom, var(--tfx-gold-light), var(--tfx-gold));
+  color: var(--tfx-gold-ink);
+  font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.05em;
 }
 
 .tfx-account-dropdown .tfx-account-logout {
-  justify-content: center;
-  gap: 10px;
-  margin-top: 2px;
-  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  height: 55px;
+  margin-top: 7px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--tfx-danger);
+  font-size: 17px;
   font-weight: 700;
+  text-align: left;
+  transition: background 0.16s ease;
 }
-.tfx-account-dropdown .tfx-account-logout .tfx-account-icon {
-  color: #2563eb;
+.tfx-account-dropdown .tfx-account-logout:hover,
+.tfx-account-dropdown .tfx-account-logout:focus-visible {
+  background: var(--tfx-balance-bg);
+  outline: none;
+}
+.tfx-account-dropdown .tfx-account-logout svg {
+  width: 19px;
+  height: 19px;
+  color: var(--tfx-danger);
 }
 
 @media (max-width: 1180px) {
@@ -342,8 +529,8 @@ html.dark body.customer-session .tfx-customer-header {
   .tfx-customer-actions {
     gap: 6px;
   }
-  .tfx-customer-name {
-    max-width: 66px;
+  .tfx-customer-account {
+    width: 280px;
   }
 }
 
@@ -354,6 +541,9 @@ html.dark body.customer-session .tfx-customer-header {
   .tfx-customer-header-inner {
     min-height: 64px;
     gap: 8px;
+  }
+  .tfx-customer-account {
+    width: 260px;
   }
 }
 
@@ -376,8 +566,8 @@ html.dark body.customer-session .tfx-customer-header {
     gap: 5px;
   }
   .tfx-customer-lang .language-trigger {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     justify-content: center;
     gap: 0;
@@ -393,51 +583,70 @@ html.dark body.customer-session .tfx-customer-header {
     font-size: 14px;
   }
   .tfx-customer-iconbtn {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 10px;
   }
   .tfx-customer-iconbtn svg {
     width: 17px;
     height: 17px;
   }
+  .tfx-customer-account {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+  }
+  .tfx-customer-account .tfx-customer-name {
+    margin-left: 6px;
+  }
   .tfx-customer-account-trigger {
-    height: 40px;
-    gap: 6px;
-    padding: 0 9px 0 10px;
+    height: 42px;
+    gap: 3px;
+    padding: 0 4px;
+    border-radius: 10px;
   }
-  .tfx-customer-user-icon {
-    width: 17px;
-    height: 17px;
-  }
-  .tfx-customer-name {
-    max-width: 74px;
+  .tfx-customer-avatar {
+    width: 28px;
+    height: 28px;
     font-size: 12px;
   }
-  .tfx-customer-wallet {
-    height: 26px;
-    padding: 0 8px;
-    font-size: 10.5px;
+  .tfx-customer-name {
+    margin-left: 2px;
+    font-size: 12px;
   }
-  .tfx-customer-chevron {
-    width: 14px;
-    height: 14px;
+  .tfx-customer-notch {
+    display: none;
+  }
+  .tfx-customer-wallet {
+    height: 30px;
+    gap: 3px;
+    padding: 0 4px 0 6px;
+    font-size: 11px;
+  }
+  .tfx-customer-wallet-dot {
+    display: none;
+  }
+  .tfx-customer-wallet svg {
+    width: 13px;
+    height: 13px;
+  }
+  .tfx-account-connector {
+    display: none;
   }
   .tfx-account-dropdown {
-    position: fixed;
-    top: 68px;
-    right: 12px;
+    left: auto;
+    right: 0;
     width: min(300px, calc(100vw - 24px));
   }
 }
 
 @media (max-width: 380px) {
   .tfx-customer-name {
-    max-width: 52px;
+    font-size: 12px;
   }
   .tfx-customer-wallet {
-    font-size: 9.5px;
-    padding: 0 6px;
+    font-size: 11px;
   }
 }
 

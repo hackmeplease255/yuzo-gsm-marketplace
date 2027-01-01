@@ -3,13 +3,13 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
+  ChevronUp,
   CreditCard,
   Gift,
   Layers,
   Moon,
   Smartphone,
   Sun,
-  UserRound,
 } from "lucide-react";
 import { Logo } from "@/components/marketplace/other-features/logo";
 import { LanguageSelect } from "@/components/marketplace/other-features/language-select";
@@ -103,15 +103,28 @@ export function CustomerHeader() {
               aria-haspopup="menu"
               onClick={() => setOpen((value) => !value)}
             >
-              <UserRound className="tfx-customer-user-icon" aria-hidden="true" />
-              <span className="tfx-customer-name">{account.displayName}</span>
-              <span className="tfx-customer-wallet">
-                <span>{money(account.balance)}</span>
+              <span className="tfx-customer-avatar" aria-hidden="true">
+                {account.avatarUrl ? (
+                  <img src={account.avatarUrl} alt="" />
+                ) : (
+                  <span>{account.initial}</span>
+                )}
               </span>
-              <ChevronDown
-                className={`tfx-customer-chevron${open ? " is-open" : ""}`}
-                aria-hidden="true"
-              />
+              <span className="tfx-customer-name">{account.displayName}</span>
+              <span className="tfx-customer-notch" aria-hidden="true">
+                <span className="tfx-customer-notch-top" />
+                <span className="tfx-customer-notch-bottom" />
+                <span className="tfx-customer-notch-line" />
+              </span>
+              <span className="tfx-customer-wallet">
+                <i className="tfx-customer-wallet-dot" aria-hidden="true" />
+                <span>{money(account.balance)}</span>
+                {open ? (
+                  <ChevronUp strokeWidth={2} aria-hidden="true" />
+                ) : (
+                  <ChevronDown strokeWidth={2} aria-hidden="true" />
+                )}
+              </span>
             </button>
             <AnimatePresence>
               {open && (
