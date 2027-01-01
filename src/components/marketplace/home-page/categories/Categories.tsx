@@ -43,7 +43,7 @@ export function Categories({ services }: { services: Service[] }) {
                       .slice(0, 3)
                       .map((service) => (
                         <span className="category-thumb" key={service.id}>
-                          <BrandLogo brand={service.brand} />
+                          <BrandLogo brand={service.brand} overrideUrl={service.brand_logo_url || service.artwork_url || undefined} />
                         </span>
                       ))}
                   </div>

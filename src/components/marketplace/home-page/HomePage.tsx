@@ -1,8 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { servicesQuery, orderStatsQuery } from "@/lib/queries";
 import { useMarket } from "@/components/marketplace/other-features/market-provider";
+import { ActivityNotification } from "@/components/marketplace/activity-notifications";
 import { Hero } from "./hero";
-import { SocialProof } from "./social-proof";
 import { OurPicks } from "./our-picks";
 import { MostOrdered } from "./most-ordered";
 import { Categories } from "./categories";
@@ -60,7 +60,7 @@ export function HomePage() {
     <>
       <Hero services={heroDeck} />
 
-      <SocialProof />
+      <ActivityNotification services={available} />
 
       <div className={`home-catalogue ${styles["catalogue"]}`}>
         <OurPicks services={available} market={market} />

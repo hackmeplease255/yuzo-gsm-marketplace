@@ -18,7 +18,7 @@ import {
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminIdentity } from "@/lib/admin.functions";
+import { getAdminIdentity } from "@/lib/admin/admin.functions";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -236,8 +236,10 @@ function AdminLoginPage() {
 
           <p className="adm-login-security">
             <LockKeyhole aria-hidden="true" />
-            Every action is authorized in PostgreSQL using <code>public.user_roles</code> and
-            row-level security — not just this screen.
+            <span>
+              Every action is authorized in PostgreSQL using <code>public.user_roles</code> and
+              row-level security - not just this screen.
+            </span>
           </p>
         </section>
 

@@ -68,7 +68,5 @@ export const WALLET_CURRENCY_OPTIONS = [
 export const DEFAULT_WALLET_CURRENCY = "TZS";
 
 export function findCountry(iso: string) {
-  return (
-    COUNTRY_DIAL_OPTIONS.find((country) => country.iso === iso) ?? COUNTRY_DIAL_OPTIONS[0]!
-  );
+  return COUNTRY_DIAL_OPTIONS.find((country) => country.iso === iso) ?? COUNTRY_DIAL_OPTIONS[0]!;
 }

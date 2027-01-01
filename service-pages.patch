@@ -1,0 +1,564 @@
+diff -ruN orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/order-fields.ts src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/order-fields.ts
+--- orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/order-fields.ts	1970-01-01 00:00:00.000000000 +0000
++++ src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/order-fields.ts	2026-12-28 20:57:28.232029692 +0000
+@@ -0,0 +1,136 @@
++// Product-specific order fields for service detail pages.
++// Pure logic only: the captured values are serialised into the existing
++// `note` + `imei` parameters of place_order, so no backend contract changes.
++
++export type ServiceForOrder = {
++  category: string;
++  requires_imei: boolean;
++};
++
++export type OrderValues = {
++  imei: string;
++  deviceModel: string;
++  accountUsername: string;
++  preferredTime: string;
++  softwareVersion: string;
++  extraNotes: string;
++};
++
++export const emptyOrderValues: OrderValues = {
++  imei: "",
++  deviceModel: "",
++  accountUsername: "",
++  preferredTime: "",
++  softwareVersion: "",
++  extraNotes: "",
++};
++
++export type OrderField = {
++  key: keyof OrderValues;
++  label: string;
++  placeholder: string;
++  required: boolean;
++  maxLength: number;
++  multiline?: boolean;
++};
++
++export const MAX_NOTE_LENGTH = 500;
++
++const deviceModel = (required: boolean): OrderField => ({
++  key: "deviceModel",
++  label: "Device model",
++  placeholder: "e.g. Samsung Galaxy A15",
++  required,
++  maxLength: 80,
++});
++
++const imeiField = (required: boolean): OrderField => ({
++  key: "imei",
++  label: "IMEI / serial number",
++  placeholder: "Enter your device IMEI or serial",
++  required,
++  maxLength: 40,
++});
++
++const extraNotes: OrderField = {
++  key: "extraNotes",
++  label: "Additional instructions",
++  placeholder: "Anything our team should know (optional)",
++  required: false,
++  maxLength: 300,
++  multiline: true,
++};
++
++export function orderFields(service: ServiceForOrder): OrderField[] {
++  switch (service.category) {
++    case "imei":
++      return [imeiField(service.requires_imei), deviceModel(false), extraNotes];
++    case "licenses":
++      return [
++        {
++          key: "accountUsername",
++          label: "Account username / email",
++          placeholder: "Your tool account username",
++          required: true,
++          maxLength: 120,
++        },
++        deviceModel(false),
++        extraNotes,
++      ];
++    case "rental":
++      return [
++        deviceModel(true),
++        {
++          key: "preferredTime",
++          label: "Preferred start time",
++          placeholder: "e.g. today after 4 pm",
++          required: false,
++          maxLength: 80,
++        },
++        extraNotes,
++      ];
++    case "files":
++      return [
++        deviceModel(true),
++        {
++          key: "softwareVersion",
++          label: "Software or firmware version",
++          placeholder: "e.g. A155FXXU3CXL1",
++          required: false,
++          maxLength: 80,
++        },
++        imeiField(false),
++        extraNotes,
++      ];
++    default:
++      return [deviceModel(false), extraNotes];
++  }
++}
++
++// Builds the human-readable `note` stored on the order (IMEI is sent separately).
++export function buildOrderNote(service: ServiceForOrder, values: OrderValues): string {
++  const lines = orderFields(service)
++    .filter((f) => f.key !== "imei" && f.key !== "extraNotes")
++    .map((f) => [f.label, values[f.key].trim()] as const)
++    .filter(([, value]) => value.length > 0)
++    .map(([label, value]) => `${label}: ${value}`);
++  const extra = values.extraNotes.trim();
++  if (extra) lines.push(`Notes: ${extra}`);
++  return lines.join("\n");
++}
++
++export function validateOrder(service: ServiceForOrder, values: OrderValues): string | null {
++  for (const field of orderFields(service)) {
++    const value = values[field.key].trim();
++    if (field.required && !value) return `${field.label} is required`;
++    if (value.length > field.maxLength) return `${field.label} is too long`;
++  }
++  const imei = values.imei.trim();
++  if (service.requires_imei && imei.length < 8) {
++    return "IMEI or serial must be at least 8 characters";
++  }
++  if (buildOrderNote(service, values).length > MAX_NOTE_LENGTH) {
++    return `Order details must be ${MAX_NOTE_LENGTH} characters or fewer`;
++  }
++  return null;
++}
+diff -ruN orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/product-order-form.tsx src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/product-order-form.tsx
+--- orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/product-order-form.tsx	1970-01-01 00:00:00.000000000 +0000
++++ src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/product-order-form.tsx	2026-12-28 20:57:38.390763207 +0000
+@@ -0,0 +1,87 @@
++import { useState, type ChangeEvent, type FormEvent } from "react";
++import { ArrowRight } from "lucide-react";
++import { Button } from "@/components/ui/button";
++import {
++  buildOrderNote,
++  emptyOrderValues,
++  orderFields,
++  validateOrder,
++  type OrderValues,
++  type ServiceForOrder,
++} from "./order-fields";
++
++type Props = {
++  service: ServiceForOrder & { id: string; available: boolean };
++  priceLabel: string;
++  busy: boolean;
++  onSubmit: (payload: { imei: string; note: string }) => void;
++};
++
++export function ProductOrderForm({ service, priceLabel, busy, onSubmit }: Props) {
++  const [values, setValues] = useState<OrderValues>(emptyOrderValues);
++  const [error, setError] = useState<string | null>(null);
++  const fields = orderFields(service);
++
++  function update(key: keyof OrderValues, value: string) {
++    setValues((current) => ({ ...current, [key]: value }));
++  }
++
++  function handleSubmit(e: FormEvent) {
++    e.preventDefault();
++    const problem = validateOrder(service, values);
++    setError(problem);
++    if (problem) return;
++    onSubmit({ imei: values.imei.trim(), note: buildOrderNote(service, values) });
++  }
++
++  return (
++    <form onSubmit={handleSubmit} className="space-y-1">
++      {fields.map((field) => {
++        const id = `order-${field.key}`;
++        const common = {
++          id,
++          value: values[field.key],
++          maxLength: field.maxLength,
++          required: field.required,
++          placeholder: field.placeholder,
++          onChange: (
++            e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
++          ) => update(field.key, e.target.value),
++        };
++        return (
++          <div className="field" key={field.key}>
++            <label htmlFor={id}>
++              {field.label}
++              {!field.required && <span className="text-muted-foreground"> (optional)</span>}
++            </label>
++            {field.multiline ? (
++              <textarea {...common} />
++            ) : (
++              <input
++                {...common}
++                type="text"
++                minLength={field.key === "imei" && service.requires_imei ? 8 : undefined}
++              />
++            )}
++          </div>
++        );
++      })}
++      {error && (
++        <p role="alert" className="text-sm text-destructive mt-2">
++          {error}
++        </p>
++      )}
++      <Button
++        className="gold-button w-full h-11 mt-4"
++        disabled={busy || !service.available}
++        type="submit"
++      >
++        {busy ? "Placing order…" : `Order now · ${priceLabel}`}
++        <ArrowRight />
++      </Button>
++      <p className="text-xs">
++        Your wallet will be charged when you place the order. Activation is fulfilled by our team.
++      </p>
++    </form>
++  );
++}
+diff -ruN orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-resources.tsx src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-resources.tsx
+--- orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-resources.tsx	1970-01-01 00:00:00.000000000 +0000
++++ src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-resources.tsx	2026-12-28 20:57:28.234723069 +0000
+@@ -0,0 +1,28 @@
++import { Link } from "@tanstack/react-router";
++import { ArrowRight } from "lucide-react";
++
++export function ServiceResources() {
++  return (
++    <div className="space-y-3">
++      <p className="section-eyebrow">RESOURCES</p>
++      <h3 className="text-lg font-semibold">Help and policies</h3>
++      <nav className="grid gap-2" aria-label="Service resources">
++        <Link to="/legal/$policy" params={{ policy: "delivery" }} className="flex items-center justify-between rounded-xl border border-border p-3 text-sm transition-colors hover:border-primary">
++          Delivery policy <ArrowRight className="size-4" />
++        </Link>
++        <Link to="/legal/$policy" params={{ policy: "refund" }} className="flex items-center justify-between rounded-xl border border-border p-3 text-sm transition-colors hover:border-primary">
++          Refund policy <ArrowRight className="size-4" />
++        </Link>
++        <Link to="/legal/$policy" params={{ policy: "terms" }} className="flex items-center justify-between rounded-xl border border-border p-3 text-sm transition-colors hover:border-primary">
++          Terms of service <ArrowRight className="size-4" />
++        </Link>
++        <Link to="/support" className="flex items-center justify-between rounded-xl border border-border p-3 text-sm transition-colors hover:border-primary">
++          Contact support <ArrowRight className="size-4" />
++        </Link>
++        <Link to="/orders" className="flex items-center justify-between rounded-xl border border-border p-3 text-sm transition-colors hover:border-primary">
++          Track my orders <ArrowRight className="size-4" />
++        </Link>
++      </nav>
++    </div>
++  );
++}
+diff -ruN orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-tabs.tsx src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-tabs.tsx
+--- orig/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-tabs.tsx	1970-01-01 00:00:00.000000000 +0000
++++ src/yuzo-gsm-marketplace-main/src/components/marketplace/service-pages/service-tabs.tsx	2026-12-28 20:57:38.390580426 +0000
+@@ -0,0 +1,142 @@
++import { Link } from "@tanstack/react-router";
++import { CheckCircle2 } from "lucide-react";
++import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
++import { ProductArt } from "@/components/marketplace/other-features/product-art";
++import { categoryLabel } from "@/lib/marketplace";
++import { formatMarketPrice, type Market } from "@/lib/markets";
++
++type TabsService = {
++  brand: string;
++  category: string;
++  description: string;
++  delivery_time: string;
++  requires_imei: boolean;
++};
++
++type BrandItem = { slug: string; name: string; price: number; category: string };
++
++const FEATURES: Record<string, string[]> = {
++  imei: [
++    "IMEI or serial checked before fulfilment",
++    "Delivery recorded in your order history",
++    "Refund to wallet if the request is rejected",
++  ],
++  licenses: [
++    "Activation handled by our team",
++    "Uses the account username you provide",
++    "Status updates in My orders",
++  ],
++  rental: [
++    "Remote access for the rented duration",
++    "Access expires automatically when the session ends",
++    "Session tracked in My orders",
++  ],
++  files: [
++    "Files delivered through your order history",
++    "Software details checked against your model",
++    "Refund to wallet if the request is rejected",
++  ],
++};
++
++const STEPS = [
++  {
++    title: "Place your order",
++    text: "Add the device or account details this product needs, then confirm. Your wallet is charged at checkout.",
++  },
++  {
++    title: "Team fulfilment",
++    text: "Every order is reviewed by our team before delivery.",
++  },
++  {
++    title: "Track progress",
++    text: "Follow the status in My orders. Rejected orders are refunded to your wallet.",
++  },
++];
++
++export function ServiceTabs({
++  service,
++  brandServices,
++  market,
++}: {
++  service: TabsService;
++  brandServices: BrandItem[];
++  market: Market;
++}) {
++  const features = [
++    ...(FEATURES[service.category] ?? []),
++    ...(service.requires_imei ? ["Valid IMEI or serial number required"] : []),
++  ];
++  const brandCategories = Array.from(new Set(brandServices.map((i) => i.category))).length;
++
++  return (
++    <Tabs defaultValue="overview" className="w-full">
++      <TabsList className="h-auto w-full flex-wrap justify-start gap-2 bg-transparent p-0">
++        {["overview", "features", "brands"].map((value) => (
++          <TabsTrigger
++            key={value}
++            value={value}
++            className="rounded-full border border-border px-5 py-2 capitalize transition-all duration-200 data-[state=active]:border-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
++          >
++            {value}
++          </TabsTrigger>
++        ))}
++      </TabsList>
++
++      <TabsContent value="overview" className="mt-6 space-y-6 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
++        <p className="leading-relaxed text-muted-foreground">{service.description}</p>
++        <ol className="grid gap-3 md:grid-cols-3">
++          {STEPS.map((step, index) => (
++            <li key={step.title} className="rounded-xl border border-border p-4 transition-transform duration-200 hover:-translate-y-0.5">
++              <span className="text-xs font-semibold text-primary">0{index + 1}</span>
++              <strong className="mt-1 block">{step.title}</strong>
++              <p className="mt-1 text-sm text-muted-foreground">{step.text}</p>
++            </li>
++          ))}
++        </ol>
++        <p className="text-sm text-muted-foreground">
++          Estimated delivery: <strong className="text-foreground">{service.delivery_time}</strong>
++        </p>
++      </TabsContent>
++
++      <TabsContent value="features" className="mt-6 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
++        <ul className="grid gap-3 sm:grid-cols-2">
++          {features.map((feature) => (
++            <li key={feature} className="flex items-start gap-2 rounded-xl border border-border p-4 text-sm">
++              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
++              {feature}
++            </li>
++          ))}
++        </ul>
++      </TabsContent>
++
++      <TabsContent value="brands" className="mt-6 animate-in fade-in-0 slide-in-from-bottom-2 duration-300">
++        <div className="grid gap-6 md:grid-cols-[220px_minmax(0,1fr)] md:items-start">
++          <div className="rounded-xl border border-border p-4">
++            <ProductArt brand={service.brand} small />
++            <strong className="mt-3 block">{service.brand}</strong>
++            <p className="text-sm text-muted-foreground">
++              {brandServices.length} product{brandServices.length === 1 ? "" : "s"} · {brandCategories}{" "}
++              categor{brandCategories === 1 ? "y" : "ies"}
++            </p>
++          </div>
++          <ul className="grid gap-2 sm:grid-cols-2">
++            {brandServices.map((item) => (
++              <li key={item.slug}>
++                <Link
++                  to="/services/$slug"
++                  params={{ slug: item.slug }}
++                  className="flex items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm transition-colors hover:border-primary"
++                >
++                  <span>{item.name}</span>
++                  <span className="shrink-0 font-semibold text-primary">
++                    {formatMarketPrice(item.price, market)}
++                  </span>
++                </Link>
++              </li>
++            ))}
++          </ul>
++        </div>
++      </TabsContent>
++    </Tabs>
++  );
++}
+diff -ruN orig/yuzo-gsm-marketplace-main/src/routes/services_.$slug.tsx src/yuzo-gsm-marketplace-main/src/routes/services_.$slug.tsx
+--- orig/yuzo-gsm-marketplace-main/src/routes/services_.$slug.tsx	2026-12-28 08:27:26.000000000 +0000
++++ src/yuzo-gsm-marketplace-main/src/routes/services_.$slug.tsx	2026-12-28 20:57:38.395878027 +0000
+@@ -9,11 +9,15 @@
+ import { ServiceCard } from "@/components/marketplace/other-features/service-card";
+ import { useSession } from "@/components/marketplace/login/session";
+ import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
++import { ProductOrderForm } from "@/components/marketplace/service-pages/product-order-form";
++import { ServiceTabs } from "@/components/marketplace/service-pages/service-tabs";
++import { ServiceResources } from "@/components/marketplace/service-pages/service-resources";
+ import { servicesQuery } from "@/lib/queries";
+ import { categoryLabel, head } from "@/lib/marketplace";
+ import { formatMarketPrice } from "@/lib/markets";
+ import { useMarket } from "@/components/marketplace/other-features/market-provider";
+ import { placeOrder } from "@/lib/marketplace.functions";
++
+ export const Route = createFileRoute("/services_/$slug")({
+   loader: async ({ context, params }) => {
+     const services = await context.queryClient.ensureQueryData(servicesQuery);
+@@ -30,19 +34,19 @@
+   errorComponent: PageError,
+   notFoundComponent: PageNotFound,
+ });
++
+ function ServiceDetail() {
+   const { data } = useSuspenseQuery(servicesQuery);
+   const { slug } = Route.useParams();
+   const s = data.find((s) => s.slug === slug);
+   const { user } = useSession();
+   const { market } = useMarket();
+-  const [imei, setImei] = useState("");
+-  const [note, setNote] = useState("");
+   const [busy, setBusy] = useState(false);
+   const order = useServerFn(placeOrder);
+   const navigate = useNavigate();
+   const qc = useQueryClient();
+   if (!s) return <PageNotFound />;
++
+   const related = data
+     .filter(
+       (item) =>
+@@ -56,12 +60,16 @@
+         a.name.localeCompare(b.name),
+     )
+     .slice(0, 4);
+-  async function submit(e: React.FormEvent) {
+-    e.preventDefault();
++
++  const brandServices = data
++    .filter((item) => item.brand === s.brand && item.available)
++    .sort((a, b) => a.name.localeCompare(b.name));
++
++  async function submit(payload: { imei: string; note: string }) {
+     if (!s) return;
+     setBusy(true);
+     try {
+-      await order({ data: { serviceId: s.id, imei, note } });
++      await order({ data: { serviceId: s.id, imei: payload.imei, note: payload.note } });
+       await qc.invalidateQueries({ queryKey: ["account"] });
+       toast.success("Order placed. Awaiting fulfilment.");
+       await navigate({ to: "/orders" });
+@@ -71,6 +79,7 @@
+       setBusy(false);
+     }
+   }
++
+   return (
+     <div className="container page-content">
+       <div className="page-intro">
+@@ -105,51 +114,12 @@
+             </span>
+           </div>
+           {user ? (
+-            <form onSubmit={submit}>
+-              {s.requires_imei && (
+-                <div className="field">
+-                  <label htmlFor="imei">IMEI / serial number</label>
+-                  <input
+-                    id="imei"
+-                    required
+-                    minLength={8}
+-                    maxLength={40}
+-                    value={imei}
+-                    onChange={(e) => setImei(e.target.value)}
+-                    placeholder="Enter your device IMEI or serial"
+-                  />
+-                </div>
+-              )}
+-              <div className="field">
+-                <label htmlFor="note">
+-                  {s.category === "licenses"
+-                    ? "Account username / activation details"
+-                    : "Order details"}
+-                </label>
+-                <textarea
+-                  id="note"
+-                  maxLength={500}
+-                  required={s.category === "licenses"}
+-                  value={note}
+-                  onChange={(e) => setNote(e.target.value)}
+-                  placeholder="Your account username, device model or order instructions"
+-                />
+-              </div>
+-              <Button
+-                className="gold-button w-full h-11"
+-                disabled={busy || !s.available}
+-                type="submit"
+-              >
+-                {busy
+-                  ? "Placing order…"
+-                  : `Order now · ${formatMarketPrice(s.price, market)}`}
+-                <ArrowRight />
+-              </Button>
+-              <p className="text-xs">
+-                Your wallet will be charged when you place the order. Activation is fulfilled by our
+-                team.
+-              </p>
+-            </form>
++            <ProductOrderForm
++              service={s}
++              priceLabel={formatMarketPrice(s.price, market)}
++              busy={busy}
++              onSubmit={submit}
++            />
+           ) : (
+             <>
+               <Button asChild className="gold-button w-full h-11">
+@@ -170,9 +140,7 @@
+           <ul className="detail-trust">
+             <li>
+               <CheckCircle2 />
+-              {s.delivery_time === "Instant"
+-                ? "Instant delivery"
+-                : `Delivery in ${s.delivery_time}`}
++              {s.delivery_time === "Instant" ? "Instant delivery" : `Delivery in ${s.delivery_time}`}
+             </li>
+             <li>
+               <CheckCircle2 />
+@@ -185,6 +153,16 @@
+           </ul>
+         </div>
+       </div>
++
++      <section className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
++        <div className="rounded-2xl border border-border p-5 md:p-7">
++          <ServiceTabs service={s} brandServices={brandServices} market={market} />
++        </div>
++        <aside className="rounded-2xl border border-border p-5 h-fit">
++          <ServiceResources />
++        </aside>
++      </section>
++
+       {related.length > 0 && (
+         <section className="detail-related">
+           <div className="section-head">

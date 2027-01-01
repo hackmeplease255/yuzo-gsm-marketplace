@@ -13,8 +13,8 @@ import type { RentalServiceCardProps } from "../rental-service.types";
 import styles from "../styles/RentalServicePage.module.css";
 
 /**
- * Compact horizontal service card. On desktop it opens the shared Quick Order
- * modal; smaller screens keep the normal link to the service detail page.
+ * Compact horizontal service card. Every viewport opens the shared Quick Order
+ * flow, shown as a modal on desktop and a bottom sheet on smaller screens.
  */
 export function RentalServiceCard({ service, market }: RentalServiceCardProps) {
   const { openQuickOrder } = useQuickOrder();
@@ -24,7 +24,7 @@ export function RentalServiceCard({ service, market }: RentalServiceCardProps) {
   const { amount, currency } = splitPriceLabel(price);
 
   function handleCardClick(event: MouseEvent<HTMLElement>) {
-    if (!shouldOpenQuickOrder(event)) return;
+    if (!shouldOpenQuickOrder(event, true)) return;
     event.preventDefault();
     openQuickOrder(service);
   }
@@ -42,7 +42,7 @@ export function RentalServiceCard({ service, market }: RentalServiceCardProps) {
         data-service-slug={service.slug}
       >
         <div className={styles["thumb"]} aria-hidden="true">
-          <ProductArt brand={service.brand} />
+          <ProductArt brand={service.brand} artworkUrl={service.artwork_url ?? undefined} brandLogoUrl={service.brand_logo_url ?? undefined} />
         </div>
 
         <div className={styles["cardBody"]}>

@@ -1,19 +1,26 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createFileRoute, redirect, useNavigate, useRouter } from "@tanstack/react-router";
 import { queryOptions, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, Loader2, LogOut, RefreshCw, ShieldAlert } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { getAdminDashboard, getAdminIdentity, type AdminIdentity } from "@/lib/admin.functions";
-import { AdminShell, type AdminSectionId } from "@/components/admin/admin-shell";
-import { OverviewSection } from "@/components/admin/overview-section";
-import { UsersSection } from "@/components/admin/users-section";
-import { OrdersSection } from "@/components/admin/orders-section";
-import { ServicesSection } from "@/components/admin/services-section";
-import { PaymentsSection } from "@/components/admin/payments-section";
-import { SupportSection } from "@/components/admin/support-section";
-import { AdminsSection } from "@/components/admin/admins-section";
-import { MaintenanceSection } from "@/components/admin/maintenance-section";
-import { AuditSection } from "@/components/admin/audit-section";
+import {
+  getAdminDashboard,
+  getAdminIdentity,
+  type AdminIdentity,
+} from "@/lib/admin/admin.functions";
+import { AdminShell } from "@/components/admin/layout/AdminShell";
+import { OverviewSection } from "@/components/admin/sections/overview";
+import { UsersSection } from "@/components/admin/sections/users";
+import { OrdersSection } from "@/components/admin/sections/orders";
+import { ServicesSection } from "@/components/admin/sections/services";
+import { PaymentsSection } from "@/components/admin/sections/payments";
+import { RefundsSection } from "@/components/admin/sections/refunds";
+import { SupportSection } from "@/components/admin/sections/support";
+import { BrandingSection } from "@/components/admin/sections/branding";
+import { AdminsSection } from "@/components/admin/sections/administrators";
+import { MaintenanceSection } from "@/components/admin/sections/maintenance";
+import { AuditSection } from "@/components/admin/sections/audit";
+import { useAdminSection } from "@/components/admin/hooks/useAdminSection";
 import { DEFAULT_MAINTENANCE_STATE } from "@/lib/maintenance";
 
 const dashboardQuery = queryOptions({
@@ -23,29 +30,11 @@ const dashboardQuery = queryOptions({
   retry: 1,
 });
 
-const SECTION_IDS: AdminSectionId[] = [
-  "overview",
-  "users",
-  "orders",
-  "services",
-  "payments",
-  "support",
-  "admins",
-  "maintenance",
-  "audit",
-];
-
-function readHashSection(): AdminSectionId {
-  if (typeof window === "undefined") return "overview";
-  const hash = window.location.hash.replace(/^#/, "") as AdminSectionId;
-  return SECTION_IDS.includes(hash) ? hash : "overview";
-}
-
 export const Route = createFileRoute("/admin/")({
   ssr: false,
   beforeLoad: async (): Promise<{ adminIdentity: AdminIdentity }> => {
-    // Verified against public.user_roles on the server; the dashboard's own
-    // server functions repeat this check and PostgreSQL enforces every write.
+    // Verified against public.user_roles on the server; every dashboard server
+    // function repeats this check and PostgreSQL enforces every write.
     const identity = await getAdminIdentity().catch(() => null);
     if (!identity?.isAdmin) throw redirect({ to: "/admin/login" });
     return { adminIdentity: identity };
@@ -111,35 +100,12 @@ function AdminDashboard() {
   const router = useRouter();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const [section, setSection] = useState<AdminSectionId>(readHashSection);
+  const { section, selectSection } = useAdminSection();
   const [refreshing, setRefreshing] = useState(false);
 
   const query = useQuery(dashboardQuery);
   const refreshFailed = query.isError && !!query.data;
   const refreshErrorMessage = query.error instanceof Error ? query.error.message : "unknown error";
-
-  useEffect(() => {
-    function onHashChange() {
-      setSection(readHashSection());
-    }
-    window.addEventListener("hashchange", onHashChange);
-    return () => window.removeEventListener("hashchange", onHashChange);
-  }, []);
-
-  function selectSection(next: AdminSectionId) {
-    setSection(next);
-    try {
-      window.history.replaceState(
-        null,
-        "",
-        `${window.location.pathname}${next === "overview" ? "" : `#${next}`}`,
-      );
-    } catch {
-      /* history unavailable */
-    }
-    document.getElementById("adm-main")?.scrollTo?.({ top: 0 });
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
 
   async function refresh() {
     setRefreshing(true);
@@ -236,6 +202,8 @@ function AdminDashboard() {
       adminUserId={adminIdentity.userId}
       maintenance={maintenance}
       counts={counts}
+      data={data}
+      adminLogoUrl={data.branding.adminLogoUrl || undefined}
       refreshing={refreshing || query.isFetching}
       onRefresh={() => void refresh()}
       onSignOut={signOut}
@@ -251,7 +219,9 @@ function AdminDashboard() {
       {section === "orders" && <OrdersSection {...shared} />}
       {section === "services" && <ServicesSection {...shared} />}
       {section === "payments" && <PaymentsSection {...shared} />}
+      {section === "refunds" && <RefundsSection {...shared} />}
       {section === "support" && <SupportSection {...shared} />}
+      {section === "branding" && <BrandingSection {...shared} />}
       {section === "admins" && <AdminsSection {...shared} />}
       {section === "maintenance" && <MaintenanceSection {...shared} />}
       {section === "audit" && <AuditSection {...shared} />}

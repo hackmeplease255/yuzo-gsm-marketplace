@@ -15,6 +15,37 @@ export type FimipayMethod = (typeof FIMIPAY_METHODS)[number];
 
 const methodSchema = z.enum(FIMIPAY_METHODS);
 
+export type WalletFundingOptions = {
+  provider: "Fimi Pay";
+  /** True only when the server holds the Fimi Pay secret and service-role key. */
+  configured: boolean;
+  maintenance: boolean;
+  maintenanceMessage: string;
+  /** Methods genuinely available right now — empty when Fimi Pay is not configured or paused. */
+  methods: FimipayMethod[];
+};
+
+/**
+ * Read-only availability probe for the Add Balance page. It exposes no secrets:
+ * only whether Fimi Pay is configured and which Fimi Pay methods can be offered.
+ */
+export const getWalletFundingOptions = createServerFn({ method: "GET" }).handler(
+  async (): Promise<WalletFundingOptions> => {
+    const { readMaintenanceState } = await import("./admin/admin.server");
+    const state = await readMaintenanceState();
+    const fp = await import("./fimipay.server");
+    const configured = fp.fimipayConfigured();
+    const available = configured && !state.enabled;
+    return {
+      provider: "Fimi Pay",
+      configured,
+      maintenance: state.enabled,
+      maintenanceMessage: state.message,
+      methods: available ? [...FIMIPAY_METHODS] : [],
+    };
+  },
+);
+
 function hostUrl(): string {
   return (process.env["PUBLIC_SITE_URL"] ?? "https://techfixunlockerhub.shimbawifi.xyz").replace(
     /\/$/,
@@ -35,7 +66,7 @@ export const startFimipayDeposit = createServerFn({ method: "POST" })
       .parse(v),
   )
   .handler(async ({ data, context }) => {
-    const { readMaintenanceState } = await import("./admin.server");
+    const { readMaintenanceState } = await import("./admin/admin.server");
     if ((await readMaintenanceState()).enabled) {
       throw new Error(MAINTENANCE_BLOCKED_MESSAGE);
     }

@@ -8,11 +8,15 @@ import {
   ReceiptText,
   Gift,
   ArrowLeftRight,
-  Headphones,
   ShieldCheck,
-  Sparkles,
   Code2,
 } from "lucide-react";
+
+/**
+ * Customer portal navigation, in the same order as the UnlockRapide sidebar:
+ * account pages first, then Reseller API and Referral. Support stays reachable
+ * from the header, footer, dashboard and floating assistant.
+ */
 export const accountLinks = [
   { to: "/dashboard", name: "Dashboard", Icon: LayoutDashboard },
   { to: "/profile", name: "My profile", Icon: UserRound },
@@ -20,10 +24,8 @@ export const accountLinks = [
   { to: "/orders", name: "My orders", Icon: ShoppingBag },
   { to: "/invoices", name: "My invoices", Icon: ReceiptText },
   { to: "/transactions", name: "My transactions", Icon: ArrowLeftRight },
-  { to: "/referral", name: "Referral", Icon: Gift },
   { to: "/reseller-api", name: "Reseller API", Icon: Code2 },
-  { to: "/support", name: "Support", Icon: Headphones },
-  { to: "/assistant", name: "Assistant", Icon: Sparkles },
+  { to: "/referral", name: "Referral", Icon: Gift },
 ] as const;
 
 const quickLinks = [
@@ -65,14 +67,6 @@ export function AccountLayout({
             Administration
           </Link>
         )}
-        <div className="notice mt-7">
-          <ShieldCheck size={20} className="mb-2" />
-          Secure wallet.
-          <br />
-          Tracked orders.
-          <br />
-          Professional support.
-        </div>
       </aside>
       <main className="min-w-0 fade-in">{children}</main>
     </div>

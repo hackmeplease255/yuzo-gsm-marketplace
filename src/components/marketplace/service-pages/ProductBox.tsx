@@ -22,11 +22,14 @@ export function ProductArtwork({
   service,
   variant = "hero",
 }: {
-  service: Pick<Service, "brand" | "category" | "name" | "duration_hours">;
+  service: Pick<Service, "brand" | "category" | "name" | "duration_hours"> & {
+    artwork_url?: string | null;
+    brand_logo_url?: string | null;
+  };
   variant?: "hero" | "card";
 }) {
   const theme = artworkTheme(service.brand);
-  const src = brandImageSrc(service.brand);
+  const src = service.brand_logo_url || brandImageSrc(service.brand);
   const ribbon = serviceRibbon(service.category);
   const period = servicePeriodLabel(service);
 
@@ -50,7 +53,15 @@ export function ProductArtwork({
           </div>
           <div className={cx("artFace")}>
             <span className={cx("artGloss")} aria-hidden="true" />
-            {src ? (
+            {service.artwork_url ? (
+              <img
+                className="art-custom-image"
+                src={service.artwork_url}
+                alt={`${service.name} artwork`}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : src ? (
               <img src={src} alt={`${service.brand} logo`} loading="lazy" decoding="async" />
             ) : (
               <strong>{service.brand}</strong>

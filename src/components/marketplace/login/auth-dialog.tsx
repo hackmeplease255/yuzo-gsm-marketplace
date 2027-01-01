@@ -8,10 +8,13 @@ import { AuthExperience } from "./auth-experience";
  */
 export function AuthDialog({
   mode,
+  returnTo,
   onModeChange,
   onClose,
 }: {
   mode: "login" | "register" | null;
+  /** Validated in-app page to open after authentication (defaults to `/`). */
+  returnTo?: string | null | undefined;
   onModeChange: (mode: "login" | "register") => void;
   onClose: () => void;
 }) {
@@ -26,6 +29,7 @@ export function AuthDialog({
       mode={renderedMode}
       presentation="modal"
       open={mode !== null}
+      returnTo={returnTo}
       onModeChange={onModeChange}
       onSuccess={onClose}
       onClose={onClose}

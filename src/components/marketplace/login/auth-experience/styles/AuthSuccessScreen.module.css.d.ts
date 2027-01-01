@@ -1,0 +1,21 @@
+declare const styles: {
+  readonly aurora: string;
+  readonly content: string;
+  readonly email: string;
+  readonly emblem: string;
+  readonly emblemCheck: string;
+  readonly emblemGlow: string;
+  readonly emblemHalo: string;
+  readonly emblemRing: string;
+  readonly emblemSvg: string;
+  readonly eyebrow: string;
+  readonly grid: string;
+  readonly heading: string;
+  readonly hint: string;
+  readonly name: string;
+  readonly progress: string;
+  readonly progressBar: string;
+  readonly screen: string;
+  readonly welcome: string;
+};
+export default styles;

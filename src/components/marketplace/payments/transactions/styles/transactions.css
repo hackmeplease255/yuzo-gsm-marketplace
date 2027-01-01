@@ -1,0 +1,264 @@
+/* Wallet transactions ledger table, aligned with UnlockRapide /statements. */
+
+/* Keep the hero search as a normal one-line field on every viewport. */
+body.customer-session .account-layout .tx-hero .search-field {
+  display: flex;
+  flex: 1 1 240px;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  max-width: 350px;
+  min-width: 0;
+  height: 40px;
+  min-height: 0;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+}
+body.customer-session .account-layout .tx-hero .search-field svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: rgba(255, 255, 255, 0.72);
+}
+body.customer-session .account-layout .tx-hero .search-field input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font-size: 12px;
+}
+body.customer-session .account-layout .tx-hero .search-field input::placeholder {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.tx-ledger-panel {
+  padding: 0;
+  overflow: hidden;
+}
+.tx-ledger-panel .pay-empty {
+  padding: 32px 18px;
+}
+
+.tx-ledger-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px 132px 132px;
+  gap: 10px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklch, var(--primary) 5%, var(--card));
+  color: var(--muted-foreground);
+  font-size: 8.5px;
+  font-weight: 750;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+}
+.tx-ledger-head span:nth-child(3),
+.tx-ledger-head span:nth-child(4) {
+  text-align: right;
+}
+
+.tx-ledger-group + .tx-ledger-group {
+  border-top: 1px solid var(--border);
+}
+.tx-ledger-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 18px;
+  background: color-mix(in oklch, var(--primary) 4%, var(--card));
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 750;
+}
+.tx-ledger-day-head small {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.tx-ledger-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tx-ledger-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 78px 132px 132px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid color-mix(in oklch, var(--border) 65%, transparent);
+}
+.tx-ledger-row:last-child {
+  border-bottom: 0;
+}
+.tx-ledger-row:hover {
+  background: color-mix(in oklch, var(--primary) 3%, transparent);
+}
+
+.tx-ledger-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--success-bg);
+  color: var(--success);
+}
+.tx-ledger-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.tx-ledger-icon--payment {
+  background: color-mix(in oklch, var(--primary) 10%, var(--card));
+  color: var(--primary);
+}
+.tx-ledger-icon--other {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.tx-ledger-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.tx-ledger-title {
+  color: var(--foreground);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.tx-ledger-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  color: var(--muted-foreground);
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+.tx-ledger-meta span:last-child {
+  color: color-mix(in oklch, var(--primary) 78%, var(--foreground));
+  font-weight: 650;
+}
+.tx-ledger-meta i {
+  font-style: normal;
+  opacity: 0.6;
+}
+
+.tx-ledger-date {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.tx-ledger-amount {
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.tx-ledger-amount.is-credit {
+  color: #0b7a5f;
+}
+.tx-ledger-amount.is-debit {
+  color: var(--foreground);
+}
+
+.tx-ledger-balance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+.tx-ledger-balance small {
+  color: var(--muted-foreground);
+  font-size: 8px;
+  line-height: 1.3;
+}
+.tx-ledger-balance strong {
+  color: var(--foreground);
+  font-size: 10.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tx-hero-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  .tx-ledger-head {
+    display: none;
+  }
+  .tx-ledger-day-head {
+    padding: 9px 14px;
+  }
+  .tx-ledger-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon main amount"
+      "icon meta balance";
+    gap: 4px 10px;
+    padding: 12px 14px;
+  }
+  .tx-ledger-icon {
+    grid-area: icon;
+    align-self: start;
+  }
+  .tx-ledger-main {
+    display: contents;
+  }
+  .tx-ledger-title {
+    grid-area: main;
+  }
+  .tx-ledger-meta {
+    grid-area: meta;
+    font-size: 9px;
+  }
+  .tx-ledger-date {
+    display: none;
+  }
+  .tx-ledger-amount {
+    grid-area: amount;
+  }
+  .tx-ledger-balance {
+    grid-area: balance;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  .tx-ledger-balance small {
+    font-size: 8px;
+  }
+  .tx-ledger-balance strong {
+    font-size: 9.5px;
+  }
+  body.customer-session .account-layout .tx-hero .search-field {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    height: 44px;
+  }
+  .tx-ledger-panel {
+    border-radius: 14px;
+  }
+}

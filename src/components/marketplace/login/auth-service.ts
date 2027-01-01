@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { identityFromUser, type AuthIdentity } from "./auth-identity";
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -101,16 +102,17 @@ export function normalizeLocalPhone(raw: string, dialCode: string) {
   return digits.replace(/^0+(?=\d)/, "");
 }
 
-export type SignInResult = { mfaRequired: boolean };
+export type SignInResult = { mfaRequired: boolean; identity?: AuthIdentity };
 
 export async function signInWithEmail(email: string, password: string): Promise<SignInResult> {
   const result = await supabase.auth.signInWithPassword({ email, password });
   if (result.error) throw result.error;
+  const identity = identityFromUser(result.data.user, { email });
   const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   if (assurance?.nextLevel === "aal2" && assurance.currentLevel !== "aal2") {
-    return { mfaRequired: true };
+    return { mfaRequired: true, identity };
   }
-  return { mfaRequired: false };
+  return { mfaRequired: false, identity };
 }
 
 /**
@@ -169,7 +171,7 @@ export type RegistrationAccountInput = {
 };
 
 export type RegistrationAccountResult =
-  | { status: "signed-in"; email: string }
+  | { status: "signed-in"; email: string; identity: AuthIdentity }
   | { status: "confirmation"; email: string };
 
 /**
@@ -225,7 +227,11 @@ export async function registerAccount(
     } catch {
       /* profile trigger remains the source of truth if this optional sync fails */
     }
-    return { status: "signed-in", email };
+    return {
+      status: "signed-in",
+      email,
+      identity: identityFromUser(result.data.user, { name: fullName, email }),
+    };
   }
 
   return { status: "confirmation", email };

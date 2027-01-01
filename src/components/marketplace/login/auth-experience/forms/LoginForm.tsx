@@ -6,6 +6,8 @@ import { AuthFormField } from "../components/AuthFormField";
 import { GoogleMark } from "../components/GoogleMark";
 import { RevealButton } from "../components/RevealButton";
 import type { AuthEntryMode, AuthFieldErrors, AuthPresentation } from "../types";
+import type { AuthIdentity } from "../../auth-identity";
+import { clearOAuthIntent, rememberOAuthIntent, validateReturnTo } from "../../redirect";
 import {
   EMAIL_PATTERN,
   friendlyAuthError,
@@ -19,12 +21,14 @@ export type LoginFormProps = {
   presentation?: AuthPresentation | undefined;
   notice?: string | undefined;
   callbackError?: string | undefined;
+  /** Validated in-app destination to restore after authentication/OAuth. */
+  returnTo?: string | null | undefined;
   onSwitchMode: (mode: AuthEntryMode) => void;
   onClose?: (() => void) | undefined;
   /** Called when the customer is signed in and no MFA step is required. */
-  onAuthenticated: () => void;
+  onAuthenticated: (identity?: AuthIdentity) => void;
   /** Called when Supabase reports that a TOTP challenge is required. */
-  onMfaRequired: () => void;
+  onMfaRequired: (identity?: AuthIdentity) => void;
 };
 
 type BusyAction = "login" | "google" | "resend" | null;
@@ -52,12 +56,15 @@ export function LoginForm({
   presentation = "page",
   notice,
   callbackError,
+  returnTo,
   onSwitchMode,
   onClose,
   onAuthenticated,
   onMfaRequired,
 }: LoginFormProps) {
   const baseId = `ae-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const safeReturnTo = validateReturnTo(returnTo);
+  const registerSearch = safeReturnTo && safeReturnTo !== "/" ? { returnTo: safeReturnTo } : {};
   const emailId = `${baseId}-email`;
   const passwordId = `${baseId}-password`;
   const Heading = presentation === "page" ? "h1" : "h2";
@@ -161,10 +168,10 @@ export function LoginForm({
     try {
       const result = await signInWithEmail(email.trim().toLowerCase(), password);
       if (result.mfaRequired) {
-        onMfaRequired();
+        onMfaRequired(result.identity);
         return;
       }
-      onAuthenticated();
+      onAuthenticated(result.identity);
     } catch (caught) {
       const friendly = friendlyAuthError(caught);
       setError(friendly);
@@ -185,9 +192,13 @@ export function LoginForm({
     setInfo("");
     try {
       const authorizeUrl = await getGoogleAuthorizeUrl();
+      // Mark this as an explicit OAuth attempt so the /auth callback can show
+      // the success confirmation and restore the intended destination.
+      rememberOAuthIntent(safeReturnTo);
       // On success the browser navigates to Google; keep the button busy.
       window.location.assign(authorizeUrl);
     } catch (caught) {
+      clearOAuthIntent();
       setError(friendlyAuthError(caught));
       attemptRef.current = false;
       setBusyAction(null);
@@ -251,7 +262,12 @@ export function LoginForm({
         </div>
       )}
 
-      <form className={styles.form} onSubmit={handleSubmit} noValidate aria-busy={busyAction === "login"}>
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit}
+        noValidate
+        aria-busy={busyAction === "login"}
+      >
         <AuthFormField
           id={emailId}
           name="email"
@@ -346,7 +362,7 @@ export function LoginForm({
             Create account
           </button>
         ) : (
-          <Link to="/register" className={styles.textLink}>
+          <Link to="/register" search={registerSearch} className={styles.textLink}>
             Create account
           </Link>
         )}

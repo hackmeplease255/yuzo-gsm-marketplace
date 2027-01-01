@@ -13,8 +13,7 @@ export type AuthModalProps = {
   children: ReactNode;
 };
 
-const DEFAULT_DESCRIPTION =
-  "Access your TECHFIX UNLOCKER HUB wallet, orders and GSM services.";
+const DEFAULT_DESCRIPTION = "Access your TECHFIX UNLOCKER HUB wallet, orders and GSM services.";
 
 /**
  * Shared two-panel shell for the login and registration experience. In modal

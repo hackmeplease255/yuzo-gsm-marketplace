@@ -1,13 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowLeft,
-  Check,
-  ChevronDown,
-  Loader2,
-  Mail,
-  TriangleAlert,
-} from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, Loader2, Mail, TriangleAlert } from "lucide-react";
 import { toast } from "sonner";
 import { AuthFormField } from "../components/AuthFormField";
 import { AuthStepIndicator } from "../components/AuthStepIndicator";
@@ -38,15 +31,19 @@ import {
   registerAccount,
   resendConfirmationEmail,
 } from "../../auth-service";
+import type { AuthIdentity } from "../../auth-identity";
+import { clearOAuthIntent, rememberOAuthIntent, validateReturnTo } from "../../redirect";
 import styles from "../styles/AuthExperience.module.css";
 
 export type RegistrationWizardProps = {
   presentation?: AuthPresentation | undefined;
   callbackError?: string | undefined;
+  /** Validated in-app destination to restore after authentication/OAuth. */
+  returnTo?: string | null | undefined;
   onSwitchMode: (mode: AuthEntryMode) => void;
   onClose?: (() => void) | undefined;
   /** Called when the account was created and a session is already active. */
-  onAuthenticated: () => void;
+  onAuthenticated: (identity?: AuthIdentity) => void;
 };
 
 type BusyAction = "register" | "google" | "resend" | null;
@@ -105,7 +102,8 @@ function validatePasswordPair(password: string, confirmPassword: string): AuthFi
   if (!password) {
     next.password = "Enter a password.";
   } else if (!passwordChecks(password).valid) {
-    next.password = "Choose a password with at least 8 characters, including a letter and a number.";
+    next.password =
+      "Choose a password with at least 8 characters, including a letter and a number.";
   }
   if (!confirmPassword) {
     next.confirmPassword = "Type your password again.";
@@ -124,12 +122,15 @@ function validatePasswordPair(password: string, confirmPassword: string): AuthFi
 export function RegistrationWizard({
   presentation = "page",
   callbackError,
+  returnTo,
   onSwitchMode,
   onClose,
   onAuthenticated,
 }: RegistrationWizardProps) {
   const baseId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const isModal = presentation === "modal";
+  const safeReturnTo = validateReturnTo(returnTo);
+  const loginSearch = safeReturnTo && safeReturnTo !== "/" ? { returnTo: safeReturnTo } : {};
   const Heading = presentation === "page" ? "h1" : "h2";
   const fieldIds: Record<AuthFieldName, string> = {
     fullName: `${baseId}-fullName`,
@@ -279,9 +280,11 @@ export function RegistrationWizard({
     setServerError("");
     try {
       const authorizeUrl = await getGoogleAuthorizeUrl();
+      rememberOAuthIntent(safeReturnTo);
       // On success the browser navigates to Google; keep the button busy.
       window.location.assign(authorizeUrl);
     } catch (caught) {
+      clearOAuthIntent();
       setServerError(friendlyAuthError(caught));
       attemptRef.current = false;
       setBusyAction(null);
@@ -339,7 +342,7 @@ export function RegistrationWizard({
       });
 
       if (result.status === "signed-in") {
-        onAuthenticated();
+        onAuthenticated(result.identity);
         return;
       }
 
@@ -378,7 +381,7 @@ export function RegistrationWizard({
       Login
     </button>
   ) : (
-    <Link to="/auth" className={styles.textLink}>
+    <Link to="/auth" search={loginSearch} className={styles.textLink}>
       Login
     </Link>
   );
@@ -393,7 +396,10 @@ export function RegistrationWizard({
           <Heading className={styles.title}>Confirm your email</Heading>
         </header>
 
-        <div className={`${styles.banner} ${styles.bannerNotice} ${styles.confirmationCard}`} role="status">
+        <div
+          className={`${styles.banner} ${styles.bannerNotice} ${styles.confirmationCard}`}
+          role="status"
+        >
           <Mail className={styles.bannerIcon} aria-hidden="true" />
           <div className={styles.bannerBody}>
             <p className={styles.confirmationTitle}>
@@ -537,9 +543,7 @@ export function RegistrationWizard({
                 {busyAction === "google" ? "Connecting to Google…" : "Continue with Google"}
               </button>
 
-              <p className={styles.switchLine}>
-                Already have an account? {switchToLoginControl}
-              </p>
+              <p className={styles.switchLine}>Already have an account? {switchToLoginControl}</p>
             </>
           )}
 
@@ -642,9 +646,7 @@ export function RegistrationWizard({
                 </div>
               </form>
 
-              <p className={styles.switchLine}>
-                Already have an account? {switchToLoginControl}
-              </p>
+              <p className={styles.switchLine}>Already have an account? {switchToLoginControl}</p>
             </>
           )}
 
@@ -694,7 +696,11 @@ export function RegistrationWizard({
 
                 <div className={styles.passwordBlock} aria-live="polite">
                   <div className={styles.strengthRow}>
-                    <span className={styles.strengthBars} data-score={strength.score} aria-hidden="true">
+                    <span
+                      className={styles.strengthBars}
+                      data-score={strength.score}
+                      aria-hidden="true"
+                    >
                       {[0, 1, 2, 3].map((index) => (
                         <i
                           key={index}
@@ -780,9 +786,7 @@ export function RegistrationWizard({
                 </div>
               </form>
 
-              <p className={styles.switchLine}>
-                Already have an account? {switchToLoginControl}
-              </p>
+              <p className={styles.switchLine}>Already have an account? {switchToLoginControl}</p>
 
               <p className={styles.consent}>
                 By creating an account, you agree to our{" "}

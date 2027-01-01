@@ -1,0 +1,264 @@
+/* Bottom-left marketplace highlights and genuine completed-activity cards. */
+
+.layer {
+  position: fixed;
+  left: 22px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 34;
+  width: min(348px, calc(100vw - 44px));
+  pointer-events: none;
+}
+
+.motion {
+  width: 100%;
+  pointer-events: auto;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 36px 12px 12px;
+  border: 1px solid color-mix(in oklch, var(--primary) 14%, var(--border));
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow:
+    0 20px 46px -20px oklch(0.25 0.07 260 / 42%),
+    0 4px 12px -4px oklch(0.25 0.07 260 / 16%);
+}
+
+.media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 12px;
+  background: var(--secondary);
+  isolation: isolate;
+}
+
+.media :global(.product-art) {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.media :global(.product-art.has-logo) {
+  padding: 4px;
+  background: var(--card);
+}
+
+.media :global(.product-art.has-artwork) {
+  padding: 0;
+}
+
+.media :global(.product-art .brand-logo) {
+  border-radius: 9px;
+}
+
+.flagTile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px oklch(0.25 0.07 260 / 10%);
+}
+
+.flagBadge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 23px;
+  height: 23px;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  background: var(--card);
+  box-shadow: 0 3px 8px oklch(0.25 0.07 260 / 26%);
+  z-index: 2;
+}
+
+.flagBadge img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.iconTile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+}
+
+.iconTileActivity {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.iconTilePromo {
+  color: oklch(0.58 0.14 73);
+  background: color-mix(in oklch, var(--gold) 24%, var(--card));
+}
+
+.body {
+  min-width: 0;
+  flex: 1;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kickerActivity {
+  color: var(--success);
+}
+
+.kickerPromo {
+  color: oklch(0.54 0.13 70);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+}
+
+.dotActivity {
+  background: var(--success);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--success) 16%, transparent);
+}
+
+.dotPromo {
+  background: oklch(0.74 0.16 78);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--gold) 22%, transparent);
+}
+
+.message {
+  margin: 0 0 5px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.42;
+  color: var(--foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
+.metaStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 750;
+}
+
+.metaStatusActivity {
+  color: var(--success);
+}
+
+.metaStatusPromo {
+  color: oklch(0.54 0.13 70);
+}
+
+.separator {
+  opacity: 0.5;
+}
+
+.metaDetail {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.close {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-foreground);
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+.close:hover {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+@media (max-width: 700px) {
+  .layer {
+    left: 10px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    width: min(316px, calc(100vw - 92px));
+  }
+  .card {
+    gap: 10px;
+    padding: 10px 32px 10px 10px;
+    border-radius: 14px;
+  }
+  .media {
+    width: 46px;
+    height: 46px;
+    flex-basis: 46px;
+    border-radius: 11px;
+  }
+  .message {
+    font-size: 11.5px;
+  }
+  .kicker {
+    font-size: 8px;
+  }
+  .meta {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .close {
+    transition: none;
+  }
+}

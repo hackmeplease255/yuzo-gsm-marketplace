@@ -1,5 +1,10 @@
 import type { Tables } from "@/integrations/supabase/types";
-export type Service = Tables<"services">;
+export type Service = Tables<"services"> & {
+  /** Added by deploy/admin-upgrade.sql; optional until the upgrade is applied. */
+  artwork_url?: string | null;
+  brand_logo_url?: string | null;
+  archived_at?: string | null;
+};
 export type Order = Tables<"orders">;
 export type Transaction = Tables<"wallet_transactions">;
 export const brand = "TECHFIX UNLOCKER HUB";
@@ -75,10 +80,7 @@ export const NEW_SERVICE_DAYS = 30;
  * created inside the freshness window. This keeps the badge on genuinely recent
  * products instead of marking the whole catalogue as new.
  */
-export function isFreshService(
-  service: Pick<Service, "is_new" | "created_at">,
-  now = Date.now(),
-) {
+export function isFreshService(service: Pick<Service, "is_new" | "created_at">, now = Date.now()) {
   if (!service.is_new) return false;
   const created = Date.parse(service.created_at);
   if (Number.isNaN(created)) return true;

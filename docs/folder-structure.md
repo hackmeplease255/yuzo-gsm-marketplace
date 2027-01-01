@@ -21,6 +21,7 @@ yuzo-gsm-marketplace-main/
 │   │   ├── index.tsx
 │   │   ├── services.tsx
 │   │   ├── services_.$slug.tsx
+│   │   ├── imei.tsx, licenses.tsx, rental.tsx
 │   │   ├── support.tsx
 │   │   ├── auth.tsx, register.tsx, ...
 │   │   ├── _authenticated/       # protected account pages
@@ -30,10 +31,18 @@ yuzo-gsm-marketplace-main/
 │   │   ├── admin/                # console UI + admin.css
 │   │   ├── marketplace/
 │   │   │   ├── home-page/        # header, hero, footer, quick-order, loading, ...
-│   │   │   ├── dashboard/        # dashboard view, animated number
-│   │   │   ├── orders/           # orders view, tracking modal
-│   │   │   ├── payments/         # wallet view, payment logos
-│   │   │   ├── login/            # session, auth form/dialog, mfa
+│   │   │   ├── customer-dashboard/ # DashboardView, index (dashboard/ = compat re-export)
+│   │   │   ├── customer-orders/  # OrdersView, orderFilters, index (orders/ keeps old imports)
+│   │   │   ├── customer-profile/ # ProfileView, index
+│   │   │   ├── customer-support/ # SupportTickets, index
+│   │   │   ├── payments/         # modular wallet/payment system (see below)
+│   │   │   ├── login/            # session, auth form/dialog, redirect, identity, auth-experience/
+│   │   │   │   └── auth-experience/
+│   │   │   │       ├── AuthExperience.tsx, data.ts, types.ts, index.ts
+│   │   │   │       ├── forms/        # LoginForm, RegistrationWizard
+│   │   │   │       ├── components/   # AuthModal, AuthSuccessScreen, AuthArtwork, ...
+│   │   │   │       ├── styles/       # AuthExperience + AuthSuccessScreen CSS modules
+│   │   │   │       └── assets/       # auth-artwork.webp
 │   │   │   ├── other-features/   # logo, product art, market provider, ...
 │   │   │   └── service-pages/    # universal service detail page
 │   │   └── ui/                   # shadcn/Radix primitives
@@ -45,17 +54,18 @@ yuzo-gsm-marketplace-main/
 │   │   ├── admin.functions.ts    # admin server functions
 │   │   ├── admin.server.ts       # maintenance read
 │   │   ├── assistant.functions.ts# AI assistant
-│   │   ├── fimipay.functions.ts  # deposit server functions
+│   │   ├── fimipay.functions.ts  # deposit server functions + getWalletFundingOptions
 │   │   ├── fimipay.server.ts     # Fimi Pay helpers (server only)
 │   │   ├── maintenance*.ts
 │   │   ├── imei.ts
 │   │   └── utils.ts
 │   ├── integrations/supabase/    # client, server client, auth, types (generated)
 │   ├── hooks/use-mobile.tsx
-│   ├── styles.css                # design tokens
+│   ├── styles.css                # design tokens + account/order styles
 │   ├── admin.css
 │   ├── router.tsx, start.ts, server.ts
-│   └── test/                     # Vitest tests
+│   └── test/                     # Vitest tests (admin, app-routing, customer-experience,
+│                                 #   footer-auth, marketplace)
 ├── public/
 │   ├── brands/                   # tool logos (png + manifest)
 │   ├── flags/                    # country flags
@@ -66,7 +76,25 @@ yuzo-gsm-marketplace-main/
 ├── deploy/                       # VPS scripts, PM2 config, admin SQL
 ├── backups/
 ├── TECHFIX-UNLOCKER-LIVE/        # separate git clone (older snapshot)
-└── visual-review/                # review notes
+└── visual-review/                # review notes/screenshots (customer/edge-qa = latest QA)
+```
+
+## payments/ subfolders
+
+```
+payments/
+├── index.ts
+├── wallet-view.tsx               # compatibility re-export
+├── payment-logos.tsx
+├── wallet/                       # WalletView.tsx, walletSummary.ts
+├── add-funds/                    # AddFundsForm.tsx, amount.ts
+├── payment-methods/              # methods.ts, PaymentMethodPicker.tsx
+├── payment-status/               # paymentStatus.ts, PaymentStatusPanel.tsx
+├── transactions/                 # TransactionList.tsx, transactionFilters.ts, styles/
+├── hooks/                        # useWalletFunding.ts, useDepositPolling.ts
+├── components/                   # StatusPill.tsx, format.ts
+├── types/                        # index.ts
+└── styles/                       # payments.css
 ```
 
 ## Important notes
@@ -76,3 +104,6 @@ yuzo-gsm-marketplace-main/
 - `src/integrations/supabase/client.ts` and `client.server.ts` are generated. Do not edit.
 - `src/integrations/supabase/auth-middleware.ts` is generated. Do not edit.
 - `drizzle/schema.ts` is auto-generated and intentionally blank. Do not edit.
+- Legacy paths `dashboard/dashboard-view.tsx`, `orders/orders-view.tsx`,
+  `orders/index.ts` and `payments/wallet-view.tsx` are compatibility re-exports.
+  New code should import the modular folders.

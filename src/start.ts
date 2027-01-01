@@ -2,7 +2,7 @@ import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/r
 
 import { renderErrorPage } from "./lib/error-page";
 import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
-import { readMaintenanceState } from "@/lib/admin.server";
+import { readMaintenanceState } from "@/lib/admin/admin.server";
 import { renderMaintenanceHtml } from "@/lib/maintenance-html";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {

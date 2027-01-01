@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -29,7 +29,24 @@ import { useMarket } from "@/components/marketplace/other-features/market-provid
 import { MarketSelector } from "@/components/marketplace/other-features/country-selector";
 import { LanguageSelect } from "@/components/marketplace/other-features/language-select";
 import { categoryIcon } from "@/components/marketplace/home-page/category-icons";
+import { CustomerHeader } from "@/components/marketplace/customer-navigation";
+import { useTheme } from "@/components/marketplace/theme";
 import styles from "./Header.module.css";
+
+/** Pages that use the authenticated customer header. The public home page keeps
+ * its existing header, both for guests and signed-in customers. */
+function isCustomerPage(pathname: string) {
+  if (!pathname || pathname === "/") return false;
+  return ![
+    "/auth",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+    "/icloud-checker",
+    "/admin",
+    "/legal",
+  ].some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
 
 const drawerTools = ["TSM", "UnlockTool", "Chimera", "Phoenix"];
 
@@ -40,25 +57,19 @@ export function Header() {
   const [drawer, setDrawer] = useState(false);
   const [account, setAccount] = useState(false);
   const [authMode, setAuthMode] = useState<"login" | "register" | null>(null);
-  const [dark, setDark] = useState<boolean>(() => {
-    if (typeof window === "undefined") return false;
-    const saved = window.localStorage.getItem("tfx-theme");
-    if (saved === "dark") return true;
-    if (saved === "light") return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
+  const { dark, toggleTheme } = useTheme();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const showCustomerHeader = !!user && isCustomerPage(pathname);
   const [scrolled, setScrolled] = useState(false);
   const accountRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-    try {
-      window.localStorage.setItem("tfx-theme", dark ? "dark" : "light");
-    } catch {
-      // Ignore storage failures; the toggle still works for this session.
-    }
-  }, [dark]);
+    document.body.classList.toggle("customer-session", showCustomerHeader);
+    return () => {
+      document.body.classList.remove("customer-session");
+    };
+  }, [showCustomerHeader]);
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 18);
     update();
@@ -72,14 +83,9 @@ export function Header() {
       const mode = (event as CustomEvent<"login" | "register">).detail;
       if (mode === "login" || mode === "register") openAuth(mode);
     }
-    function onTheme() {
-      setDark((value) => !value);
-    }
     window.addEventListener("tfx:auth", onAuth);
-    window.addEventListener("tfx:theme-toggle", onTheme);
     return () => {
       window.removeEventListener("tfx:auth", onAuth);
-      window.removeEventListener("tfx:theme-toggle", onTheme);
     };
   }, []);
   useEffect(() => {
@@ -116,6 +122,10 @@ export function Header() {
     setAccount(false);
     setAuthMode(mode);
   }
+
+  // Authenticated customer pages share the reference header and account menu.
+  // The public home page keeps the original header unchanged.
+  if (showCustomerHeader) return <CustomerHeader />;
 
   return (
     <>
@@ -202,7 +212,7 @@ export function Header() {
               className="nav-icon nav-theme"
               variant="ghost"
               size="icon"
-              onClick={() => setDark(!dark)}
+              onClick={toggleTheme}
               title={dark ? "Light theme" : "Dark theme"}
               aria-label={dark ? "Light theme" : "Dark theme"}
             >
@@ -370,11 +380,7 @@ export function Header() {
                   const Icon = categoryIcon(index);
                   if ((category as any).id === "imei") {
                     return (
-                      <Link
-                        to="/imei"
-                        key={(category as any).id}
-                        onClick={() => setDrawer(false)}
-                      >
+                      <Link to="/imei" key={(category as any).id} onClick={() => setDrawer(false)}>
                         <span className="drawer-service-icon">
                           <Icon />
                         </span>
@@ -500,7 +506,7 @@ export function Header() {
                 <Button
                   variant="outline"
                   size="icon"
-                  onClick={() => setDark(!dark)}
+                  onClick={toggleTheme}
                   aria-label={dark ? "Use light theme" : "Use dark theme"}
                 >
                   {dark ? <Sun /> : <Moon />}

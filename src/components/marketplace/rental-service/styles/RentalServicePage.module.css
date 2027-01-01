@@ -1051,3 +1051,54 @@
     animation: none;
   }
 }
+
+/* Authenticated dark theme: reference navy cards and teal price pills. */
+:global(html.dark body.customer-session) .page {
+  background:
+    radial-gradient(900px 320px at 12% -60px, rgba(37, 99, 235, 0.16), transparent 70%),
+    #101d31;
+}
+
+:global(html.dark body.customer-session) .toolbar {
+  background: #13233d;
+  border-color: rgba(148, 178, 224, 0.16);
+  box-shadow: 0 12px 30px rgba(2, 8, 20, 0.25);
+}
+
+:global(html.dark body.customer-session) .card {
+  background: #13233d;
+  border-color: rgba(148, 178, 224, 0.14);
+  box-shadow: 0 10px 24px rgba(2, 8, 20, 0.22);
+}
+
+:global(html.dark body.customer-session) .card:hover,
+:global(html.dark body.customer-session) .card:focus-within {
+  border-color: rgba(76, 145, 255, 0.62);
+  box-shadow: 0 16px 34px rgba(2, 8, 20, 0.42);
+}
+
+:global(html.dark body.customer-session) .thumb {
+  background: linear-gradient(145deg, #1a3358, #0a172b);
+  border: 1px solid rgba(148, 178, 224, 0.12);
+}
+
+:global(html.dark body.customer-session) .price {
+  background: rgba(22, 160, 128, 0.16);
+  border-color: rgba(75, 216, 182, 0.34);
+  color: #67e6c6;
+  font-weight: 800;
+}
+
+:global(html.dark body.customer-session) .barOn {
+  background: #4bd8b6;
+}
+
+:global(html.dark body.customer-session) .statusOn {
+  color: #4bd8b6;
+}
+
+:global(html.dark body.customer-session) .totalPill {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(108, 177, 255, 0.28);
+  color: #8ec3ff;
+}

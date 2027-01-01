@@ -98,7 +98,7 @@ export function OurPicks({ services, market }: { services: Service[]; market: Ma
                   {pick.id === "rental" ? (
                     items.map((item) => (
                       <span className="pick-banner-tile" key={item.id}>
-                        <ProductArt brand={item.brand} />
+                        <ProductArt brand={item.brand} artworkUrl={item.artwork_url ?? undefined} brandLogoUrl={item.brand_logo_url ?? undefined} />
                       </span>
                     ))
                   ) : (

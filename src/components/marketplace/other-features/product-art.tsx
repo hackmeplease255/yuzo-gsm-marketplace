@@ -49,10 +49,32 @@ function iconFor(brand: string) {
   return KeyRound;
 }
 
-export function BrandLogo({ brand, onFail }: { brand: string; onFail?: () => void }) {
+export function BrandLogo({
+  brand,
+  onFail,
+  overrideUrl,
+}: {
+  brand: string;
+  onFail?: () => void;
+  overrideUrl?: string | undefined;
+}) {
   const slug = brandSlugs[brand];
   const [extension, setExtension] = useState<"png" | "svg" | null>("png");
   useEffect(() => setExtension("png"), [slug]);
+  if (overrideUrl) {
+    return (
+      <img
+        className="brand-logo"
+        src={overrideUrl}
+        alt={`${brand} logo`}
+        width={640}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        onError={onFail}
+      />
+    );
+  }
   if (!slug || !extension) return null;
   return (
     <img
@@ -75,18 +97,49 @@ export function BrandLogo({ brand, onFail }: { brand: string; onFail?: () => voi
   );
 }
 
-export function ProductArt({ brand, small = false }: { brand: string; small?: boolean }) {
+export function ProductArt({
+  brand,
+  small = false,
+  artworkUrl,
+  brandLogoUrl,
+}: {
+  brand: string;
+  small?: boolean;
+  artworkUrl?: string | undefined;
+  brandLogoUrl?: string | undefined;
+}) {
   const Icon = iconFor(brand);
   const [logoFailed, setLogoFailed] = useState(false);
-  useEffect(() => setLogoFailed(false), [brand]);
-  const hasLogo = Boolean(brandSlugs[brand]) && !logoFailed;
+  const [artworkFailed, setArtworkFailed] = useState(false);
+  useEffect(() => {
+    setLogoFailed(false);
+    setArtworkFailed(false);
+  }, [brand, artworkUrl, brandLogoUrl]);
+
+  if (artworkUrl && !artworkFailed) {
+    return (
+      <div className={`product-art ${small ? "small" : ""} has-artwork`}>
+        <span className="product-circuit" />
+        <img
+          className="product-artwork-img"
+          src={artworkUrl}
+          alt={`${brand} service artwork`}
+          loading="lazy"
+          decoding="async"
+          onError={() => setArtworkFailed(true)}
+        />
+      </div>
+    );
+  }
+
+  const hasLogo = (Boolean(brandLogoUrl) || Boolean(brandSlugs[brand])) && !logoFailed;
   return (
     <div
       className={`product-art ${small ? "small" : ""} ${hasLogo ? "has-logo" : ""} art-${brand.toLowerCase().replace(/[^a-z]/g, "")}`}
     >
       <span className="product-circuit" />
       {hasLogo ? (
-        <BrandLogo brand={brand} onFail={() => setLogoFailed(true)} />
+        <BrandLogo brand={brand} overrideUrl={brandLogoUrl} onFail={() => setLogoFailed(true)} />
       ) : (
         <div className="software-box">
           <span className="box-kicker">PROFESSIONAL GSM</span>

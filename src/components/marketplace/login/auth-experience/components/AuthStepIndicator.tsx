@@ -1,12 +1,6 @@
 import styles from "../styles/AuthExperience.module.css";
 
-export function AuthStepIndicator({
-  step,
-  total = 3,
-}: {
-  step: number;
-  total?: number;
-}) {
+export function AuthStepIndicator({ step, total = 3 }: { step: number; total?: number }) {
   return (
     <div
       className={styles.stepIndicator}

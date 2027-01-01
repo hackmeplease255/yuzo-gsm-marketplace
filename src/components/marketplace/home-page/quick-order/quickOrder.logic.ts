@@ -5,16 +5,21 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
  * Desktop opens the Quick Order modal instead of navigating away.
- * Phones and tablets (under 1024px) keep the existing link navigation.
+ * Catalogue and category cards pass allowSmallScreens so phones and tablets
+ * open the same order flow as a bottom sheet. The public homepage leaves that
+ * option off and keeps its existing link navigation.
  */
-export function shouldOpenQuickOrder(event: {
-  defaultPrevented: boolean;
-  button: number;
-  metaKey: boolean;
-  ctrlKey: boolean;
-  shiftKey: boolean;
-  altKey: boolean;
-}): boolean {
+export function shouldOpenQuickOrder(
+  event: {
+    defaultPrevented: boolean;
+    button: number;
+    metaKey: boolean;
+    ctrlKey: boolean;
+    shiftKey: boolean;
+    altKey: boolean;
+  },
+  allowSmallScreens = false,
+): boolean {
   if (
     event.defaultPrevented ||
     event.button !== 0 ||
@@ -25,6 +30,7 @@ export function shouldOpenQuickOrder(event: {
   ) {
     return false;
   }
+  if (allowSmallScreens) return true;
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
   return window.matchMedia("(min-width: 1024px)").matches;
 }

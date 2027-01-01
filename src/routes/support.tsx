@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import {
   MessageCircle,
@@ -14,6 +15,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/components/marketplace/login/session";
+import { SupportTickets } from "@/components/marketplace/customer-support";
 import { supabase } from "@/integrations/supabase/client";
 import { head, whatsapp } from "@/lib/marketplace";
 export const Route = createFileRoute("/support")({
@@ -26,6 +28,7 @@ export const Route = createFileRoute("/support")({
 });
 function Support() {
   const { user } = useSession();
+  const qc = useQueryClient();
   const [busy, setBusy] = useState(false);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,6 +44,7 @@ function Support() {
     else {
       toast.success("Support ticket submitted");
       form.reset();
+      void qc.invalidateQueries({ queryKey: ["account"] });
     }
     setBusy(false);
   }
@@ -189,6 +193,7 @@ function Support() {
           </div>
         </div>
       </div>
+      <SupportTickets />
     </div>
   );
 }

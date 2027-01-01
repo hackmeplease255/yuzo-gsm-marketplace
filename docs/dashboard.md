@@ -1,7 +1,9 @@
 # Dashboard
 
 Route: `/_authenticated/dashboard`. Component: `DashboardView`
-(`src/components/marketplace/dashboard/dashboard-view.tsx`).
+(`src/components/marketplace/customer-dashboard/DashboardView.tsx`).
+`src/components/marketplace/dashboard/dashboard-view.tsx` is a compatibility
+re-export; `customer-dashboard/index.ts` is the module barrel.
 
 ## Content
 
@@ -18,6 +20,12 @@ Route: `/_authenticated/dashboard`. Component: `DashboardView`
 
 Loaded via `accountQuery` + `servicesQuery`. Wallet, orders, transactions,
 profile from account; services for product art.
+
+## Navigation
+
+The dashboard is reached from the header account menu/account sidebar. After
+sign-in customers land on the marketplace `/` by default; profile, dashboard,
+wallet, orders, transactions and support are reachable from account navigation.
 
 ## Demo
 

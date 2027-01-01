@@ -19,11 +19,14 @@ import { QuickOrderProvider } from "@/components/marketplace/home-page/quick-ord
 import { BootLoadingLayer, PageLoadingProvider } from "@/components/marketplace/home-page/loading";
 import { Header } from "@/components/marketplace/home-page/header";
 import { Footer } from "@/components/marketplace/home-page/footer";
-import { MaintenanceScreen } from "@/components/admin/maintenance-screen";
+import { MaintenanceScreen } from "@/components/admin/components/MaintenanceScreen";
 import { Toaster } from "@/components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { getMaintenanceState } from "@/lib/admin.functions";
+import { getMaintenanceState, getPublicBranding } from "@/lib/admin/admin.functions";
+import type { PublicBranding } from "@/lib/admin/admin.server";
 import type { MaintenanceState } from "@/lib/maintenance";
+import { BrandingProvider } from "@/components/marketplace/other-features/branding";
+import { ThemeProvider } from "@/components/marketplace/theme";
 
 function NotFoundComponent() {
   return (
@@ -85,10 +88,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const THEME_BOOT_SCRIPT = `(function(){try{var k="tfx-theme";var s=localStorage.getItem(k);var d=s==="dark"||(s!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: async (): Promise<{ maintenance: MaintenanceState }> => ({
-    maintenance: await getMaintenanceState(),
-  }),
+  loader: async (): Promise<{ maintenance: MaintenanceState; branding: PublicBranding }> => {
+    const [maintenance, branding] = await Promise.all([
+      getMaintenanceState(),
+      getPublicBranding().catch(() => ({
+        logoUrl: "",
+        compactLogoUrl: "",
+        faviconUrl: "",
+        authArtworkUrl: "",
+      })),
+    ]);
+    return { maintenance, branding };
+  },
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -126,6 +140,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
       },
     ],
+    scripts: [{ children: THEME_BOOT_SCRIPT }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -159,7 +174,7 @@ function useAuthLinkBridge() {
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -173,10 +188,21 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { maintenance } = Route.useLoaderData();
+  const { maintenance, branding } = Route.useLoaderData();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const adminArea = pathname === "/admin" || pathname.startsWith("/admin/");
   useAuthLinkBridge();
+
+  useEffect(() => {
+    if (!branding.faviconUrl || typeof document === "undefined") return;
+    let link = document.querySelector<HTMLLinkElement>("link[rel='icon']");
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    link.href = branding.faviconUrl;
+  }, [branding.faviconUrl]);
 
   // Global maintenance gate: every customer-facing route shows the notice,
   // including direct URLs and in-app navigations. Administrator routes stay
@@ -184,8 +210,10 @@ function RootComponent() {
   if (maintenance.enabled && !adminArea) {
     return (
       <QueryClientProvider client={queryClient}>
-        <MaintenanceScreen state={maintenance} />
-        <Toaster richColors position="bottom-left" />
+        <BrandingProvider value={branding}>
+          <MaintenanceScreen state={maintenance} />
+          <Toaster richColors position="bottom-left" />
+        </BrandingProvider>
       </QueryClientProvider>
     );
   }
@@ -194,8 +222,10 @@ function RootComponent() {
   if (adminArea) {
     return (
       <QueryClientProvider client={queryClient}>
-        <Outlet />
-        <Toaster richColors position="top-right" />
+        <BrandingProvider value={branding}>
+          <Outlet />
+          <Toaster richColors position="top-right" />
+        </BrandingProvider>
       </QueryClientProvider>
     );
   }
@@ -205,18 +235,24 @@ function RootComponent() {
       {/* First DOM node in the body: the branded loader paints before the page. */}
       <BootLoadingLayer />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <SessionProvider>
-        <MarketProvider>
-          <QuickOrderProvider>
-            <PageLoadingProvider>
-              <Header />
-              <Outlet />
-              <Footer />
-              <Toaster richColors position="bottom-left" />
-            </PageLoadingProvider>
-          </QuickOrderProvider>
-        </MarketProvider>
-      </SessionProvider>
+      <BrandingProvider value={branding}>
+        <ThemeProvider>
+          <SessionProvider>
+            <MarketProvider>
+              <QuickOrderProvider>
+                <PageLoadingProvider>
+                  <Header />
+                  <main id="main-content" className="site-main">
+                    <Outlet />
+                  </main>
+                  <Footer />
+                  <Toaster richColors position="bottom-left" />
+                </PageLoadingProvider>
+              </QuickOrderProvider>
+            </MarketProvider>
+          </SessionProvider>
+        </ThemeProvider>
+      </BrandingProvider>
     </QueryClientProvider>
   );
 }

@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { accountQuery, servicesQuery } from "@/lib/queries";
 import { head } from "@/lib/marketplace";
 import { AccountLayout } from "@/components/marketplace/dashboard/account-layout";
-import { DashboardView } from "@/components/marketplace/dashboard/dashboard-view";
+import { DashboardView } from "@/components/marketplace/customer-dashboard";
 import { PageError, PageNotFound } from "@/components/marketplace/other-features/route-state";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: async ({ context }) => {

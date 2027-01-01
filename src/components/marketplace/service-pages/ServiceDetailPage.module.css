@@ -1599,3 +1599,242 @@
     animation: none;
   }
 }
+
+/* Authenticated dark theme: matches the marketplace navy card system. */
+:global(html.dark body.customer-session) .page {
+  background:
+    radial-gradient(900px 360px at 50% -80px, rgba(35, 98, 210, 0.16), transparent 70%),
+    transparent;
+}
+
+:global(html.dark body.customer-session) .crumbs,
+:global(html.dark body.customer-session) .crumb {
+  color: #95a9c7;
+}
+
+:global(html.dark body.customer-session) .crumb:hover {
+  color: #6cb1ff;
+}
+
+:global(html.dark body.customer-session) .crumbCurrent {
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .card {
+  background: #13233d;
+  border: 1px solid rgba(148, 178, 224, 0.16);
+  box-shadow: 0 16px 40px rgba(2, 8, 20, 0.28);
+}
+
+:global(html.dark body.customer-session) .headerCard {
+  background-color: #13233d;
+  background-image: none;
+}
+
+:global(html.dark body.customer-session) .descCard {
+  background-color: #13233d;
+  background-image: none;
+}
+
+:global(html.dark body.customer-session) .categoryLink,
+:global(html.dark body.customer-session) .offerLink,
+:global(html.dark body.customer-session) .providerSite,
+:global(html.dark body.customer-session) .resourcesNote,
+:global(html.dark body.customer-session) .inlineLink {
+  color: #6cb1ff;
+}
+
+:global(html.dark body.customer-session) .title,
+:global(html.dark body.customer-session) .toolName,
+:global(html.dark body.customer-session) .descTitle,
+:global(html.dark body.customer-session) .fieldLabel,
+:global(html.dark body.customer-session) .relatedTitle,
+:global(html.dark body.customer-session) .relatedName,
+:global(html.dark body.customer-session) .fulfilList strong {
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .fields::before {
+  background: rgba(148, 178, 224, 0.24);
+}
+
+:global(html.dark body.customer-session) .node {
+  background: #13233d;
+  border-color: rgba(148, 178, 224, 0.45);
+}
+
+:global(html.dark body.customer-session) .inputBox {
+  background: #0d1c31;
+  border-color: rgba(148, 178, 224, 0.24);
+}
+
+:global(html.dark body.customer-session) .inputBox input,
+:global(html.dark body.customer-session) .inputBox textarea {
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .inputBox input::placeholder,
+:global(html.dark body.customer-session) .inputBox textarea::placeholder {
+  color: #8298b8;
+}
+
+:global(html.dark body.customer-session) .pasteBtn {
+  background: #1b3558;
+  color: #b5d1f5;
+}
+
+:global(html.dark body.customer-session) .pasteBtn:hover {
+  background: #24456f;
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .hint,
+:global(html.dark body.customer-session) .payNote,
+:global(html.dark body.customer-session) .subtitle,
+:global(html.dark body.customer-session) .resourcesSub,
+:global(html.dark body.customer-session) .toolSummary,
+:global(html.dark body.customer-session) .descSub,
+:global(html.dark body.customer-session) .providerEyebrow,
+:global(html.dark body.customer-session) .relatedDelivery,
+:global(html.dark body.customer-session) .relatedDelivery .deliveryText {
+  color: #93a8c5;
+}
+
+:global(html.dark body.customer-session) .errorBox {
+  background: rgba(220, 72, 72, 0.14);
+  color: #ff9b9b;
+}
+
+:global(html.dark body.customer-session) .resources {
+  border-top-color: rgba(148, 178, 224, 0.18);
+}
+
+:global(html.dark body.customer-session) .resourcesTitle,
+:global(html.dark body.customer-session) .helpTitle,
+:global(html.dark body.customer-session) .highlightLabel,
+:global(html.dark body.customer-session) .brandSectionTitle {
+  color: #8fa5c4;
+}
+
+:global(html.dark body.customer-session) .resourceBtn {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.22);
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .resourceBtn:hover {
+  border-color: #3b8bf0;
+}
+
+:global(html.dark body.customer-session) .resourceIcon {
+  background: rgba(45, 126, 240, 0.18);
+  color: #6cb1ff;
+}
+
+:global(html.dark body.customer-session) .tab {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.22);
+  color: #b8c9e2;
+}
+
+:global(html.dark body.customer-session) .tabDot {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.4);
+}
+
+:global(html.dark body.customer-session) .tab:hover {
+  border-color: #3b8bf0;
+  color: #6cb1ff;
+}
+
+:global(html.dark body.customer-session) .tabActive {
+  background: #1769e0;
+  border-color: #1769e0;
+  color: #fff;
+}
+
+:global(html.dark body.customer-session) .tab:not(.tabActive) .tabCount {
+  background: #1a3357;
+  color: #b8c9e2;
+}
+
+:global(html.dark body.customer-session) .overviewText,
+:global(html.dark body.customer-session) .trustList li,
+:global(html.dark body.customer-session) .featureItem,
+:global(html.dark body.customer-session) .fulfilList li {
+  color: #c3d3e9;
+}
+
+:global(html.dark body.customer-session) .brandChip {
+  background: rgba(45, 126, 240, 0.16);
+  border-color: rgba(108, 177, 255, 0.28);
+  color: #8ec3ff;
+}
+
+:global(html.dark body.customer-session) .providerSeal {
+  background: rgba(37, 190, 140, 0.14);
+  color: #5ce0b8;
+}
+
+:global(html.dark body.customer-session) .fulfilList,
+:global(html.dark body.customer-session) .helpBlock {
+  border-top-color: rgba(148, 178, 224, 0.18);
+}
+
+:global(html.dark body.customer-session) .helpLink {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.22);
+  color: #b8c9e2;
+}
+
+:global(html.dark body.customer-session) .helpLink:hover {
+  border-color: #3b8bf0;
+  color: #6cb1ff;
+}
+
+:global(html.dark body.customer-session) .highlightTile {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.18);
+}
+
+:global(html.dark body.customer-session) .highlightValue {
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .brandServiceItem {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.2);
+  color: #eef5ff;
+}
+
+:global(html.dark body.customer-session) .brandServiceItem:hover {
+  border-color: #3b8bf0;
+}
+
+:global(html.dark body.customer-session) .relatedItem {
+  background: #102039;
+  border-color: rgba(148, 178, 224, 0.18);
+}
+
+:global(html.dark body.customer-session) .relatedItem:hover {
+  border-color: #3b8bf0;
+}
+
+:global(html.dark body.customer-session) .relatedArt {
+  background:
+    radial-gradient(circle at 50% 80%, rgba(45, 126, 240, 0.18), transparent 55%),
+    #0c1a2e;
+}
+
+:global(html.dark body.customer-session) .relatedPrice,
+:global(html.dark body.customer-session) .brandServicePrice {
+  color: #55dcb8;
+}
+
+:global(html.dark body.customer-session) .relatedDelivery .deliveryBars i {
+  background: rgba(148, 178, 224, 0.28);
+}
+
+:global(html.dark body.customer-session) .relatedDelivery .deliveryBarOn {
+  background: #4bd8b6 !important;
+}

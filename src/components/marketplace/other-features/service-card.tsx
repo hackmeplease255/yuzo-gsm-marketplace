@@ -2,11 +2,20 @@ import type { MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import { BadgeCheck } from "lucide-react";
-import { money, categoryLabel, isFreshService, isVerifiedService, type Service } from "@/lib/marketplace";
+import {
+  money,
+  categoryLabel,
+  isFreshService,
+  isVerifiedService,
+  type Service,
+} from "@/lib/marketplace";
 import { formatMarketPrice, type Market } from "@/lib/markets";
 import { ProductArt } from "./product-art";
 import { DeliveryTag } from "./delivery-tag";
-import { shouldOpenQuickOrder, useQuickOrder } from "@/components/marketplace/home-page/quick-order";
+import {
+  shouldOpenQuickOrder,
+  useQuickOrder,
+} from "@/components/marketplace/home-page/quick-order";
 
 type ServiceCardProps = {
   service: Service;
@@ -51,13 +60,16 @@ export function ServiceCard({
         onClick={handleCardClick}
         aria-label={`${service.name}${service.available ? "" : " (unavailable)"}`}
       >
-        <ProductArt brand={service.brand} small />
+        <ProductArt
+          brand={service.brand}
+          small
+          artworkUrl={service.artwork_url ?? undefined}
+          brandLogoUrl={service.brand_logo_url ?? undefined}
+        />
         <div className="pick-copy">
           <h4>
             <span>{service.name}</span>
-            {verified && (
-              <BadgeCheck className="verified-mark" aria-label="Verified service" />
-            )}
+            {verified && <BadgeCheck className="verified-mark" aria-label="Verified service" />}
           </h4>
           <div className="pick-row-details">
             <DeliveryTag time={service.delivery_time} />
@@ -94,11 +106,13 @@ export function ServiceCard({
         aria-label={`${service.name}${service.available ? "" : " (unavailable)"}`}
       >
         <div className="service-media">
-          <ProductArt brand={service.brand} />
+          <ProductArt
+            brand={service.brand}
+            artworkUrl={service.artwork_url ?? undefined}
+            brandLogoUrl={service.brand_logo_url ?? undefined}
+          />
         </div>
-        {showRank && (
-          <span className={`rank${rankValue === 1 ? " first" : ""}`}>{rankValue}</span>
-        )}
+        {showRank && <span className={`rank${rankValue === 1 ? " first" : ""}`}>{rankValue}</span>}
         {showNew && <span className="new-badge">NEW</span>}
         {!service.available && <span className="soldout-badge">Unavailable</span>}
       </Link>

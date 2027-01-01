@@ -27,7 +27,8 @@ function serviceClient() {
     global: {
       fetch: (input, init) => {
         const h = new Headers(init?.headers);
-        if (h.get("Authorization") === "Bearer " + key && key.startsWith("sb_")) h.delete("Authorization");
+        if (h.get("Authorization") === "Bearer " + key && key.startsWith("sb_"))
+          h.delete("Authorization");
         h.set("apikey", key);
         return fetch(input, { ...init, headers: h });
       },
@@ -39,7 +40,11 @@ export const getServices = createServerFn({ method: "GET" }).handler(async () =>
   const db = publicClient();
   const { data, error } = await db.from("services").select("*").order("created_at").order("name");
   if (error) throw new Error(error.message);
-  return data;
+  // Archived services are hidden from the public storefront without touching
+  // historical orders. The column exists after deploy/admin-upgrade.sql.
+  return (data ?? []).filter(
+    (service) => !(service as { archived_at?: string | null }).archived_at,
+  );
 });
 /**
  * Real order counts per service, used to rank "Most ordered services".
@@ -50,10 +55,7 @@ export const getOrderStats = createServerFn({ method: "GET" }).handler(async () 
   try {
     // Service-role read is limited to aggregate counts; no customer order rows are exposed.
     const db = serviceClient() ?? publicClient();
-    const { data, error } = await db
-      .from("orders")
-      .select("service_id, status")
-      .limit(10000);
+    const { data, error } = await db.from("orders").select("service_id, status").limit(10000);
     if (error || !data) return {} as Record<string, number>;
     const counts: Record<string, number> = {};
     for (const row of data) {

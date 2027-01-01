@@ -10,7 +10,13 @@ const LANGUAGES = [
 ] as const;
 
 /** Language chooser with a reference-style dropdown. It saves the choice locally. */
-export function LanguageSelect({ className = "nav-language" }: { className?: string }) {
+export function LanguageSelect({
+  className = "nav-language",
+  showFlag = false,
+}: {
+  className?: string;
+  showFlag?: boolean;
+}) {
   const [code, setCode] = useState("en");
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -58,7 +64,13 @@ export function LanguageSelect({ className = "nav-language" }: { className?: str
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        <Globe aria-hidden="true" />
+        {showFlag ? (
+          <span className="tfx-language-flag" aria-hidden="true">
+            {active.flag}
+          </span>
+        ) : (
+          <Globe aria-hidden="true" />
+        )}
         <strong>{active.short}</strong>
         <ChevronDown aria-hidden="true" />
       </button>

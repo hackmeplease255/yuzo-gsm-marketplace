@@ -31,7 +31,9 @@ Full detail: `docs/tech-stack.md`.
 src/
   routes/            TanStack file routes (public, _authenticated, admin, api)
   components/
-    marketplace/     feature UI (home-page, dashboard, orders, payments, login,
+    marketplace/     feature UI (home-page, customer-dashboard, customer-orders,
+                     customer-profile, customer-support, payments/ modular
+                     wallet & payment center, login/ + auth-experience/,
                      other-features, service-pages)
     admin/           administrator console UI
     ui/              shadcn/Radix primitives
@@ -51,9 +53,9 @@ Full detail: `docs/folder-structure.md`.
 
 ## Routes (summary)
 
-Public: `/`, `/services`, `/services/$slug`, `/support`, `/icloud-checker`,
-`/auth`, `/register`, `/forgot-password`, `/reset-password`, `/demo`, `/legal/$policy`,
-`/sitemap.xml`.
+Public: `/`, `/services`, `/services/$slug`, `/imei`, `/licenses`, `/rental`,
+`/support`, `/icloud-checker`, `/auth`, `/register`, `/forgot-password`,
+`/reset-password`, `/demo`, `/legal/$policy`, `/sitemap.xml`.
 
 Protected (`/_authenticated`): `/dashboard`, `/orders`, `/wallet`, `/transactions`,
 `/profile`, `/referral`, `/reseller-api`, `/assistant`, `/invoices`.
@@ -119,7 +121,11 @@ Full detail: `docs/development-rules.md`.
 
 ## Current work state
 
-The universal service detail page (`/services/$slug`) is complete and verified.
-Signed-in ordering end-to-end is not exercised (no test account). 3D product-box
-artwork is not available; authentic flat brand logos are used instead.
-Fimi Pay integration is deferred by the owner. See `docs/unfinished-tasks.md`.
+The customer portal (UnlockRapide-style auth experience, post-login landing on
+`/`, wallet overview + inline Add Balance, payment states, transaction ledger,
+orders with details modal, profile, support) is complete and verified in Edge at
+1440×900, 820×1180 and 390×844. Orders/tickets details were exercised with
+`/demo` sample data and unit tests; live wallet funding remains gated by Fimi Pay
+credentials. 3D product-box artwork is not available; authentic flat brand
+logos are used instead. See `docs/unfinished-tasks.md` and
+`docs/known-issues.md`.

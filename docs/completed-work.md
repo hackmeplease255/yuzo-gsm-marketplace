@@ -27,7 +27,7 @@
 ## Dashboard and account pages
 - Dashboard with stats, chart, recent orders.
 - Orders page with filters/search.
-- Transactions with CSV export.
+- Transactions ledger with search and All/Credits/Debits filters.
 - Profile, referral, reseller API, assistant.
 
 ## Admin console
@@ -47,7 +47,42 @@
 - Resources note: "Register an account before submit" for licenses.
 - Removed extra benefit rows.
 
+## Customer portal (UnlockRapide-style experience)
+- Modular customer auth flow in `login/auth-experience/`: login, registration
+  wizard, MFA, Google OAuth, modal dialog, success overlay.
+- Full-screen "Signed in successfully" confirmation (navy gradient, gold ring
+  check glow, real name, masked email, progress animation) shown only on
+  explicit successful auth; portaled to `document.body` so it covers the Radix
+  modal layer; auto-transitions after 2.6 s.
+- Safe post-login redirect: default `/` marketplace landing; validated
+  `returnTo` for protected routes and service-page order login; OAuth intent
+  stored in sessionStorage with TTL; open redirects blocked.
+- Modular wallet/payment center: overview cards, pending/total deposits,
+  spending, Quick Add Balance, inline Add Balance with presets and validation,
+  configured-method-only picker, payment summary, real payment status states
+  (waiting, processing, success, failed, cancelled, verification required),
+  deposit history, wallet activity and transaction ledger.
+- My Orders: status filter pills with counts, search, order details modal with
+  masked IMEI/submitted values and Reveal/Hide, timeline, admin reply, claims,
+  rental expiry.
+- Profile: personal info, read-only country/market, language/currency
+  preferences, password change, 2FA. Support: WhatsApp, ticket form, ticket
+  history with statuses and administrator replies.
+- Compatibility re-exports preserved in `dashboard/`, `orders/` and
+  `payments/wallet-view.tsx`; service-page auth modal return flow fixed.
+
 ## Verification
-- Typecheck and production build pass.
-- Verified in preview browser at 390/768/1280 px.
+- Typecheck (`npx tsc --noEmit`) and production build (`npm run build`) pass.
+- Vitest: 10 files / 80 tests pass (includes `customer-experience.test.ts`
+  covering redirect safety, Add Balance validation, payment states, wallet
+  summary and transaction filters).
+- Edge browser QA at 1440×900, 820×1180 and 390×844: login success overlay
+  (page + service modal), post-login landing, dashboard, wallet overview,
+  Add Balance states (unavailable + configured dummy env, validation errors),
+  payment processing/success/failed/cancelled/verification states, My Orders
+  (empty, demo filters, details modal, reveal), transactions, profile, support,
+  session restoration, failed login, malicious `returnTo`, guard redirects,
+  direct `/profile`, service-order return. Screenshots in
+  `visual-review/customer/edge-qa/`.
+- Scoped ESLint clean on new/changed customer-portal modules and routes.
 - Inspected live reference in Microsoft Edge.

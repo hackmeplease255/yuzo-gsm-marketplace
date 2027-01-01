@@ -448,6 +448,7 @@ export function ServiceDetailPage({ slug }: { slug: string }) {
       </div>
       <AuthDialog
         mode={authMode}
+        returnTo={authMode ? `/services/${slug}` : undefined}
         onModeChange={(mode) => setAuthMode(mode)}
         onClose={() => setAuthMode(null)}
       />

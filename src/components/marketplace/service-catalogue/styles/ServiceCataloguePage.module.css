@@ -1,0 +1,851 @@
+/* All-services catalogue, matching the category pages and UnlockRapide /services. */
+
+.page {
+  min-height: 60vh;
+  padding: 26px 0 64px;
+  background:
+    radial-gradient(
+      900px 320px at 12% -60px,
+      color-mix(in oklch, var(--primary) 12%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--primary) 6%, var(--background)) 0%,
+      var(--background) 42%
+    );
+}
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 4px 2px 2px;
+}
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.crumbLink {
+  color: var(--muted-foreground);
+  transition: color 0.2s;
+}
+.crumbLink:hover {
+  color: var(--primary);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  color: var(--foreground);
+}
+.subtitle {
+  margin-top: 8px;
+  max-width: 560px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+.totalPill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 13px;
+  border: 1px solid color-mix(in oklch, var(--primary) 22%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 8%, var(--card));
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow:
+    0 10px 30px color-mix(in oklch, var(--navy-deep) 6%, transparent),
+    0 1px 0 color-mix(in oklch, var(--on-dark) 70%, transparent) inset;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.fieldLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--muted) 45%, var(--card));
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.searchBox:focus-within {
+  border-color: color-mix(in oklch, var(--primary) 70%, var(--border));
+  background: var(--card);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 16%, transparent);
+}
+.searchIcon {
+  flex: none;
+  color: var(--muted-foreground);
+}
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 13px;
+}
+.searchInput::placeholder {
+  color: color-mix(in oklch, var(--muted-foreground) 82%, transparent);
+}
+.searchInput::-webkit-search-cancel-button,
+.searchInput::-webkit-search-decoration {
+  appearance: none;
+}
+.searchClear {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in oklch, var(--foreground) 7%, transparent);
+  color: var(--muted-foreground);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.searchClear:hover {
+  background: color-mix(in oklch, var(--primary) 14%, transparent);
+  color: var(--primary);
+}
+
+.selectWrap {
+  position: relative;
+}
+.select {
+  width: 100%;
+  height: 48px;
+  padding: 0 38px 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  background: color-mix(in oklch, var(--muted) 45%, var(--card));
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.select:hover {
+  border-color: color-mix(in oklch, var(--primary) 42%, var(--border));
+}
+.select:focus-visible {
+  border-color: color-mix(in oklch, var(--primary) 70%, var(--border));
+  background: var(--card);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 16%, transparent);
+}
+.selectChevron {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  color: var(--muted-foreground);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 26px;
+  padding: 0 2px;
+}
+.resultCount {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.clearButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 650;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
+}
+.clearButton:hover {
+  border-color: color-mix(in oklch, var(--primary) 45%, var(--border));
+  background: color-mix(in oklch, var(--primary) 7%, var(--card));
+  color: var(--primary);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.group + .group {
+  margin-top: 8px;
+}
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+.groupIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: color-mix(in oklch, var(--primary) 10%, var(--card));
+  color: var(--primary);
+}
+.groupCount {
+  padding: 3px 9px;
+  border: 1px solid color-mix(in oklch, var(--primary) 20%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 7%, var(--card));
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  border: 1px solid color-mix(in oklch, var(--border) 86%, var(--card));
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    0 6px 18px color-mix(in oklch, var(--navy-deep) 5%, transparent),
+    0 1px 0 color-mix(in oklch, var(--on-dark) 70%, transparent) inset;
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s,
+    border-color 0.24s;
+}
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--primary) 42%, var(--border));
+  box-shadow: 0 16px 34px color-mix(in oklch, var(--navy-deep) 13%, transparent);
+}
+.cardUnavailable {
+  opacity: 0.82;
+}
+.cardLink {
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  gap: 13px;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 16px;
+  color: inherit;
+  outline: none;
+}
+.cardLink:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 30%, transparent);
+}
+.thumb {
+  flex: none;
+  width: 108px;
+  height: 92px;
+  align-self: flex-start;
+  overflow: hidden;
+  border-radius: 11px;
+  background: linear-gradient(145deg, var(--navy-light), var(--navy-deep));
+  box-shadow: 0 6px 14px color-mix(in oklch, var(--navy-deep) 22%, transparent);
+}
+.card .thumb :global(.product-art) {
+  width: 100%;
+  height: 100%;
+  padding: 7px;
+  border-radius: 11px;
+}
+.card .thumb :global(.product-art.has-logo) {
+  padding: 7px;
+}
+.card .thumb :global(.product-art.has-logo .brand-logo) {
+  width: auto;
+  height: auto;
+  max-width: 86%;
+  max-height: 82%;
+  padding: 5px 8px;
+  border-radius: 7px;
+  box-shadow: 0 5px 12px color-mix(in oklch(0.1 0.04 260) 38%, transparent);
+}
+.card .thumb :global(.product-art .software-box) {
+  transform: scale(0.5);
+  margin: 0;
+  transition: transform 0.3s;
+}
+.card:hover .thumb :global(.product-art .software-box) {
+  transform: scale(0.54);
+}
+.card .thumb :global(.product-art .box-kicker),
+.card .thumb :global(.product-art .box-bottom) {
+  display: none;
+}
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.cardName {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--foreground);
+}
+.cardNameText {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-width: 0;
+}
+.verified {
+  flex: none;
+  margin-top: 1px;
+  color: #1d7fe8;
+}
+.cardFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 9px;
+  min-width: 0;
+}
+.delivery {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.deliveryText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bars {
+  display: inline-flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.bars i {
+  display: block;
+  width: 2.5px;
+  border-radius: 1px;
+}
+.bars i:nth-child(1) {
+  height: 4px;
+}
+.bars i:nth-child(2) {
+  height: 6px;
+}
+.bars i:nth-child(3) {
+  height: 8.5px;
+}
+.bars i:nth-child(4) {
+  height: 11px;
+}
+.barOn {
+  background: var(--success);
+}
+.barOff {
+  background: color-mix(in oklch, var(--muted-foreground) 24%, var(--card));
+}
+.statusOff {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--destructive);
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.statusOff i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.leader {
+  flex: 1;
+  min-width: 6px;
+  height: 1px;
+  border-bottom: 1px dotted color-mix(in oklch, var(--muted-foreground) 38%, transparent);
+}
+.price {
+  display: inline-flex;
+  flex: none;
+  align-items: baseline;
+  gap: 3px;
+  height: 27px;
+  padding: 0 9px;
+  border: 1px solid #bfe6d6;
+  border-radius: 999px;
+  background: #e5f6ef;
+  color: #095e49;
+  white-space: nowrap;
+  line-height: 25px;
+}
+.price strong {
+  font-size: 12px;
+  font-weight: 800;
+}
+.price small {
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.rankBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #f6c94c, #eab023);
+  color: #17233b;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(5, 15, 35, 0.25);
+}
+
+.mostOrdered {
+  margin-top: 18px;
+  padding-top: 4px;
+}
+.mostOrderedHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.mostOrderedTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+.mostOrderedLink {
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--primary);
+}
+.mostOrderedGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Tighter compact cards so four ranked cards fit one desktop row. */
+.mostOrderedGrid .cardLink {
+  gap: 9px;
+  padding: 10px;
+}
+.mostOrderedGrid .thumb {
+  width: 68px;
+  height: 62px;
+  border-radius: 9px;
+}
+.mostOrderedGrid .cardName {
+  font-size: 11.5px;
+}
+.mostOrderedGrid .cardFoot {
+  flex-wrap: wrap;
+  gap: 3px 5px;
+  padding-top: 6px;
+}
+.mostOrderedGrid .delivery {
+  gap: 3px;
+  font-size: 9.5px;
+}
+.mostOrderedGrid .deliveryText {
+  overflow: visible;
+}
+.mostOrderedGrid .leader {
+  display: none;
+}
+.mostOrderedGrid .price {
+  height: 23px;
+  padding: 0 7px;
+  line-height: 21px;
+}
+.mostOrderedGrid .price strong {
+  font-size: 11px;
+}
+@media (max-width: 1180px) {
+  .mostOrderedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .mostOrderedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 52px 24px 56px;
+  border: 1px dashed color-mix(in oklch, var(--primary) 26%, var(--border));
+  border-radius: 20px;
+  background: color-mix(in oklch, var(--card) 86%, transparent);
+  text-align: center;
+}
+.emptyIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 4px;
+  border-radius: 16px;
+  background: color-mix(in oklch, var(--primary) 10%, var(--card));
+  color: var(--primary);
+}
+.emptyTitle {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--foreground);
+}
+.emptyText {
+  max-width: 460px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+.emptyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Authenticated dark marketplace cards (UnlockRapide reference). */
+:global(html.dark body.customer-session) .page {
+  background:
+    radial-gradient(1000px 420px at 88% -100px, rgba(37, 103, 214, 0.16), transparent 66%),
+    #101d31;
+}
+:global(html.dark body.customer-session) .title,
+:global(html.dark body.customer-session) .groupTitle,
+:global(html.dark body.customer-session) .mostOrderedTitle {
+  color: #f1f6ff;
+}
+:global(html.dark body.customer-session) .subtitle,
+:global(html.dark body.customer-session) .crumbs,
+:global(html.dark body.customer-session) .resultCount {
+  color: #93a7c4;
+}
+:global(html.dark body.customer-session) .totalPill {
+  border-color: rgba(148, 178, 224, 0.2);
+  background: #16263f;
+  color: #7fafff;
+}
+:global(html.dark body.customer-session) .toolbar {
+  border-color: rgba(148, 178, 224, 0.2);
+  border-radius: 16px;
+  background: #15243c;
+  box-shadow: 0 14px 32px rgba(2, 10, 24, 0.2);
+}
+:global(html.dark body.customer-session) .fieldLabel {
+  color: #e6f0ff;
+}
+:global(html.dark body.customer-session) .searchBox,
+:global(html.dark body.customer-session) .select {
+  border-color: rgba(148, 178, 224, 0.2);
+  background: #0e1c30;
+  color: #eaf3ff;
+}
+:global(html.dark body.customer-session) .searchInput {
+  color: #eaf3ff;
+}
+:global(html.dark body.customer-session) .searchBox:focus-within,
+:global(html.dark body.customer-session) .select:focus-visible {
+  border-color: #4b8cf5;
+  background: #11223a;
+}
+:global(html.dark body.customer-session) .groupIcon {
+  border: 1px solid rgba(148, 178, 224, 0.2);
+  background: #1a2d4c;
+  color: #f0b90b;
+}
+:global(html.dark body.customer-session) .groupCount {
+  border-color: rgba(61, 219, 180, 0.3);
+  background: #122c38;
+  color: #4bd8b6;
+}
+:global(html.dark body.customer-session) .card {
+  border-color: rgba(137, 168, 214, 0.2);
+  border-radius: 14px;
+  background: #172740;
+  box-shadow: 0 10px 22px rgba(2, 10, 24, 0.16);
+}
+:global(html.dark body.customer-session) .card:hover,
+:global(html.dark body.customer-session) .card:focus-within {
+  border-color: rgba(88, 154, 255, 0.48);
+  background: #1a2d49;
+  box-shadow: 0 16px 32px rgba(2, 10, 24, 0.3);
+}
+:global(html.dark body.customer-session) .thumb {
+  border: 1px solid rgba(148, 178, 224, 0.14);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #203a60 0%, #13233c 100%);
+  box-shadow: none;
+}
+:global(html.dark body.customer-session) .cardName {
+  color: #edf5ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+:global(html.dark body.customer-session) .verified {
+  color: #42d6a8;
+}
+:global(html.dark body.customer-session) .delivery {
+  color: #9fb3d1;
+}
+:global(html.dark body.customer-session) .barOn {
+  background: #3ddbb4;
+}
+:global(html.dark body.customer-session) .barOff {
+  background: rgba(148, 178, 224, 0.22);
+}
+:global(html.dark body.customer-session) .leader {
+  border-bottom-color: rgba(148, 178, 224, 0.3);
+}
+:global(html.dark body.customer-session) .price {
+  border-color: rgba(61, 219, 180, 0.4);
+  background: #123a34;
+  color: #54e0be;
+}
+:global(html.dark body.customer-session) .rankBadge {
+  top: 8px;
+  left: 8px;
+  background: linear-gradient(145deg, #f7cc52, #e9ae21);
+}
+
+@media (max-width: 1200px) {
+  .grid {
+    gap: 13px;
+  }
+  .cardLink {
+    gap: 11px;
+    padding: 11px;
+  }
+  .thumb {
+    width: 94px;
+    height: 84px;
+  }
+  .cardName {
+    font-size: 12.5px;
+  }
+  .cardFoot {
+    gap: 5px;
+  }
+  .statusText {
+    display: none;
+  }
+  .price {
+    height: 25px;
+    padding: 0 8px;
+    line-height: 23px;
+  }
+  .price strong {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  .cardLink {
+    gap: 12px;
+    padding: 12px;
+  }
+  .thumb {
+    width: 102px;
+    height: 88px;
+  }
+  .cardName {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding: 20px 0 44px;
+  }
+  .intro {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .title {
+    font-size: 25px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .toolbar {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 15px;
+    border-radius: 17px;
+  }
+  .searchBox,
+  .select {
+    height: 46px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .card {
+    border-radius: 15px;
+  }
+  .cardLink {
+    gap: 12px;
+    padding: 12px;
+  }
+  .thumb {
+    width: 98px;
+    height: 86px;
+  }
+  .cardName {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .thumb {
+    width: 86px;
+    height: 80px;
+  }
+  .cardLink {
+    gap: 10px;
+    padding: 10px;
+  }
+  .delivery {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

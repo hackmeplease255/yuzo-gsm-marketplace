@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/marketplace/other-features/logo";
 import { MfaChallenge } from "./mfa-challenge";
 import { AuthExperience } from "./auth-experience";
+import { currentAuthDestination } from "./redirect";
 
 type AuthMode = "login" | "register" | "forgot" | "reset";
 
@@ -250,7 +251,7 @@ function PasswordRecoveryForm({
     if (!ready || !user || signingInRef.current) return;
     if (mode === "login" || mode === "register") {
       if (modal) onSuccess?.();
-      else void navigate({ to: "/dashboard", replace: true });
+      else void navigate({ href: currentAuthDestination(), replace: true });
     }
   }, [ready, user, mode, modal, navigate, onSuccess]);
 
@@ -345,7 +346,7 @@ function PasswordRecoveryForm({
         if (result.data.session) {
           toast.success("Account created. You are signed in.");
           onSuccess?.();
-          await navigate({ to: "/dashboard", replace: true });
+          await navigate({ href: currentAuthDestination(), replace: true });
           return;
         }
         setPendingEmail(email);
@@ -365,7 +366,7 @@ function PasswordRecoveryForm({
         }
         toast.success("Signed in successfully.");
         onSuccess?.();
-        await navigate({ to: "/dashboard", replace: true });
+        await navigate({ href: currentAuthDestination(), replace: true });
       } else if (mode === "forgot") {
         const result = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: `${window.location.origin}/reset-password`,
@@ -484,7 +485,7 @@ function PasswordRecoveryForm({
               setMfaNeeded(false);
               toast.success("Signed in successfully.");
               onSuccess?.();
-              void navigate({ to: "/dashboard", replace: true });
+              void navigate({ href: currentAuthDestination(), replace: true });
             }}
             onCancel={() => {
               setMfaNeeded(false);

@@ -46,6 +46,26 @@ const cx = (...names: Array<string | false | null | undefined>) =>
     .map((name) => styles[name as string])
     .join(" ");
 
+/** True below the reference desktop breakpoint, where the order flow is a bottom sheet. */
+function useCompactSheet() {
+  const [compact, setCompact] = useState(() =>
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
+      ? window.matchMedia("(max-width: 1023px)").matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setCompact(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  return compact;
+}
+
 function useFocusTrap(
   panelRef: RefObject<HTMLFormElement | null>,
   onClose: () => void,
@@ -142,7 +162,9 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
   const queryClient = useQueryClient();
   const place = useServerFn(placeOrder);
   const reduced = useReducedMotion();
+  const compact = useCompactSheet();
   const panelRef = useRef<HTMLFormElement>(null);
+  const errorRef = useRef<HTMLDivElement>(null);
 
   const [descriptionOpen, setDescriptionOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -169,6 +191,18 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
   useEffect(() => {
     setError("");
   }, [user]);
+
+  // Keep validation messages visible on the compact sheet, where the form scrolls.
+  useEffect(() => {
+    if (!error) return;
+    const frame = requestAnimationFrame(() => {
+      errorRef.current?.scrollIntoView({
+        block: "nearest",
+        behavior: reduced ? "auto" : "smooth",
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [error, reduced]);
 
   async function submitLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -247,8 +281,11 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
       className={cx("layer")}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduced ? 0 : 0.22 }}
+      exit={{
+        opacity: 0,
+        transition: { duration: reduced ? 0 : 0.28, ease: [0.25, 0.1, 0.25, 1] },
+      }}
+      transition={{ duration: reduced ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -262,20 +299,38 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
         tabIndex={-1}
         onSubmit={signedIn ? submitOrder : submitLogin}
         noValidate
-        initial={reduced ? false : { opacity: 0, y: 26, scale: 0.965 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={
+          reduced
+            ? false
+            : compact
+              ? { y: "104%", opacity: 1, scale: 1 }
+              : { opacity: 0, y: 10, scale: 0.96 }
+        }
+        animate={{ opacity: 1, y: compact ? "0%" : 0, scale: 1 }}
         exit={
           reduced
-            ? { opacity: 0 }
-            : {
-                opacity: 0,
-                y: 16,
-                scale: 0.975,
-                transition: { duration: 0.18, ease: "easeIn" },
-              }
+            ? { opacity: 0, transition: { duration: 0 } }
+            : compact
+              ? {
+                  y: "104%",
+                  transition: {
+                    duration: 0.28,
+                    ease: [0.32, 0.72, 0, 1],
+                  },
+                }
+              : {
+                  opacity: 0,
+                  y: 10,
+                  scale: 0.96,
+                  transition: { duration: 0.2, ease: [0.25, 0.1, 0.25, 1] },
+                }
         }
         transition={
-          reduced ? { duration: 0 } : { type: "spring", stiffness: 320, damping: 28, mass: 0.85 }
+          reduced
+            ? { duration: 0 }
+            : compact
+              ? { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0.34, ease: [0.2, 1, 0.3, 1] }
         }
       >
         <div className={cx("top")}>
@@ -303,7 +358,7 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
         <div className={cx("body")}>
           <div className={cx("productCol")}>
             <motion.div className={cx("media")} {...rise(0.06, reduced)}>
-              <ProductArt brand={service.brand} />
+              <ProductArt brand={service.brand} artworkUrl={service.artwork_url ?? undefined} brandLogoUrl={service.brand_logo_url ?? undefined} />
             </motion.div>
             <motion.div {...rise(0.1, reduced)}>
               <h2 id="quick-order-title" className={cx("title")}>
@@ -536,7 +591,7 @@ function QuickOrderDialog({ service, onClose }: { service: Service; onClose: () 
               )}
 
               {error && (
-                <div className={cx("errorBox")} role="alert">
+                <div ref={errorRef} className={cx("errorBox")} role="alert">
                   <AlertCircle size={16} aria-hidden="true" />
                   <span>
                     {error}
